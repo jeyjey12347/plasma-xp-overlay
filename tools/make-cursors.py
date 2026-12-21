@@ -2,7 +2,7 @@
 """Zeichnet die Luna-Mauszeiger (eigene Entwürfe im XP-Stil) und baut daraus ein Xcursor-Theme.
 
 Aufruf:
-  python3 tools/make-cursors.py --out build/icons/luna-cursors     # komplettes Theme bauen
+  python3 tools/make-cursors.py --out build/icons/luna-cursors     # komplettes Theme bauen (Xcursor + SVG)
   python3 tools/make-cursors.py --svg-only DIR                     # nur die SVGs schreiben (Vorschau)
   python3 tools/make-cursors.py --list                             # Zeiger und Aliase anzeigen
 
@@ -13,6 +13,7 @@ jede Größe in SIZES neu gerastert. Fehlende Zeiger erbt das Theme von breeze_c
 Lizenz der Grafiken: CC-BY-SA-4.0.
 """
 import argparse
+import json
 import math
 import shutil
 import subprocess
@@ -36,7 +37,8 @@ SHADOW_FILTER = (
     '<filter id="shadow" x="-20%" y="-20%" width="150%" height="150%">'
     '<feGaussianBlur in="SourceAlpha" stdDeviation="0.7"/>'
     '<feOffset dx="1.1" dy="1.1" result="b"/>'
-    '<feComponentTransfer><feFuncA type="linear" slope="0.38"/></feComponentTransfer>'
+    # feColorMatrix statt feComponentTransfer: Qt SVG (KWin zeichnet SVG-Zeiger damit) kennt nur Ersteres
+    '<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.38 0"/>'
     '<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>'
     '</filter>'
 )
@@ -76,29 +78,66 @@ def hand():
 
 GLASS_PATH = ("M7.6,4.6 C7.6,9 11,10.4 11,12 C11,13.6 7.6,15 7.6,19.4 L16.4,19.4 "
               "C16.4,15 13,13.6 13,12 C13,10.4 16.4,9 16.4,4.6 Z")
+# linke Glaskante als zwei kubische Bézierkurven (oberer und unterer Kolben)
+GLASS_TOP_LEFT = ((7.6, 4.6), (7.6, 9.0), (11.0, 10.4), (11.0, 12.0))
+GLASS_BOTTOM_LEFT = ((11.0, 12.0), (11.0, 13.6), (7.6, 15.0), (7.6, 19.4))
+SAND_INSET = 0.45   # Sand bleibt innerhalb der Glaskontur
+
+
+def _bezier(points, t):
+    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = points
+    u = 1 - t
+    return (u ** 3 * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t ** 3 * x3,
+            u ** 3 * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t ** 3 * y3)
+
+
+def _glass_left_x(y):
+    """x der linken Glaskante auf Höhe y (4.6 … 19.4)."""
+    curve = GLASS_TOP_LEFT if y <= 12 else GLASS_BOTTOM_LEFT
+    samples = [_bezier(curve, i / 200) for i in range(201)]
+    best = min(samples, key=lambda p: abs(p[1] - y))
+    return best[0]
+
+
+def _sand_polygon(y_from, y_to, steps=14):
+    """Fläche zwischen linker und rechter Glaskante von y_from bis y_to (ohne clipPath,
+    weil Qt SVG clipPath bei Zeigern nicht zuverlässig anwendet)."""
+    ys = [y_from + (y_to - y_from) * i / steps for i in range(steps + 1)]
+    left = [(_glass_left_x(y) + SAND_INSET, y) for y in ys]
+    right = [(24 - x, y) for x, y in reversed(left)]
+    return left + right
+
+
+def _points(pts):
+    return " ".join(f"{x:.2f},{y:.2f}" for x, y in pts)
 
 
 def hourglass(fill_level, angle=0.0, frame_id="0"):
-    """fill_level 0 = aller Sand oben, 1 = aller Sand unten."""
-    top_level = 4.8 + fill_level * 7.0          # Oberkante des oberen Sands sinkt
-    bottom_level = 19.4 - fill_level * 5.6      # Oberkante des unteren Sands steigt
-    clip = f"glass{frame_id}"
-    stream = ""
+    """fill_level 0 = aller Sand oben, 1 = aller Sand unten. Ohne clipPath gezeichnet."""
+    top_level = 4.9 + fill_level * 7.0          # Oberkante des oberen Sands sinkt
+    bottom_level = 19.4 - fill_level * 5.6      # Oberkante des unteren Sandhügels steigt
+    parts = [f'<path d="{GLASS_PATH}" fill="{GLASS}"/>']
+    if top_level < 11.8:
+        parts.append(f'<polygon points="{_points(_sand_polygon(top_level, 12.0))}" fill="{SAND}"/>')
+    if fill_level > 0:
+        edge = min(19.0, bottom_level + 1.4)
+        peak = max(12.9, bottom_level - 1.2)
+        base = _sand_polygon(edge, 19.0)
+        left_edge, right_edge = base[0], base[-1]
+        control = 2 * peak - edge
+        mound = (f'M{left_edge[0]:.2f},{left_edge[1]:.2f} '
+                 + " ".join(f"L{x:.2f},{y:.2f}" for x, y in base[1:])
+                 + f' Q12,{control:.2f} {left_edge[0]:.2f},{left_edge[1]:.2f} Z')
+        parts.append(f'<path d="{mound}" fill="{SAND}"/>')
     if 0.0 < fill_level < 1.0:
-        stream = f'<path d="M12,11.6 L12,{bottom_level:.2f}" stroke="{SAND}" stroke-width="0.8"/>'
-    body = (
-        f'<path d="{GLASS_PATH}" fill="{GLASS}" stroke="{BLACK}" stroke-width="0.9"/>'
-        f'<g clip-path="url(#{clip})">'
-        f'<rect x="6" y="{top_level:.2f}" width="12" height="{12 - top_level:.2f}" fill="{SAND}"/>'
-        f'<path d="M6,19.6 L6,{bottom_level + 1.4:.2f} Q12,{bottom_level - 1.2:.2f} 18,{bottom_level + 1.4:.2f} L18,19.6 Z" fill="{SAND}"/>'
-        f'</g>{stream}'
-        f'<rect x="5.8" y="2.4" width="12.4" height="2.3" rx="0.6" fill="#3A4E8C" stroke="{BLACK}" stroke-width="0.9"/>'
-        f'<rect x="5.8" y="19.3" width="12.4" height="2.3" rx="0.6" fill="#3A4E8C" stroke="{BLACK}" stroke-width="0.9"/>'
-    )
+        parts.append(f'<path d="M12,11.6 L12,{bottom_level:.2f}" stroke="{SAND}" stroke-width="0.8"/>')
+    parts.append(f'<path d="{GLASS_PATH}" fill="none" stroke="{BLACK}" stroke-width="0.9"/>')
+    parts.append(f'<rect x="5.8" y="2.4" width="12.4" height="2.3" rx="0.6" fill="#3A4E8C" stroke="{BLACK}" stroke-width="0.9"/>')
+    parts.append(f'<rect x="5.8" y="19.3" width="12.4" height="2.3" rx="0.6" fill="#3A4E8C" stroke="{BLACK}" stroke-width="0.9"/>')
+    body = "".join(parts)
     if angle:
         body = f'<g transform="rotate({angle} 12 12)">{body}</g>'
-    defs = f'<clipPath id="{clip}"><path d="{GLASS_PATH}"/></clipPath>'
-    return body, defs
+    return body, ""
 
 
 def help_cursor():
@@ -210,6 +249,35 @@ def write_svgs(out_dir):
             (out_dir / f"{name}{suffix}.svg").write_text(data, encoding="utf-8")
 
 
+def write_scalable(out):
+    """SVG-Zeiger für Plasma 6 (cursors_scalable/<name>/metadata.json + SVGs).
+
+    Format wie bei breeze_cursors auf dem Zielsystem (Plasma 6.8.4) geprüft:
+    [{"filename": "...svg", "hotspot_x": 4, "hotspot_y": 4, "nominal_size": 24}],
+    bei Animationen ein Eintrag je Bild mit "delay" in ms. Die SVGs sind 24×24 groß
+    (= nominal_size), Hotspots stehen in denselben Einheiten.
+    """
+    scalable = Path(out) / "cursors_scalable"
+    if scalable.exists():
+        shutil.rmtree(scalable)
+    scalable.mkdir(parents=True)
+    for name, ((hx, hy), frames, aliases) in CURSORS.items():
+        cdir = scalable / name
+        cdir.mkdir()
+        entries = []
+        for i, (data, delay) in enumerate(frames):
+            filename = f"{name}-{i + 1:02d}.svg" if len(frames) > 1 else f"{name}.svg"
+            (cdir / filename).write_text(data, encoding="utf-8")
+            entry = {"filename": filename, "hotspot_x": math.floor(hx), "hotspot_y": math.floor(hy),
+                     "nominal_size": CANVAS}
+            if len(frames) > 1:
+                entry["delay"] = delay
+            entries.append(entry)
+        (cdir / "metadata.json").write_text(json.dumps(entries, indent=4) + "\n", encoding="utf-8")
+        for alias in aliases:
+            (scalable / alias).symlink_to(name)
+
+
 def build_theme(out):
     need("rsvg-convert")
     need("xcursorgen")
@@ -247,6 +315,7 @@ def build_theme(out):
                 if link.exists() or link.is_symlink():
                     link.unlink()
                 link.symlink_to(name)
+    write_scalable(out)
     print(f"gebaut: {out} ({len(CURSORS)} Zeiger, {sum(len(c[2]) for c in CURSORS.values())} Aliase, "
           f"Größen {', '.join(map(str, SIZES))})")
 

@@ -11,6 +11,8 @@ Nie zuerst im echten Profil. Erst im zweiten Benutzerkonto oder in einer VM, dan
 | Tokens | `python3 tools/check-tokens.py` | Form von `tokens/luna.json` inkl. Varianten |
 | Token-Prüfer | `python3 tests/test-check-tokens.py` | dass der Prüfer kaputte Tokens wirklich ablehnt |
 | Farbschemata | `python3 tests/test-gen-colors.py` | aktuell gegenüber den Tokens, vollständig, WCAG-Kontraste |
+| Mauszeiger | `python3 tests/test-cursors.py` | Xcursor-Dateien (Größen, Hotspots, Frames), SVG-Zeiger (`metadata.json`), Aliase; mit PySide6 zusätzlich Qt-SVG-Prüfung |
+| Qt-SVG | `python3 tools/qt-svg-check.py <ordner>` | rendert SVGs mit Qt (wie Plasma/KWin) und meldet Warnungen |
 | Installieren/Entfernen | `./tests/test-install.sh` | Manifest, Upgrade, Aktivieren (mit Platzhaltern statt Plasma-Befehlen), fremde Dateien bleiben, `--restore` |
 | Sichern/Zurückspielen | `./tests/test-backup-restore.sh` | Sicherung, Probelauf, Zurückspielen, Entfernen neu angelegter Dateien, Symlinks, `pre-restore`, Rückgängigmachen, abgelehnte Pfade mit `..` – alles in einem temporären Home, das echte Home bleibt unberührt |
 

@@ -27,7 +27,18 @@ Eigene Komposition: vier gestaffelte Hügelketten mit Luftperspektive, Sonnenlic
 - 13 eigene Zeiger: Pfeil, Text, Hand, Hilfe, Fadenkreuz, Verboten, Verschieben, vier Größenänderungen, Sanduhr (10 Bilder, Sand rieselt, dann Drehung) und Pfeil-mit-Sanduhr. 58 Aliasnamen (Qt, GTK, X11).
 - Alles Übrige (z. B. Greifhand, Kopieren, Zoom) erbt das Theme von `breeze_cursors` (`Inherits=`). Ein vollständiger Satz kommt nur, wenn es im Alltag stört.
 - Größen 24, 29, 30, 32, 36, 48, 58, 64, 72, 96 – 29 und 58 entsprechen 24/48 bei 120 %, damit KWin nicht hochskalieren muss.
-- **SVG-Zeiger (`cursors_scalable`) noch nicht**: das Format konnte hier nicht am installierten Plasma geprüft werden. Nachholen, sobald der Nutzer `ls /usr/share/icons/breeze_cursors/cursors_scalable/default/` und die `metadata.json` darin zeigt.
+- **SVG-Zeiger (`cursors_scalable/`) zusätzlich zu Xcursor.** Format am System des Nutzers geprüft (Breeze, Plasma 6.8.4): je Zeiger ein Ordner mit SVGs und `metadata.json` (`filename`, `hotspot_x`, `hotspot_y`, `nominal_size`, bei Animationen `delay`). Unsere SVGs sind 24×24 = `nominal_size`. Damit sind die Zeiger bei 120 % gestochen scharf; Xcursor bleibt als Rückfall für Programme ohne SVG-Unterstützung.
+
+### Qt SVG ist nicht librsvg
+KWin und Plasma zeichnen SVGs mit Qt SVG, die Vorschau entsteht mit librsvg. Ein Test mit Qt 6.12.1 (PySide6, gleiche Version wie beim Nutzer) zeigte zwei Fehler, die librsvg verdeckt hatte:
+- `feComponentTransfer` kennt Qt nicht → Schatten fehlte. Ersetzt durch `feColorMatrix`.
+- `clipPath` wurde für den Sand der Sanduhr nicht angewendet → gelbe Balken. Sand wird jetzt als Fläche entlang der Glaskurve berechnet, ohne `clipPath`.
+Daraus folgt eine Regel für alle weiteren Phasen: **Jedes SVG, das Plasma oder KWin zeichnet (Zeiger, Plasma-Style, Aurorae), muss `tools/qt-svg-check.py` ohne Warnung bestehen.** `tests/test-cursors.py` macht das automatisch, wenn PySide6 installiert ist.
+
+### Erster Test am echten System (eigenes Konto statt `xptest`)
+- Farbschema und Hintergrundbild ließen sich aktivieren.
+- `plasma-apply-cursortheme luna-cursors` meldete „nicht gefunden“, obwohl das Theme in `~/.local/share/icons/luna-cursors` liegt. Gelistet wurden nur Themes aus `/usr/share/icons`. **Ursache noch offen** – Verdacht: der Suchpfad für Zeiger (`XCURSOR_PATH`) enthält `~/.local/share/icons` nicht. Diagnose beim Nutzer angefragt; keine Änderung auf Verdacht.
+- `tests/test-install.sh` baute beim ersten Lauf ohne Ausgabe und wirkte deshalb hängend → meldet das Bauen jetzt.
 
 ### Installation
 - `scripts/install.sh` installiert nur nach `~/.local/share`, schreibt `install-manifest.txt` und bricht ab, wenn ein Ziel existiert, das nicht von diesem Projekt stammt.

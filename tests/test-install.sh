@@ -11,7 +11,11 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 INSTALL="$ROOT/scripts/install.sh"
 UNINSTALL="$ROOT/scripts/uninstall.sh"
 
-[[ -d "$ROOT/build/icons/luna-cursors" ]] || "$ROOT/tools/build.sh" >/dev/null
+if [[ ! -d "$ROOT/build/icons/luna-cursors" ]]; then
+    echo "build/ fehlt – baue das Theme zuerst (dauert etwa eine Minute) …"
+    "$ROOT/tools/build.sh"
+    echo
+fi
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
