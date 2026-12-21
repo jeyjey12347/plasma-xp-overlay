@@ -2,6 +2,39 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Phase 1 – Farbschema, Hintergrundbild, Mauszeiger – 2026-12-21
+
+### Erzeugen statt von Hand pflegen
+Alle drei Teile entstehen aus Skripten, damit die drei Farbvarianten nicht auseinanderlaufen und jede Änderung nachvollziehbar ist:
+| Teil | Generator | im Git | gebaut nach `build/` |
+|---|---|---|---|
+| Farbschemata | `tools/gen-colors.py` | `src/colors/*.colors` (Text, gut im Diff) | Kopie |
+| Hintergrundbild | `tools/make-wallpaper.py` | `meadow.svg` (Vektor) | PNG 1080p/1440p/4K |
+| Mauszeiger | `tools/make-cursors.py` | nur das Skript | Xcursor-Dateien |
+`tools/build.sh` baut alles; Binärdateien landen nie im Git (Arbeitsregel 5). Der Plan nannte `build-cursors.sh` – es wurde ein Python-Skript, weil Formen, Hotspots, Animation und Aliase zusammen in einer Tabelle stehen sollen.
+
+### Farbschema: Lesbarkeit hat Vorrang
+`tests/test-gen-colors.py` prüft WCAG-Kontraste. Das hat drei Schätzfehler aufgedeckt:
+- **Oliv:** weißer Markierungstext auf `#93A070` hatte Kontrast 2,8 → schwarzer Text (7,5).
+- **Silber:** weißer Markierungstext auf `#B2B4BF` hatte Kontrast 2,1 → schwarzer Text.
+- **Oliv-Titelleiste:** zu hell für weißen Text (1,8) → Verlauf dunkler geschätzt.
+Zusätzlich mischt der Generator Link- und Statusfarben automatisch Richtung Textfarbe, bis sie auf jedem Hintergrund lesbar sind, und dunkelt den „Complementary“-Bereich (Sperrbildschirm, Abmelden) bis Kontrast 4,5 ab. **Ob Oliv und Silber so „nach XP“ aussehen, beurteilt der Nutzer am Bildschirm.**
+
+### Hintergrundbild „Luna-Wiese“
+Eigene Komposition: vier gestaffelte Hügelketten mit Luftperspektive, Sonnenlicht von links oben, Blumenwiese, Schleier- und Haufenwolken. Bewusst **kein** einzelner Hügel unter Wolken wie beim bekannten Foto. Deterministisch (fester Zufallswert). Paket-Id `XP-Meadow` wie im Plan, Anzeigename „Luna-Wiese“.
+
+### Mauszeiger
+- 13 eigene Zeiger: Pfeil, Text, Hand, Hilfe, Fadenkreuz, Verboten, Verschieben, vier Größenänderungen, Sanduhr (10 Bilder, Sand rieselt, dann Drehung) und Pfeil-mit-Sanduhr. 58 Aliasnamen (Qt, GTK, X11).
+- Alles Übrige (z. B. Greifhand, Kopieren, Zoom) erbt das Theme von `breeze_cursors` (`Inherits=`). Ein vollständiger Satz kommt nur, wenn es im Alltag stört.
+- Größen 24, 29, 30, 32, 36, 48, 58, 64, 72, 96 – 29 und 58 entsprechen 24/48 bei 120 %, damit KWin nicht hochskalieren muss.
+- **SVG-Zeiger (`cursors_scalable`) noch nicht**: das Format konnte hier nicht am installierten Plasma geprüft werden. Nachholen, sobald der Nutzer `ls /usr/share/icons/breeze_cursors/cursors_scalable/default/` und die `metadata.json` darin zeigt.
+
+### Installation
+- `scripts/install.sh` installiert nur nach `~/.local/share`, schreibt `install-manifest.txt` und bricht ab, wenn ein Ziel existiert, das nicht von diesem Projekt stammt.
+- Aktivieren nur mit `--apply`; vorher automatische Sicherung mit Label `vor-install`.
+- `scripts/uninstall.sh` entfernt nur Manifest-Einträge und nur leere, selbst angelegte Ordner; `--restore` spielt danach die `vor-install`-Sicherung zurück.
+- Der Plan empfiehlt `kpackagetool6`. Für Farbschemata, Hintergrundbilder und Zeiger ist das Kopieren in diese Ordner der übliche Weg (so macht es auch „Neue … holen“); `kpackagetool6` kommt bei Plasma-Style, Plasmoid und globalem Design zum Einsatz.
+
 ## Offene Entscheidungen 2–6 – 2026-12-21
 
 ### 2. Taskleiste: frei wählbar

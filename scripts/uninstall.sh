@@ -1,0 +1,113 @@
+#!/usr/bin/env bash
+# uninstall.sh – entfernt genau die Dateien, die install.sh angelegt hat.
+#
+# Grundlage ist ~/.local/share/plasma-xp-overlay/install-manifest.txt. Was dort nicht
+# steht, wird nicht angefasst. Sicherungen (backup-*) bleiben immer erhalten.
+#
+# Aufruf:
+#   ./scripts/uninstall.sh              # mit Rückfrage
+#   ./scripts/uninstall.sh --dry-run    # nur anzeigen
+#   ./scripts/uninstall.sh --restore    # danach die Sicherung von vor der Aktivierung zurückspielen
+#   ./scripts/uninstall.sh --yes        # ohne Rückfrage
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
+STATE="$DATA/plasma-xp-overlay"
+MANIFEST="$STATE/install-manifest.txt"
+
+dry_run=0
+assume_yes=0
+restore=0
+quiet=0
+keep_active=0   # intern: install.sh ruft uns beim Upgrade auf
+
+usage() { sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
+die() { printf 'FEHLER: %s\n' "$*" >&2; exit 1; }
+say() { [[ $quiet -eq 1 ]] || printf '%s\n' "$*"; }
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --dry-run) dry_run=1; shift ;;
+        --yes|-y) assume_yes=1; shift ;;
+        --restore) restore=1; shift ;;
+        --quiet) quiet=1; shift ;;
+        --keep-active) keep_active=1; shift ;;
+        -h|--help) usage; exit 0 ;;
+        *) die "Unbekannte Option: $1 (siehe --help)" ;;
+    esac
+done
+
+[[ "$(id -u)" -ne 0 ]] || die "Bitte nicht als root ausführen."
+
+if [[ ! -f "$MANIFEST" ]]; then
+    say "Nichts installiert (keine Liste unter $MANIFEST)."
+    exit 0
+fi
+
+declare -a FILES=() DIRS=()
+while read -r kind path; do
+    [[ "$kind" == \#* || -z "$kind" ]] && continue
+    [[ -n "$path" && "$path" != /* && "/$path/" != */../* ]] || die "Ungültiger Eintrag im Manifest: $kind $path"
+    # nur innerhalb des Datenordners löschen
+    case "$HOME/$path" in
+        "$DATA"/*) ;;
+        *) die "Eintrag liegt außerhalb von $DATA: $path" ;;
+    esac
+    case "$kind" in
+        f) FILES+=("$path") ;;
+        d) DIRS+=("$path") ;;
+        *) die "Ungültiger Eintrag im Manifest: $kind $path" ;;
+    esac
+done < "$MANIFEST"
+
+# Warnen, wenn Teile gerade aktiv sind
+if [[ $keep_active -eq 0 && $quiet -eq 0 ]] && command -v kreadconfig6 >/dev/null 2>&1; then
+    active=()
+    [[ "$(kreadconfig6 --file kdeglobals --group General --key ColorScheme 2>/dev/null)" == Luna* ]] && active+=("Farbschema")
+    [[ "$(kreadconfig6 --file kcminputrc --group Mouse --key cursorTheme 2>/dev/null)" == luna-cursors ]] && active+=("Mauszeiger")
+    if [[ ${#active[@]} -gt 0 && $restore -eq 0 ]]; then
+        echo "Hinweis: Aktiv sind noch: ${active[*]}. Ohne --restore bleibt die Einstellung stehen,"
+        echo "Plasma fällt dann auf Standardwerte zurück. Empfohlen: $0 --restore"
+        echo
+    fi
+fi
+
+say "Zu entfernen: ${#FILES[@]} Dateien, ${#DIRS[@]} Ordner (nur wenn leer)."
+if [[ $dry_run -eq 1 ]]; then
+    printf '  %s\n' "${FILES[@]}" | head -n 20
+    [[ ${#FILES[@]} -le 20 ]] || echo "  … und $(( ${#FILES[@]} - 20 )) weitere"
+    echo "Probelauf (--dry-run): nichts geändert."
+    exit 0
+fi
+
+if [[ $assume_yes -ne 1 ]]; then
+    [[ -t 0 ]] || die "Keine Rückfrage möglich (kein Terminal). Mit --yes bestätigen."
+    read -r -p "Entfernen? [j/N] " answer
+    [[ "$answer" =~ ^[jJyY]$ ]] || { echo "Abgebrochen."; exit 1; }
+fi
+
+for path in "${FILES[@]}"; do
+    target="$HOME/$path"
+    if [[ -L "$target" || -f "$target" ]]; then
+        rm -f -- "$target"
+    fi
+done
+# tiefste Ordner zuerst; nur leere Ordner entfernen
+while IFS= read -r path; do
+    [[ -d "$HOME/$path" ]] && rmdir --ignore-fail-on-non-empty -- "$HOME/$path"
+done < <(printf '%s\n' "${DIRS[@]}" | awk '{ print gsub("/", "/") "\t" $0 }' | sort -rn | cut -f2-)
+rm -f -- "$MANIFEST"
+say "Entfernt. Sicherungen in $STATE bleiben erhalten."
+
+if [[ $restore -eq 1 ]]; then
+    latest="$(find "$STATE" -mindepth 1 -maxdepth 1 -type d -name 'backup-*-vor-install*' 2>/dev/null | sort -r | head -n1)"
+    if [[ -z "$latest" ]]; then
+        echo "Keine Sicherung von vor der Aktivierung gefunden – nichts zurückgespielt."
+        exit 0
+    fi
+    restore_args=()
+    [[ $assume_yes -eq 1 ]] && restore_args+=(--yes)
+    "$SCRIPT_DIR/restore-config.sh" "${restore_args[@]}" "$(basename "$latest")"
+fi

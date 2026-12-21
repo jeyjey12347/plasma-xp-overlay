@@ -1,0 +1,173 @@
+#!/usr/bin/env bash
+# install.sh – installiert die Theme-Teile in den Benutzerordner (kein root).
+#
+# Aufruf:
+#   ./scripts/install.sh                         # bauen und installieren, nichts aktivieren
+#   ./scripts/install.sh --apply                 # zusätzlich aktivieren (vorher automatische Sicherung)
+#   ./scripts/install.sh --apply --variant olive # Farbvariante: blue (Standard), olive, silver
+#   ./scripts/install.sh --no-build              # vorhandenes build/ verwenden
+#
+# Installiert (Stand Phase 1):
+#   ~/.local/share/color-schemes/Luna{Blue,Olive,Silver}.colors
+#   ~/.local/share/wallpapers/XP-Meadow/
+#   ~/.local/share/icons/luna-cursors/
+#
+# Jede angelegte Datei steht danach in
+#   ~/.local/share/plasma-xp-overlay/install-manifest.txt
+# und nur diese Dateien entfernt scripts/uninstall.sh wieder.
+# Dateien, die nicht von diesem Projekt stammen, werden nie überschrieben.
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+BUILD="$ROOT/build"
+DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
+STATE="$DATA/plasma-xp-overlay"
+MANIFEST="$STATE/install-manifest.txt"
+
+apply=0
+build=1
+variant="blue"
+
+usage() { sed -n '2,20p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
+die() { printf 'FEHLER: %s\n' "$*" >&2; exit 1; }
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --apply) apply=1; shift ;;
+        --no-build) build=0; shift ;;
+        --variant)
+            [[ $# -ge 2 ]] || die "--variant braucht einen Wert (blue, olive, silver)"
+            variant="$2"; shift 2 ;;
+        -h|--help) usage; exit 0 ;;
+        *) die "Unbekannte Option: $1 (siehe --help)" ;;
+    esac
+done
+
+case "$variant" in
+    blue) scheme="LunaBlue" ;;
+    olive) scheme="LunaOlive" ;;
+    silver) scheme="LunaSilver" ;;
+    *) die "Unbekannte Variante: $variant (erlaubt: blue, olive, silver)" ;;
+esac
+
+[[ "$(id -u)" -ne 0 ]] || die "Bitte nicht als root ausführen – installiert wird nur für den angemeldeten Benutzer."
+
+# Pfad relativ zu $HOME, wie er im Manifest steht
+rel() { printf '%s' "${1#"$HOME"/}"; }
+
+# --- bauen ---------------------------------------------------------------------
+if [[ $build -eq 1 ]]; then
+    "$ROOT/tools/build.sh"
+fi
+for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors; do
+    [[ -e "$BUILD/$part" ]] || die "Build fehlt: build/$part – ohne --no-build aufrufen."
+done
+
+# --- frühere Installation dieses Projekts kennen -------------------------------
+declare -A OWNED=()
+if [[ -f "$MANIFEST" ]]; then
+    while read -r kind path; do
+        [[ "$kind" == f || "$kind" == d ]] && OWNED["$path"]=1
+    done < "$MANIFEST"
+fi
+
+# Ziele, die installiert werden: Quelle -> Ziel
+declare -a SOURCES=() TARGETS=()
+for f in "$BUILD"/color-schemes/*.colors; do
+    SOURCES+=("$f"); TARGETS+=("$DATA/color-schemes/$(basename "$f")")
+done
+SOURCES+=("$BUILD/wallpapers/XP-Meadow"); TARGETS+=("$DATA/wallpapers/XP-Meadow")
+SOURCES+=("$BUILD/icons/luna-cursors");   TARGETS+=("$DATA/icons/luna-cursors")
+
+# Konflikte: Ziel existiert, gehört aber nicht uns
+for target in "${TARGETS[@]}"; do
+    if [[ -e "$target" || -L "$target" ]] && [[ -z "${OWNED[$(rel "$target")]:-}" ]]; then
+        die "$target existiert bereits und stammt nicht von diesem Projekt – nichts geändert. Bitte umbenennen oder entfernen."
+    fi
+done
+
+# --- alte Installation entfernen (Upgrade), dann neu kopieren --------------------
+if [[ -f "$MANIFEST" ]]; then
+    "$SCRIPT_DIR/uninstall.sh" --yes --quiet --keep-active
+fi
+
+mkdir -p "$STATE"
+tmp_manifest="$(mktemp "$STATE/install-manifest.XXXXXX")"
+trap 'rm -f "$tmp_manifest"' EXIT
+{
+    echo "# plasma-xp-overlay – installierte Dateien (f) und angelegte Ordner (d), relativ zu \$HOME"
+    echo "# installiert: $(date -Iseconds), Commit: $(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo unbekannt)"
+} > "$tmp_manifest"
+
+# legt fehlende Elternordner an und vermerkt sie
+make_parents() {
+    local dir="$1" missing=()
+    while [[ ! -d "$dir" ]]; do
+        missing+=("$dir")
+        dir="$(dirname "$dir")"
+    done
+    local i
+    for (( i=${#missing[@]}-1; i>=0; i-- )); do
+        mkdir "${missing[$i]}"
+        echo "d $(rel "${missing[$i]}")" >> "$tmp_manifest"
+    done
+}
+
+for i in "${!SOURCES[@]}"; do
+    src="${SOURCES[$i]}"; target="${TARGETS[$i]}"
+    make_parents "$(dirname "$target")"
+    cp -a "$src" "$target"
+    if [[ -d "$target" ]]; then
+        while IFS= read -r -d '' d; do echo "d $(rel "$d")" >> "$tmp_manifest"; done \
+            < <(find "$target" -type d -print0 | sort -z)
+        while IFS= read -r -d '' f; do echo "f $(rel "$f")" >> "$tmp_manifest"; done \
+            < <(find "$target" \( -type f -o -type l \) -print0 | sort -z)
+    else
+        echo "f $(rel "$target")" >> "$tmp_manifest"
+    fi
+    echo "  installiert  $(rel "$target")"
+done
+mv "$tmp_manifest" "$MANIFEST"
+trap - EXIT
+
+# Plasma soll neue Dateien sofort finden
+command -v kbuildsycoca6 >/dev/null 2>&1 && kbuildsycoca6 >/dev/null 2>&1 || true
+
+echo "Installation fertig ($(grep -c '^f ' "$MANIFEST") Dateien). Liste: $MANIFEST"
+
+# --- aktivieren ------------------------------------------------------------------
+if [[ $apply -eq 0 ]]; then
+    echo
+    echo "Noch nichts aktiviert. Aktivieren mit:  $0 --apply --no-build [--variant blue|olive|silver]"
+    echo "oder einzeln in den Systemeinstellungen (Farben, Zeiger, Hintergrundbild)."
+    exit 0
+fi
+
+for cmd in plasma-apply-colorscheme plasma-apply-cursortheme plasma-apply-wallpaperimage; do
+    command -v "$cmd" >/dev/null 2>&1 || die "$cmd fehlt – Aktivieren nur in einer Plasma-Sitzung möglich."
+done
+
+echo
+echo "Sichere die aktuelle Konfiguration vor dem Aktivieren …"
+backup="$("$SCRIPT_DIR/backup-config.sh" --label vor-install --quiet | tail -n1)"
+[[ -f "$backup/MANIFEST.tsv" ]] || die "Sicherung fehlgeschlagen – nichts aktiviert."
+echo "  Sicherung: $(basename "$backup")"
+
+failed=0
+echo "Aktiviere Farbschema $scheme …"
+plasma-apply-colorscheme "$scheme" || failed=1
+echo "Aktiviere Mauszeiger luna-cursors …"
+plasma-apply-cursortheme luna-cursors || failed=1
+echo "Setze Hintergrundbild …"
+plasma-apply-wallpaperimage "$DATA/wallpapers/XP-Meadow" || failed=1
+
+echo
+if [[ $failed -ne 0 ]]; then
+    echo "Mindestens ein Schritt ist fehlgeschlagen. Zurück zum vorherigen Zustand:"
+    echo "  $SCRIPT_DIR/restore-config.sh $(basename "$backup")"
+    exit 1
+fi
+echo "Aktiviert. Der Mauszeiger wechselt in manchen Programmen erst nach dem Neustart des Programms bzw. nach Neuanmeldung."
+echo "Zurück zum vorherigen Zustand:  $SCRIPT_DIR/restore-config.sh $(basename "$backup")"

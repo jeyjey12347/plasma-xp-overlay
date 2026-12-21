@@ -10,9 +10,11 @@ Nie zuerst im echten Profil. Erst im zweiten Benutzerkonto oder in einer VM, dan
 |---|---|---|
 | Tokens | `python3 tools/check-tokens.py` | Form von `tokens/luna.json` inkl. Varianten |
 | Token-Prüfer | `python3 tests/test-check-tokens.py` | dass der Prüfer kaputte Tokens wirklich ablehnt |
+| Farbschemata | `python3 tests/test-gen-colors.py` | aktuell gegenüber den Tokens, vollständig, WCAG-Kontraste |
+| Installieren/Entfernen | `./tests/test-install.sh` | Manifest, Upgrade, Aktivieren (mit Platzhaltern statt Plasma-Befehlen), fremde Dateien bleiben, `--restore` |
 | Sichern/Zurückspielen | `./tests/test-backup-restore.sh` | Sicherung, Probelauf, Zurückspielen, Entfernen neu angelegter Dateien, Symlinks, `pre-restore`, Rückgängigmachen, abgelehnte Pfade mit `..` – alles in einem temporären Home, das echte Home bleibt unberührt |
 
-Beide laufen ohne Plasma. Der Backup-Test hält plasmashell nie an (`--no-restart`).
+Alle laufen ohne Plasma. Der Backup-Test hält plasmashell nie an (`--no-restart`).
 
 ## Phase 0 – Abnahme auf dem echten Rechner
 
@@ -21,6 +23,18 @@ Beide laufen ohne Plasma. Der Backup-Test hält plasmashell nie an (`--no-restar
 3. `./scripts/backup-config.sh` → Ordner unter `~/.local/share/plasma-xp-overlay/` angelegt.
 4. `./scripts/restore-config.sh --dry-run` → meldet „keine“ Änderungen.
 5. Im **Testbenutzer**: Farbschema in den Systemeinstellungen ändern, dann `./scripts/restore-config.sh` → altes Farbschema ist nach Neuanmeldung zurück.
+
+## Phase 1 – Abnahme im Testbenutzer `xptest`
+
+1. Als `xptest` anmelden, Repo klonen: `git clone https://github.com/jeyjey12347/plasma-xp-overlay.git && cd plasma-xp-overlay`
+2. `./tests/test-install.sh` → „0 fehlgeschlagen“ (baut beim ersten Mal ca. 20 s).
+3. `./scripts/install.sh --apply` → Hintergrundbild, beiges Farbschema, eigene Zeiger.
+4. Ansehen: Dolphin, Kate, Systemeinstellungen. Zeiger: über Text (Strich), Link (Hand), Fensterrand (Doppelpfeile), Programmstart (Sanduhr).
+5. Varianten: `./scripts/install.sh --apply --no-build --variant olive` bzw. `--variant silver`.
+6. Screenshot je Variante: `spectacle -b -n -o tests/screenshots/phase1/plasma-<variante>.png`
+7. `./scripts/uninstall.sh --restore` → Ausgangszustand zurück (nach Neuanmeldung prüfen).
+
+Erwartet in Phase 1: Fensterleisten bleiben noch Breeze (kommt in Phase 3), Buttons/Scrollbalken noch Breeze (Phase 4), Taskleiste noch Breeze (Phase 2).
 
 ## Testmatrix (ab Phase 1)
 

@@ -7,6 +7,16 @@ Jede übernommene Datei oder jeder abgeleitete Code wird hier eingetragen, **bev
 | Farbwerte und Verlaufsstopps als Referenz (nur Zahlen, keine Dateien übernommen) | XP.css 0.2.6 von Adam Hammad und Jordan Scales (npm `xp.css`, github.com/botoxparty/XP.css), `themes/XP/` | MIT | `tokens/luna.json` (Status `abgeglichen`) | 2026-12-21 |
 | Lizenztexte GPL-2.0-or-later, CC-BY-SA-4.0 | SPDX License List Data (github.com/spdx/license-list-data) | jeweilige Lizenztexte | `LICENSES/` | 2026-12-21 |
 
+## Eigene Werke dieses Projekts
+
+| Was | Wo | Lizenz |
+|---|---|---|
+| Hintergrundbild „Luna-Wiese“ (prozedural, eigene Komposition) | `tools/make-wallpaper.py`, `src/wallpaper/XP-Meadow/` | CC-BY-SA-4.0 |
+| Mauszeiger „Luna-Zeiger“ (eigene Zeichnungen) | `tools/make-cursors.py` | CC-BY-SA-4.0 |
+| Farbschemata | `tools/gen-colors.py`, `src/colors/` | GPL-2.0-or-later |
+
+Nicht mitgeliefert, nur zur Laufzeit geerbt: fehlende Mauszeiger kommen aus dem auf dem System installierten Breeze-Theme (`Inherits=breeze_cursors`).
+
 ## Geplant, noch nicht übernommen
 
 | Was | Quelle | Lizenz (zu prüfen) | Phase |
