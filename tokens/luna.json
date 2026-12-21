@@ -103,6 +103,41 @@
       "value": "#98B8EA",
       "use": "blauer Rand der fokussierten/Standard-Schaltfläche",
       "status": "abgeglichen"
+    },
+    "titlebar.text.inactive": {
+      "value": "#D8E4F8",
+      "use": "Titeltext inaktiver Fenster",
+      "status": "ungeprueft"
+    },
+    "secondary.text": {
+      "value": "#716F64",
+      "use": "weniger wichtiger Text (Untertitel, Hinweise)",
+      "status": "ungeprueft"
+    },
+    "view.background.alternate": {
+      "value": "#F7F7F2",
+      "use": "jede zweite Zeile in Listen",
+      "status": "ungeprueft"
+    },
+    "link.visited": {
+      "value": "#800080",
+      "use": "besuchte Links",
+      "status": "ungeprueft"
+    },
+    "status.negative": {
+      "value": "#C00000",
+      "use": "Fehler, Warnung rot",
+      "status": "ungeprueft"
+    },
+    "status.neutral": {
+      "value": "#A86A00",
+      "use": "Hinweis, Warnung gelb/braun",
+      "status": "ungeprueft"
+    },
+    "status.positive": {
+      "value": "#008000",
+      "use": "Erfolg",
+      "status": "ungeprueft"
     }
   },
   "gradients": {
@@ -338,6 +373,11 @@
         "startmenu.right.background": {
           "value": "#E5EBD3",
           "status": "ungeprueft"
+        },
+        "selection.text": {
+          "value": "#000000",
+          "status": "ungeprueft",
+          "_hinweis": "schwarz statt weiß: weiß auf #93A070 hätte nur Kontrast 2,8"
         }
       },
       "gradients": {
@@ -347,15 +387,15 @@
           "stops": [
             {
               "offset": 0.0,
-              "color": "#8CA165"
+              "color": "#A2B67C"
             },
             {
               "offset": 0.5,
-              "color": "#C5D2A1"
+              "color": "#849860"
             },
             {
               "offset": 1.0,
-              "color": "#8BA169"
+              "color": "#77894F"
             }
           ]
         },
@@ -428,6 +468,14 @@
         },
         "startmenu.right.background": {
           "value": "#EEF0F6",
+          "status": "ungeprueft"
+        },
+        "titlebar.text.inactive": {
+          "value": "#808080",
+          "status": "ungeprueft"
+        },
+        "selection.text": {
+          "value": "#000000",
           "status": "ungeprueft"
         }
       },
