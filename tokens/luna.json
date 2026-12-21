@@ -5,12 +5,14 @@
     "status": "startwerte",
     "hinweis": "Alle Werte sind Näherungen aus dem Gedächtnis (Strukturplan, Abschnitt 5). Gegen eine eigene Referenzskizze des Nutzers abgleichen, bevor daraus Dateien generiert werden. Felder mit \"status\": \"ungeprueft\" stammen nicht aus dem Plan, sondern wurden in Phase 0 ergänzt.",
     "einheiten": "Längen in logischen Pixeln bei 100 % Skalierung; Schriftgrößen in pt.",
-    "hinweis_varianten": "Basis (colors/gradients/metrics/fonts) ist die blaue Variante. Unter \"variants\" stehen nur Abweichungen; ein Generator setzt Basis + Abweichungen zusammen. Alle Varianten-Werte sind Schätzungen aus dem Gedächtnis."
+    "hinweis_varianten": "Basis (colors/gradients/metrics/fonts) ist die blaue Variante. Unter \"variants\" stehen nur Abweichungen; ein Generator setzt Basis + Abweichungen zusammen. Alle Varianten-Werte sind Schätzungen aus dem Gedächtnis.",
+    "status_werte": "ohne status = Startwert aus dem Plan; \"abgeglichen\" = Zahlenwert mit XP.css (MIT, npm-Paket xp.css 0.2.6, themes/XP) verglichen; \"ungeprueft\" = Schätzung. Aus XP.css werden nur Zahlenwerte übernommen, keine Dateien."
   },
   "colors": {
     "window.background": {
       "value": "#ECE9D8",
-      "use": "Fensterfläche (beige)"
+      "use": "Fensterfläche (beige)",
+      "status": "abgeglichen"
     },
     "window.text": {
       "value": "#000000",
@@ -34,18 +36,19 @@
       "use": "Titel der Fensterleiste, fett, leichter Schatten"
     },
     "titlebar.text.shadow": {
-      "value": "#0A1883",
-      "use": "Schatten unter dem Titeltext",
-      "status": "ungeprueft"
+      "value": "#0F1089",
+      "use": "Schatten unter dem Titeltext (1 px nach rechts unten)",
+      "status": "abgeglichen"
     },
     "window.border": {
       "value": "#0831D9",
-      "use": "Rahmen links/rechts/unten (aktiv)"
+      "use": "Rahmen links/rechts/unten (aktiv)",
+      "status": "abgeglichen"
     },
     "button.border": {
       "value": "#003C74",
       "use": "dunkelblaue Kontur von Schaltflächen",
-      "status": "ungeprueft"
+      "status": "abgeglichen"
     },
     "tooltip.background": {
       "value": "#FFFFE1",
@@ -80,24 +83,65 @@
       "value": "#ACA899",
       "use": "deaktivierter Text",
       "status": "ungeprueft"
+    },
+    "window.border.dark": {
+      "value": "#001EA0",
+      "use": "dunkle Innenkante des Fensterrahmens rechts/unten",
+      "status": "abgeglichen"
+    },
+    "input.border": {
+      "value": "#7F9DB9",
+      "use": "Rahmen von Eingabefeldern, Listen, Comboboxen",
+      "status": "abgeglichen"
+    },
+    "button.hover.glow": {
+      "value": "#F8B636",
+      "use": "oranger Leuchtrand bei Hover über Schaltflächen",
+      "status": "abgeglichen"
+    },
+    "button.focus.glow": {
+      "value": "#98B8EA",
+      "use": "blauer Rand der fokussierten/Standard-Schaltfläche",
+      "status": "abgeglichen"
     }
   },
   "gradients": {
-    "_hinweis": "Stopp-Positionen sind gleichmäßig verteilt, solange keine Referenz vorliegt. Richtung: von oben nach unten (titlebar, taskbar, tray) bzw. von links nach rechts (startbutton) – zu prüfen.",
+    "_hinweis": "Stopp-Positionen mit status \"abgeglichen\" stammen aus XP.css; die übrigen sind gleichmäßig verteilt geschätzt.",
     "titlebar.active": {
       "direction": "vertical",
+      "status": "abgeglichen",
       "stops": [
         {
           "offset": 0.0,
-          "color": "#0058EE"
+          "color": "#0997FF"
         },
         {
-          "offset": 0.5,
-          "color": "#3593FF"
+          "offset": 0.08,
+          "color": "#0053EE"
+        },
+        {
+          "offset": 0.4,
+          "color": "#0050EE"
+        },
+        {
+          "offset": 0.88,
+          "color": "#0066FF"
+        },
+        {
+          "offset": 0.93,
+          "color": "#0066FF"
+        },
+        {
+          "offset": 0.95,
+          "color": "#005BFF"
+        },
+        {
+          "offset": 0.96,
+          "color": "#003DD7"
         },
         {
           "offset": 1.0,
-          "color": "#0054E3"
+          "color": "#003DD7"
         }
       ]
     },
@@ -154,6 +198,62 @@
         {
           "offset": 1.0,
           "color": "#0C6AC9"
+        }
+      ]
+    },
+    "button.background": {
+      "direction": "vertical",
+      "status": "abgeglichen",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#FFFFFF"
+        },
+        {
+          "offset": 0.86,
+          "color": "#ECEBE5"
+        },
+        {
+          "offset": 1.0,
+          "color": "#D8D0C4"
+        }
+      ]
+    },
+    "progressbar.chunk": {
+      "direction": "vertical",
+      "status": "abgeglichen",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#ACEDAD"
+        },
+        {
+          "offset": 0.14,
+          "color": "#7BE47D"
+        },
+        {
+          "offset": 0.28,
+          "color": "#4CDA50"
+        },
+        {
+          "offset": 0.42,
+          "color": "#2ED330"
+        },
+        {
+          "offset": 0.57,
+          "color": "#42D845"
+        },
+        {
+          "offset": 0.71,
+          "color": "#76E275"
+        },
+        {
+          "offset": 0.85,
+          "color": "#8FE791"
+        },
+        {
+          "offset": 1.0,
+          "color": "#FFFFFF"
         }
       ]
     }

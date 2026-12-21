@@ -4,6 +4,7 @@ Jede übernommene Datei oder jeder abgeleitete Code wird hier eingetragen, **bev
 
 | Was | Quelle | Lizenz | Wo im Repo | geprüft am |
 |---|---|---|---|---|
+| Farbwerte und Verlaufsstopps als Referenz (nur Zahlen, keine Dateien übernommen) | XP.css 0.2.6 von Adam Hammad und Jordan Scales (npm `xp.css`, github.com/botoxparty/XP.css), `themes/XP/` | MIT | `tokens/luna.json` (Status `abgeglichen`) | 2026-12-21 |
 | Lizenztexte GPL-2.0-or-later, CC-BY-SA-4.0 | SPDX License List Data (github.com/spdx/license-list-data) | jeweilige Lizenztexte | `LICENSES/` | 2026-12-21 |
 
 ## Geplant, noch nicht übernommen

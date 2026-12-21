@@ -2,6 +2,33 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Offene Entscheidungen 2–6 – 2026-12-21
+
+### 2. Taskleiste: frei wählbar
+Standard ist unten (wie XP), der Nutzer kann sie an jeden Rand ziehen. Folgen:
+- Plasma-Style-SVGs (`panel-background`, `tasks`, `systemtray`) brauchen Varianten für alle vier Ränder (Plasma-Präfixe `north-`, `south-`, `west-`, `east-`) bzw. müssen symmetrisch funktionieren.
+- Start-Button und Task-Knöpfe müssen auch in einer senkrechten Leiste gut aussehen (Text kann dort entfallen, nur Icon).
+- Abnahme Phase 2 und 5 prüft alle vier Positionen, Schwerpunkt bleibt unten.
+
+### 3. Startmenü: wie im XP-Original
+Zweispaltiges Menü wie im XP-Standard (Plan 6.7). Das „klassische Startmenü“ war in XP nur eine Zusatzoption; es ist **nicht** Teil von v1 und kann später als eigenes Plasmoid dazukommen, falls gewünscht.
+
+### 4. GTK: vorläufig „passend genug“
+Plan-Standard, bis der Nutzer anders entscheidet (Rückfrage gestellt, was GTK ist).
+
+### 5. Testumgebung: zweiter Benutzer
+Ein eigener Testbenutzer (Vorschlag: `xptest`) auf demselben Rechner. Anlegen braucht root – das macht der Nutzer selbst. Darin wird das Repo separat geklont; das eigene Profil bleibt bis zur Abnahme jeder Phase unberührt.
+
+### 6. Farbreferenz: Standard-Windows-XP
+Es gibt keine eigene Skizze. Abgleich deshalb in zwei Stufen:
+1. **Zahlenwerte** gegen XP.css (MIT-Lizenz, npm-Paket `xp.css` 0.2.6, `themes/XP/`), ein CSS-Nachbau des XP-Looks. Übernommen werden **nur Zahlenwerte** (Farben, Verlaufsstopps, Radius) – keine Dateien. XP.css enthält u. a. eine „MS Sans Serif“-Schrift unklarer Herkunft; davon wird nichts verwendet.
+   - bestätigt: Fenster-Beige `#ECE9D8`, Rahmen `#0831D9`, Button-Kontur `#003C74`, Radius oben 8 px
+   - präzisiert: Verlauf der aktiven Titelleiste (8 Stopps statt 3), Titeltext-Schatten `#0F1089`
+   - neu: dunkle Rahmen-Innenkante, Eingabefeld-Rahmen, Button-Verlauf, Hover-/Fokus-Leuchtrand, Fortschrittsbalken-Grün
+   - XP.css hat nur Blau: Oliv, Silber, Taskleiste, Infobereich und Startmenü bleiben Schätzungen.
+2. **Sichtvergleich** mit Screenshots jeder Phase; der Nutzer beurteilt, ob es „nach XP“ aussieht, und wir passen die Tokens an.
+Keine Windows-Screenshots oder -Dateien im Repo (Plan 1, Arbeitsregel 9).
+
 ## Offene Entscheidung 1: Farbvarianten – 2026-12-21
 
 **Entscheidung des Nutzers:** alle drei Varianten wie im Original – Blau (Standard), Olivgrün, Silber.

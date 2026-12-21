@@ -6,6 +6,8 @@ Die Quelle der Wahrheit ist `tokens/luna.json`. Diese Seite erklärt das Format;
 
 Alle Werte sind **Startwerte** aus dem Strukturplan (Abschnitt 5), aus dem Gedächtnis geschätzt. Bevor in Phase 1 daraus `.colors`, Kvantum- und GTK-Dateien generiert werden, gleichen wir sie gegen eine Referenzskizze oder einen eigenen Screenshot von dir ab.
 
+Werte mit `"status": "abgeglichen"` wurden mit XP.css (MIT) verglichen, siehe `DECISIONS.md`, Entscheidung 6.
+
 Werte mit `"status": "ungeprueft"` stehen nicht im Plan, sondern wurden in Phase 0 ergänzt, weil die Generatoren sie brauchen werden (z. B. Hintergrund von Listen, deaktivierter Text, Button-Kontur).
 
 ## Aufbau von `luna.json`
