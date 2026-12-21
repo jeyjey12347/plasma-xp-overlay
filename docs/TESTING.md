@@ -23,12 +23,12 @@ Beide laufen ohne Plasma. Der Backup-Test hält plasmashell nie an (`--no-restar
 
 ## Testmatrix (ab Phase 1)
 
-- Skalierung 100 %, 125 %, 150 %
-- ein Monitor / zwei Monitore
+- Skalierung **120 % (Hauptfall: Laptop 1920×1080, Faktor 1,2)**, dazu 100 % und 150 %
+- ein Monitor (Laptop); zwei Monitore nur, falls einer angeschlossen wird
 - Hell/Dunkel-Schalter darf das Theme nicht zerstören (Theme ist bewusst nur hell)
 - KDE-Apps: Dolphin, Kate, Konsole, Systemeinstellungen
 - GTK: Firefox
-- Flatpak (falls vorhanden): sieht Benutzer-Themes nicht automatisch – dokumentieren
+- Flatpak: derzeit nicht installiert, entfällt. Falls später genutzt: sieht Benutzer-Themes nicht automatisch – dokumentieren
 
 ## Einzeltests je Schicht
 

@@ -2,6 +2,61 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Phase 0 – Auswertung der Umgebung – 2026-12-21
+
+Grundlage: `docs/ENVIRONMENT.md` vom 2026-12-21 (Commit „Umgebung geprüft“).
+
+### Bestätigt bzw. abweichend vom Plan
+| Annahme im Plan | Tatsächlich | Folge |
+|---|---|---|
+| CachyOS, pacman | ja | – |
+| Plasma 6.7.x | **6.8.4** (KF 6.33, Qt 6.12.1) | Die Aurorae-Macken aus Plan 2/6.3 beziehen sich auf 6.7. In Phase 3 neu prüfen, nicht voraussetzen. |
+| Wayland | ja | Screenshots mit `spectacle`, kein X11-Werkzeug. |
+| SDDM oder Plasma Login Manager | **SDDM 0.21** | Phase 8 (Login-Screen) ist möglich, braucht aber root → nur nach Rückfrage. |
+| Grafik | Intel UHD 620 (i915) | Panel ist ohnehin opak geplant; kein Blur nötig. |
+
+### Wichtigster Prüffall: 120 % Skalierung
+Einziger Bildschirm: 1920×1080 (Laptop) mit Skalierung 1,2. Bei fraktionaler Skalierung landen 1-px-Linien auf halben Pixeln und wirken unscharf. Darum gilt ab Phase 1:
+- 120 % ist der Hauptprüffall, 100 %/150 % zusätzlich.
+- SVG-Elemente mit dünnen Linien (Fensterrahmen, Tooltip-Rand, Taskbar-Kanten) bei 120 % sichtprüfen.
+- Cursor: Plasma 6 kann neben Xcursor-Bitmaps auch skalierbare SVG-Cursor (`cursors_scalable/`, so macht es Breeze). Prüfen, ob wir beides liefern – Xcursor als Rückfall für Programme, die SVG-Cursor nicht kennen. **Ungeprüft, in Phase 1 am System verifizieren.**
+
+### Fensterdekoration
+Installiert sind `org.kde.kwin.aurorae.so` **und** `org.kde.kwin.aurorae.v2.so`. In Phase 3 klären, welches Plugin SVG-Themes aus `~/.local/share/aurorae/themes/` lädt und ob v2 die 6.7-Macken behebt.
+
+### Startmenü-Basis
+Das QML-Modell `org.kde.plasma.private.kicker` ist vorhanden (`/usr/lib/qt6/qml/org/kde/plasma/private/kicker`). Das Kicker-Plasmoid selbst lag nicht als QML-Ordner vor – in Plasma 6 sind viele Plasmoids als Plugin mit eingebettetem QML kompiliert. `check-env.sh` sucht jetzt auch dort. Für den Fork nehmen wir den QML-Quelltext aus plasma-desktop im Stand **v6.8.4** (passend zur installierten Version), Lizenz an den Dateiköpfen prüfen.
+
+### Fehlende Werkzeuge
+| Paket | Wofür | Phase | nötig? |
+|---|---|---|---|
+| `xorg-xcursorgen` | Cursor aus PNG bauen | 1 | ja |
+| `kvantum` | Qt-Widget-Stil | 4 | ja |
+| `plasma-sdk` | `plasmoidviewer` | 2, 5 | optional – `plasmawindowed` ist vorhanden |
+| `inkscape` | – | – | nein, `rsvg-convert` reicht |
+| `vorbis-tools` | – | 7 | voraussichtlich nein, falls ffmpeg libvorbis/libopus hat (prüft `check-env.sh` jetzt) |
+| `kvantum-qt5` | Qt5-Apps | 4 | nur falls Qt5-Apps genutzt werden (`qt5-base` ist installiert) |
+
+Installiert wird nichts automatisch (Arbeitsregel 2); der Nutzer entscheidet.
+
+### Flatpak
+Nicht installiert → Flatpak-Zeile der Testmatrix entfällt vorerst.
+
+### Schriften (Hypothese, noch keine Entscheidung)
+Keine Tahoma, Trebuchet oder Wine-Schriften vorhanden. Kandidaten unter den installierten Schriften:
+- **UI (Tahoma-Ersatz):** *DejaVu Sans Condensed* – DejaVu stammt von Bitstream Vera ab, das Verdana ähnelt; Tahoma ist die schmale Schwester von Verdana. Alternativ Noto Sans.
+- **Titel (Trebuchet-Ersatz):** *Fira Sans* oder *Open Sans* (beide humanistisch).
+Entscheidung mit Vergleichs-Screenshot einer Fensterleiste bei 120 %, spätestens Phase 3.
+
+### Ausgangszustand
+Aktiv ist Breeze Dark (globales Design, Farben, Icons). Der Wechsel auf ein helles Theme ändert also fast alles – ein weiterer Grund, zuerst im Testbenutzer zu prüfen. Die erste echte Sicherung (`backup-20261221-124908`) ist angelegt und per `--dry-run` geprüft.
+
+### check-env.sh korrigiert
+- Kicker auch als kompiliertes Plugin suchen.
+- `kpackagetool6 --global`, sonst werden nur Pakete im Benutzerordner gelistet (daher vorher „–“).
+- Schriftliste auf Familiennamen gekürzt, DejaVu Sans Condensed und Liberation Sans Narrow ergänzt.
+- ffmpeg-Encoder für Sounds prüfen; `qtpaths6` entfernt (unter Arch nicht im PATH, pacman-Version reicht).
+
 ## Phase 0 – 2026-12-21
 
 ### Umgebungsprüfung als Skript statt Direktprüfung

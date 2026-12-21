@@ -60,7 +60,7 @@ report() {
     echo "|---|---|"
     echo "| CachyOS, Arch-Basis, pacman | $(cell "$os_name (ID=$os_id, ID_LIKE=$os_like); pacman: $(have pacman && echo ja || echo nein)") |"
     echo "| Plasma 6.x | $(cell "$(first plasmashell --version)") |"
-    echo "| Qt 6 | $(cell "qt6-base: $(pkg qt6-base); qtpaths6 --qt-version: $(first qtpaths6 --qt-version)") |"
+    echo "| Qt 6 | $(cell "qt6-base: $(pkg qt6-base)") |"
     echo "| KDE Frameworks 6 | $(cell "kconfig: $(pkg kconfig); libplasma: $(pkg libplasma)") |"
     echo "| Sitzung | $(cell "XDG_SESSION_TYPE=${XDG_SESSION_TYPE:-?}, XDG_CURRENT_DESKTOP=${XDG_CURRENT_DESKTOP:-?}, KDE_SESSION_VERSION=${KDE_SESSION_VERSION:-?}") |"
     echo "| Login-Manager | $(cell "${dm_name:-nicht ermittelbar}") |"
@@ -133,7 +133,9 @@ report() {
     echo "| Was | Ergebnis |"
     echo "|---|---|"
     local kicker_pkg kicker_qml deco_plugins aurorae_dir
-    kicker_pkg="$(ls -d /usr/share/plasma/plasmoids/org.kde.plasma.kicker 2>/dev/null)"
+    # Plasma 6 liefert viele Plasmoids als kompiliertes Plugin (QML eingebettet) statt als Ordner
+    kicker_pkg="$(ls -d /usr/share/plasma/plasmoids/org.kde.plasma.kicker \
+                       /usr/lib/qt6/plugins/plasma/applets/org.kde.plasma.kicker.so 2>/dev/null | tr '\n' ' ')"
     kicker_qml="$(ls -d /usr/lib/qt6/qml/org/kde/plasma/private/kicker 2>/dev/null)"
     deco_plugins="$(ls /usr/lib/qt6/plugins/org.kde.kdecoration3/ 2>/dev/null | tr '\n' ' ')"
     if [[ -z "$deco_plugins" ]]; then
@@ -146,15 +148,24 @@ report() {
     echo "| Fensterdeko-Plugins | $(cell "$deco_plugins") |"
     echo "| Aurorae-Systemthemes | $(cell "${aurorae_dir:-nicht gefunden}") |"
     if have kpackagetool6; then
-        echo "| Fensterwechsler (KWin/WindowSwitcher) | $(cell "$(kpackagetool6 --list --type KWin/WindowSwitcher 2>/dev/null | tail -n +2)") |"
-        echo "| Globale Designs (Plasma/LookAndFeel) | $(cell "$(kpackagetool6 --list --type Plasma/LookAndFeel 2>/dev/null | tail -n +2)") |"
+        # --global: systemweite Pakete; ohne die Option nur ~/.local/share
+        echo "| Fensterwechsler (KWin/WindowSwitcher, global) | $(cell "$(kpackagetool6 --global --list --type KWin/WindowSwitcher 2>/dev/null | tail -n +2)") |"
+        echo "| Globale Designs (Plasma/LookAndFeel, global) | $(cell "$(kpackagetool6 --global --list --type Plasma/LookAndFeel 2>/dev/null | tail -n +2)") |"
+    fi
+    local tabbox_dirs
+    tabbox_dirs="$(ls -d /usr/share/kwin/tabbox /usr/share/kwin-wayland/tabbox 2>/dev/null | tr '\n' ' ')"
+    echo "| Fensterwechsler-Ordner | $(cell "${tabbox_dirs:-nicht gefunden}") |"
+    if have ffmpeg; then
+        echo "| ffmpeg-Encoder für .oga (Sounds) | $(cell "$(ffmpeg -hide_banner -encoders 2>/dev/null | awk '/libvorbis|libopus/ {print $2}')") |"
     fi
     echo
     echo "## Schriften (Kandidaten für Tahoma-/Trebuchet-Ersatz)"
     echo
     echo '```'
     if have fc-list; then
-        fc-list : family 2>/dev/null | grep -iE 'tahoma|trebuchet|noto sans$|dejavu sans$|liberation sans|wine|fira sans|open sans|ubuntu$' | sort -u || echo "keine Treffer"
+        fc-list : family 2>/dev/null | cut -d, -f1 | sort -u \
+            | grep -iE '^(tahoma|trebuchet.*|noto sans|dejavu sans( condensed)?|liberation sans( narrow)?|.*wine.*|fira sans( condensed)?|open sans|ubuntu|verdana)$' \
+            || echo "keine Treffer"
     else
         echo "fc-list nicht vorhanden"
     fi
