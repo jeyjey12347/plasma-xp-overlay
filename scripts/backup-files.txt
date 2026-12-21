@@ -1,0 +1,37 @@
+# Dateien und Ordner, die backup-config.sh sichert und restore-config.sh zurückspielt.
+# Pfade relativ zu $HOME. Ein abschließender "/" kennzeichnet einen Ordner.
+# Leerzeilen und Zeilen mit "#" werden ignoriert.
+
+# Plasma / KWin
+.config/kdeglobals
+.config/kwinrc
+.config/kwinrulesrc
+.config/plasmarc
+.config/plasmashellrc
+.config/plasma-org.kde.plasma.desktop-appletsrc
+.config/kcminputrc
+.config/ksplashrc
+.config/kscreenlockerrc
+.config/breezerc
+.config/auroraerc
+.config/kdedefaults/
+
+# Kvantum
+.config/Kvantum/kvantum.kvconfig
+
+# GTK
+.config/gtk-3.0/settings.ini
+.config/gtk-3.0/gtk.css
+.config/gtk-3.0/colors.css
+.config/gtk-4.0/settings.ini
+.config/gtk-4.0/gtk.css
+.config/gtk-4.0/colors.css
+.gtkrc-2.0
+.config/xsettingsd/xsettingsd.conf
+
+# Cursor-Standard (Vererbung über "default")
+.icons/default/index.theme
+.local/share/icons/default/index.theme
+
+# Schrift-Fallbacks (falls später per fontconfig gesetzt)
+.config/fontconfig/fonts.conf

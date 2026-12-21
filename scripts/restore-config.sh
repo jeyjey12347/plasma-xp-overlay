@@ -1,0 +1,206 @@
+#!/usr/bin/env bash
+# restore-config.sh – spielt eine mit backup-config.sh erstellte Sicherung zurück.
+#
+# Not-Aus, falls die Oberfläche kaputt aussieht:
+#   1. Strg+Alt+F3 drücken, anmelden
+#   2. cd <projektordner> && ./scripts/restore-config.sh
+#   3. Strg+Alt+F1 (oder F2) zurück zur grafischen Sitzung; im Zweifel neu anmelden
+#
+# Ablauf:
+#   - wählt die neueste Sicherung, die nicht selbst eine "pre-restore"-Sicherung ist
+#     (oder die angegebene)
+#   - sichert zuerst den aktuellen Zustand (Label "pre-restore"), damit auch das
+#     Zurückspielen rückgängig gemacht werden kann
+#   - hält plasmashell an, damit es die Dateien nicht mit seinem Speicherstand
+#     überschreibt, spielt die Dateien zurück und startet plasmashell wieder
+#   - Dateien, die es zum Zeitpunkt der Sicherung nicht gab, werden entfernt –
+#     aber erst, nachdem sie in der pre-restore-Sicherung liegen
+#
+# Aufruf:
+#   ./scripts/restore-config.sh                  # neueste Sicherung, mit Rückfrage
+#   ./scripts/restore-config.sh --list           # Sicherungen anzeigen
+#   ./scripts/restore-config.sh backup-2026...   # bestimmte Sicherung (Name oder Pfad)
+#   ./scripts/restore-config.sh --dry-run        # nur anzeigen, nichts ändern
+#   ./scripts/restore-config.sh --yes            # ohne Rückfrage
+#   ./scripts/restore-config.sh --no-restart     # plasmashell nicht anhalten/neu starten
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BACKUP_ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/plasma-xp-overlay"
+
+dry_run=0
+assume_yes=0
+restart=1
+target=""
+
+usage() {
+    sed -n '2,26p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+}
+die() { printf 'FEHLER: %s\n' "$*" >&2; exit 1; }
+
+list_backups() {
+    # neueste zuerst
+    find "$BACKUP_ROOT" -mindepth 1 -maxdepth 1 -type d -name 'backup-*' 2>/dev/null \
+        | sort -r
+}
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --list)
+            found=0
+            while IFS= read -r d; do
+                found=1
+                printf '%s\t%s\n' "$(basename "$d")" "$(grep -m1 '^vorhanden:' "$d/INFO.txt" 2>/dev/null || echo '?')"
+            done < <(list_backups)
+            [[ $found -eq 1 ]] || echo "Keine Sicherungen in $BACKUP_ROOT"
+            exit 0 ;;
+        --dry-run) dry_run=1; shift ;;
+        --yes|-y) assume_yes=1; shift ;;
+        --no-restart) restart=0; shift ;;
+        -h|--help) usage; exit 0 ;;
+        -*) die "Unbekannte Option: $1 (siehe --help)" ;;
+        *)
+            [[ -z "$target" ]] || die "Bitte nur eine Sicherung angeben"
+            target="$1"; shift ;;
+    esac
+done
+
+[[ "$(id -u)" -ne 0 ]] || die "Bitte nicht als root ausführen."
+
+# --- Sicherung auswählen -----------------------------------------------------
+if [[ -z "$target" ]]; then
+    while IFS= read -r d; do
+        case "$(basename "$d")" in
+            *-pre-restore|*-pre-restore-[0-9]*) continue ;;
+        esac
+        target="$d"; break
+    done < <(list_backups)
+    [[ -n "$target" ]] || die "Keine Sicherung gefunden in $BACKUP_ROOT"
+elif [[ "$target" != */* ]]; then
+    target="$BACKUP_ROOT/$target"
+fi
+target="${target%/}"
+manifest="$target/MANIFEST.tsv"
+[[ -f "$manifest" ]] || die "Keine gültige Sicherung (MANIFEST.tsv fehlt): $target"
+
+# Manifest einlesen und Pfade prüfen (keine absoluten Pfade, kein "..")
+declare -a M_STATUS=() M_TYPE=() M_PATH=() M_SUM=()
+while IFS=$'\t' read -r status type rel sum; do
+    [[ "$status" == \#* || -z "$status" ]] && continue
+    [[ "$status" == present || "$status" == absent ]] || die "Manifest beschädigt: Status '$status'"
+    [[ "$type" == file || "$type" == dir ]] || die "Manifest beschädigt: Typ '$type'"
+    [[ "$rel" != /* && "/$rel/" != */../* && -n "$rel" ]] || die "Manifest enthält unzulässigen Pfad: $rel"
+    if [[ "$status" == present && ! -e "$target/files/$rel" ]]; then
+        die "Sicherung unvollständig, Datei fehlt: $rel"
+    fi
+    M_STATUS+=("$status"); M_TYPE+=("$type"); M_PATH+=("$rel"); M_SUM+=("$sum")
+done < "$manifest"
+
+# --- Plan anzeigen -----------------------------------------------------------
+echo "Sicherung: $(basename "$target")"
+[[ -f "$target/INFO.txt" ]] && sed 's/^/  /' "$target/INFO.txt"
+echo
+echo "Geplante Änderungen in $HOME:"
+changes=0
+for i in "${!M_PATH[@]}"; do
+    rel="${M_PATH[$i]}"; cur="$HOME/$rel"
+    if [[ "${M_STATUS[$i]}" == present ]]; then
+        if [[ "${M_TYPE[$i]}" == file && -f "$cur" ]] \
+           && [[ "$(sha256sum "$cur" | cut -d' ' -f1)" == "${M_SUM[$i]}" ]]; then
+            continue
+        fi
+        if [[ "${M_TYPE[$i]}" == dir && -d "$cur" ]] && diff -rq "$target/files/$rel" "$cur" >/dev/null 2>&1; then
+            continue
+        fi
+        echo "  zurückspielen  $rel"; changes=$((changes + 1))
+    elif [[ -e "$cur" || -L "$cur" ]]; then
+        echo "  entfernen      $rel   (gab es bei der Sicherung noch nicht)"; changes=$((changes + 1))
+    fi
+done
+if [[ $changes -eq 0 ]]; then
+    echo "  keine – der aktuelle Stand entspricht bereits der Sicherung."
+    exit 0
+fi
+echo
+
+if [[ $dry_run -eq 1 ]]; then
+    echo "Probelauf (--dry-run): nichts geändert."
+    exit 0
+fi
+
+if [[ $assume_yes -ne 1 ]]; then
+    [[ -t 0 ]] || die "Keine Rückfrage möglich (kein Terminal). Mit --yes bestätigen."
+    read -r -p "Fortfahren? [j/N] " answer
+    [[ "$answer" =~ ^[jJyY]$ ]] || { echo "Abgebrochen."; exit 1; }
+fi
+
+# --- plasmashell anhalten ----------------------------------------------------
+stopped_plasma=0
+if [[ $restart -eq 1 ]] && command -v systemctl >/dev/null 2>&1 \
+   && systemctl --user is-active --quiet plasma-plasmashell.service 2>/dev/null; then
+    echo "Halte plasmashell an …"
+    systemctl --user stop plasma-plasmashell.service
+    stopped_plasma=1
+fi
+restart_plasma() {
+    if [[ $stopped_plasma -eq 1 ]]; then
+        echo "Starte plasmashell …"
+        systemctl --user start plasma-plasmashell.service || \
+            echo "WARNUNG: plasmashell ließ sich nicht starten – bitte neu anmelden." >&2
+        stopped_plasma=0
+    fi
+}
+trap restart_plasma EXIT
+
+# --- aktuellen Zustand sichern -----------------------------------------------
+pre="$("$SCRIPT_DIR/backup-config.sh" --label pre-restore --quiet | tail -n1)"
+[[ -f "$pre/MANIFEST.tsv" ]] || die "Sicherung des aktuellen Zustands fehlgeschlagen – nichts geändert."
+echo "Aktueller Zustand gesichert: $(basename "$pre")"
+
+# --- zurückspielen -----------------------------------------------------------
+errors=0
+for i in "${!M_PATH[@]}"; do
+    rel="${M_PATH[$i]}"; cur="$HOME/$rel"; src="$target/files/$rel"
+    if [[ "${M_STATUS[$i]}" == present ]]; then
+        mkdir -p "$(dirname "$cur")"
+        if [[ "${M_TYPE[$i]}" == file ]]; then
+            # cp folgt einem Symlink am Ziel und schreibt in dessen Zieldatei –
+            # so bleiben Dotfile-Symlinks erhalten
+            cp --preserve=mode,timestamps "$src" "$cur"
+            if [[ "$(sha256sum "$cur" | cut -d' ' -f1)" != "${M_SUM[$i]}" ]]; then
+                echo "FEHLER: Prüfsumme stimmt nach dem Zurückspielen nicht: $rel" >&2
+                errors=$((errors + 1))
+            fi
+        else
+            if [[ -e "$cur" || -L "$cur" ]]; then
+                [[ -e "$pre/files/$rel" ]] || { echo "FEHLER: $rel nicht in pre-restore gesichert, übersprungen" >&2; errors=$((errors + 1)); continue; }
+                rm -rf -- "$cur"
+            fi
+            cp -R --preserve=mode,timestamps "$src" "$cur"
+        fi
+    elif [[ -e "$cur" || -L "$cur" ]]; then
+        if [[ -e "$pre/files/$rel" ]]; then
+            rm -rf -- "$cur"
+        else
+            echo "FEHLER: $rel nicht in pre-restore gesichert, wird nicht entfernt" >&2
+            errors=$((errors + 1))
+        fi
+    fi
+done
+
+restart_plasma
+trap - EXIT
+
+if command -v qdbus6 >/dev/null 2>&1 && [[ $restart -eq 1 ]]; then
+    qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+fi
+
+echo
+if [[ $errors -gt 0 ]]; then
+    echo "Fertig mit $errors Fehler(n). Der Zustand vor dem Zurückspielen liegt in:"
+    echo "  $pre"
+    exit 1
+fi
+echo "Fertig. Damit alle Einstellungen sicher greifen: einmal ab- und wieder anmelden."
+echo "Rückgängig machen:  $0 $(basename "$pre")"

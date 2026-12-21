@@ -1,0 +1,17 @@
+# Build-Ausgaben (Plan, Arbeitsregel 5: keine binären Build-Ausgaben im Git)
+src/cursors/*/cursors/
+src/sounds/*/stereo/*.oga
+src/sounds/*/stereo/*.ogg
+build/
+packaging/*.pkg.tar.*
+packaging/pkg/
+packaging/src/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor
+*~
+.*.swp
+.kate-swp
