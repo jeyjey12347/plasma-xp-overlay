@@ -73,7 +73,8 @@ report() {
     for p in plasma-desktop plasma-workspace kwin kdecoration aurorae breeze \
              plasma-login-manager sddm kvantum kvantum-qt5 qt5-base \
              xorg-xcursorgen librsvg inkscape ffmpeg vorbis-tools \
-             kde-gtk-config xsettingsd flatpak spectacle; do
+             kde-gtk-config xsettingsd flatpak spectacle \
+             firefox firefox-esr cachy-browser librewolf; do
         echo "| $p | $(cell "$(pkg "$p")") |"
     done
     echo
@@ -158,6 +159,20 @@ report() {
     if have ffmpeg; then
         echo "| ffmpeg-Encoder für .oga (Sounds) | $(cell "$(ffmpeg -hide_banner -encoders 2>/dev/null | awk '/libvorbis|libopus/ {print $2}')") |"
     fi
+    echo
+    echo "## Firefox-Profile (für userChrome.css in Phase 4)"
+    echo
+    echo "| Ordner | Profile | Standardprofil (profiles.ini) |"
+    echo "|---|---|---|"
+    local ff_dir ini count def
+    for ff_dir in "$HOME/.mozilla/firefox" "$HOME/.config/mozilla/firefox" "$HOME/.cachy" "$HOME/.librewolf"; do
+        ini="$ff_dir/profiles.ini"
+        [[ -f "$ini" ]] || continue
+        count="$(grep -c '^\[Profile' "$ini")"
+        def="$(awk -F= '/^\[Install/{i=1} i&&/^Default=/{print $2; exit}' "$ini")"
+        [[ -n "$def" ]] || def="$(awk -F= '/^Path=/{p=$2} /^Default=1/{print p; exit}' "$ini")"
+        echo "| ${ff_dir/#$HOME/\~} | $count | $(cell "$def") |"
+    done
     echo
     echo "## Schriften (Kandidaten für Tahoma-/Trebuchet-Ersatz)"
     echo

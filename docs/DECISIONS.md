@@ -13,8 +13,15 @@ Standard ist unten (wie XP), der Nutzer kann sie an jeden Rand ziehen. Folgen:
 ### 3. Startmenü: wie im XP-Original
 Zweispaltiges Menü wie im XP-Standard (Plan 6.7). Das „klassische Startmenü“ war in XP nur eine Zusatzoption; es ist **nicht** Teil von v1 und kann später als eigenes Plasmoid dazukommen, falls gewünscht.
 
-### 4. GTK: vorläufig „passend genug“
-Plan-Standard, bis der Nutzer anders entscheidet (Rückfrage gestellt, was GTK ist).
+### 4. GTK: Firefox bekommt mehr Aufmerksamkeit
+Entscheidung des Nutzers: „Firefox genauer“. Übrige GTK-Programme bleiben bei „passend genug“. Phase 4 wird geteilt:
+- **4a:** Kvantum (Qt) + GTK-Theme. Das GTK3-Theme wird gründlicher als im Plan vorgesehen, weil Firefox es für Menüs, Kontextmenüs, Dateidialoge und – bei Design „System“ – für die Farben von Tab- und Symbolleiste nutzt.
+- **4b: Firefox-Feinschliff, nur nach ausdrücklicher Zustimmung**, weil dabei Dateien im Firefox-Profil angelegt werden:
+  - `chrome/userChrome.css`: Tab-Leiste, Symbolleiste, Adressleiste und Menüs im Luna-Stil (beige Leisten, Luna-Buttons, blaue Markierung).
+  - `user.js` mit genau zwei Einstellungen: `toolkit.legacyUserProfileCustomizations.stylesheets = true` (sonst lädt Firefox die CSS-Datei nicht) und `browser.tabs.inTitlebar = 0`. Die zweite ist wichtig: Firefox zeichnet sonst seine Titelleiste selbst, und die blaue XP-Fensterleiste aus Phase 3 erscheint nicht.
+  - Vorher werden `chrome/` und `user.js` des Profils gesichert; die Deinstallation entfernt nur die eigenen Dateien.
+- **Grenzen, offen dokumentiert:** Webseiten selbst (inkl. ihrer Formularelemente, die Firefox seit Version 89 selbst zeichnet) bleiben unverändert. `userChrome.css` ist keine offizielle Schnittstelle und kann bei Firefox-Updates brechen → nach jedem Firefox-Update prüfen (siehe `TESTING.md`).
+- Welcher Browser installiert ist (Firefox, CachyOS-Browser, LibreWolf) und wo das Profil liegt, ermittelt `check-env.sh`.
 
 ### 5. Testumgebung: zweiter Benutzer
 Ein eigener Testbenutzer (Vorschlag: `xptest`) auf demselben Rechner. Anlegen braucht root – das macht der Nutzer selbst. Darin wird das Repo separat geklont; das eigene Profil bleibt bis zur Abnahme jeder Phase unberührt.

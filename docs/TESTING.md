@@ -29,7 +29,7 @@ Beide laufen ohne Plasma. Der Backup-Test hält plasmashell nie an (`--no-restar
 - jede Variante: Blau, Olivgrün, Silber (Blau zuerst abnehmen, dann die beiden anderen)
 - Hell/Dunkel-Schalter darf das Theme nicht zerstören (Theme ist bewusst nur hell)
 - KDE-Apps: Dolphin, Kate, Konsole, Systemeinstellungen
-- GTK: Firefox
+- GTK: Firefox (genau: Tabs, Symbolleiste, Menüs, Dialoge, Fensterleiste), übrige GTK-Programme „passend genug“
 - Flatpak: derzeit nicht installiert, entfällt. Falls später genutzt: sieht Benutzer-Themes nicht automatisch – dokumentieren
 
 ## Einzeltests je Schicht
@@ -42,3 +42,7 @@ Screenshots: `spectacle -b -n -o tests/screenshots/phaseN/<name>.png`
 
 1. `./scripts/check-env.sh` erneut ausführen, Unterschied in `docs/ENVIRONMENT.md` per `git diff` ansehen.
 2. Bekannte Bruchstellen prüfen: Aurorae, Kicker-QML-Modell, Plasma-Style-SVG-IDs.
+
+## Nach jedem Firefox-Update (ab Phase 4b)
+
+`userChrome.css` hängt an internen Element-Namen von Firefox. Nach einem Update: Tab-Leiste, Symbolleiste, Adressleiste, Hauptmenü und Kontextmenü ansehen; bei Fehlern `about:support` → Firefox-Version in `docs/DECISIONS.md` notieren und CSS anpassen.
