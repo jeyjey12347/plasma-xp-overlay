@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# build.sh – baut alle Theme-Teile nach build/ (wird von scripts/install.sh benutzt).
+#
+# Braucht: python3, rsvg-convert (librsvg), xcursorgen (xorg-xcursorgen)
+#
+# Aufruf:  ./tools/build.sh
+# Ergebnis:
+#   build/color-schemes/Luna{Blue,Olive,Silver}.colors
+#   build/wallpapers/XP-Meadow/            (Plasma-Wallpaper-Paket)
+#   build/icons/luna-cursors/              (Xcursor-Theme)
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+BUILD="$ROOT/build"
+
+die() { printf 'FEHLER: %s\n' "$*" >&2; exit 1; }
+for tool in python3 rsvg-convert xcursorgen; do
+    command -v "$tool" >/dev/null 2>&1 || die "$tool fehlt. Pakete: python, librsvg, xorg-xcursorgen"
+done
+
+echo "Prüfe Tokens und erzeugte Quellen …"
+python3 "$ROOT/tools/check-tokens.py" >/dev/null
+python3 "$ROOT/tools/gen-colors.py" --check >/dev/null || die "Farbschemata veraltet: python3 tools/gen-colors.py"
+python3 "$ROOT/tools/make-wallpaper.py" --check >/dev/null || die "Wallpaper-SVG veraltet: python3 tools/make-wallpaper.py"
+
+rm -rf "$BUILD"
+mkdir -p "$BUILD"
+
+echo "Farbschemata …"
+mkdir -p "$BUILD/color-schemes"
+cp "$ROOT"/src/colors/*.colors "$BUILD/color-schemes/"
+
+echo "Hintergrundbild …"
+wp_src="$ROOT/src/wallpaper/XP-Meadow"
+wp_out="$BUILD/wallpapers/XP-Meadow"
+mkdir -p "$wp_out/contents/images"
+cp "$wp_src/metadata.json" "$wp_out/"
+for size in 1920x1080 2560x1440 3840x2160; do
+    rsvg-convert -w "${size%x*}" -h "${size#*x}" "$wp_src/meadow.svg" -o "$wp_out/contents/images/$size.png"
+done
+rsvg-convert -w 400 -h 225 "$wp_src/meadow.svg" -o "$wp_out/contents/screenshot.png"
+
+echo "Mauszeiger …"
+python3 "$ROOT/tools/make-cursors.py" --out "$BUILD/icons/luna-cursors"
+
+echo "Fertig: $BUILD"

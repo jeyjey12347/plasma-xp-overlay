@@ -1,0 +1,6 @@
+[Icon Theme]
+Name=Luna Cursors
+Name[de]=Luna-Zeiger
+Comment=Mouse cursors in the style of Windows XP (original drawings)
+Comment[de]=Mauszeiger im Stil von Windows XP (eigene Zeichnungen)
+Inherits=breeze_cursors

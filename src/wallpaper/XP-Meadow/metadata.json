@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "plasma-xp-overlay"
+            }
+        ],
+        "Id": "XP-Meadow",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Luna Meadow",
+        "Name[de]": "Luna-Wiese"
+    }
+}
