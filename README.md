@@ -1,6 +1,6 @@
 # plasma-xp-overlay
 
-Ein rein benutzerseitiges Theme-Paket, das KDE Plasma 6 (CachyOS) wie Windows XP „Luna“ (blau) aussehen lässt: Taskleiste unten, grüner Start-Button, zweispaltiges Startmenü, blaue Fensterleisten, beige Fensterflächen.
+Ein rein benutzerseitiges Theme-Paket, das KDE Plasma 6 (CachyOS) wie Windows XP „Luna“ aussehen lässt – in den drei Varianten Blau, Olivgrün und Silber: Taskleiste unten, grüner Start-Button, zweispaltiges Startmenü, Fensterleisten in der Variantenfarbe, beige bzw. silbergraue Fensterflächen.
 
 „Overlay“ heißt: Nichts am System wird überschrieben. Alles liegt unter `~/.local/share` bzw. `~/.config` und lässt sich zurücknehmen.
 
@@ -21,6 +21,7 @@ Dieses Projekt enthält **keine** Dateien von Microsoft: keine Icons, Cursor, So
 ./scripts/restore-config.sh --list    # zeigt vorhandene Sicherungen
 ./tests/test-backup-restore.sh        # testet Sicherung/Wiederherstellung in einem Test-Home
 python3 tools/check-tokens.py         # prüft tokens/luna.json
+python3 tests/test-check-tokens.py    # testet den Token-Prüfer
 ```
 
 Sicherungen liegen in `~/.local/share/plasma-xp-overlay/backup-<datum>/`.

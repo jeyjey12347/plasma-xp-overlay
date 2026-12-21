@@ -2,6 +2,18 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Offene Entscheidung 1: Farbvarianten – 2026-12-21
+
+**Entscheidung des Nutzers:** alle drei Varianten wie im Original – Blau (Standard), Olivgrün, Silber.
+
+Folgen für den Aufbau:
+- **Tokens:** `tokens/luna.json` bleibt eine Datei. Die Basis ist Blau; unter `variants` stehen nur die Abweichungen von Oliv und Silber. `check-tokens.py` lehnt Abweichungen ab, die es in der Basis nicht gibt (Tippfehlerschutz).
+- **Grafiken als Vorlagen:** Alles, was die Variantenfarbe trägt (Fensterdeko, Plasma-Style, Kvantum, Startmenü-Kopf/-Fuß), wird **einmal** als SVG-Vorlage mit Platzhaltern gezeichnet und je Variante generiert. Drei Sätze von Hand zu zeichnen wäre dreifache Arbeit und würde auseinanderlaufen.
+- **Gleich in allen Varianten:** grüner Start-Button, Icons, Cursor, Sounds, Splash-Grundform.
+- **Pakete je Variante:** Farbschema (`LunaBlue`, `LunaOlive`, `LunaSilver`), Aurorae-Theme, Plasma-Style, Kvantum-Theme und je ein globales Design (`org.xpoverlay.luna`, `…luna-olive`, `…luna-silver`), damit man die Variante mit einem Klick wechselt. Die genaue Paketaufteilung wird in der jeweiligen Phase festgelegt.
+- **Reihenfolge:** Jede Phase wird zuerst mit Blau fertig und abgenommen. Oliv und Silber kommen danach über die Generatoren dazu.
+- **Werte:** Die Oliv- und Silber-Farben sind Schätzungen aus dem Gedächtnis und alle als `ungeprueft` markiert – genau wie die Blau-Werte gegen eine Referenz abzugleichen.
+
 ## Phase 0 – Auswertung der Umgebung – 2026-12-21
 
 Grundlage: `docs/ENVIRONMENT.md` vom 2026-12-21 (Commit „Umgebung geprüft“).

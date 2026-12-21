@@ -19,13 +19,23 @@ Werte mit `"status": "ungeprueft"` stehen nicht im Plan, sondern wurden in Phase
 
 Schlüssel, die mit `_` beginnen, sind Kommentare.
 
+## Varianten
+
+Die Abschnitte oben beschreiben die **blaue** Variante. Unter `variants` stehen Blau (leer), Olivgrün und Silber. Jede Variante hat ein `label` und darf `colors`, `gradients`, `metrics` und `fonts` enthalten – aber nur Tokens, die es in der Basis gibt. Ein Generator setzt später Basis + Abweichungen zusammen:
+
+```
+Werte(olive) = Basis, überschrieben mit variants.olive
+```
+
+Der grüne Start-Button ist in allen Varianten gleich und wird deshalb nie überschrieben.
+
 ## Prüfen
 
 ```bash
 python3 tools/check-tokens.py
 ```
 
-Prüft Hex-Format, Verlaufsstopps (aufsteigend, 0..1), positive Maße, Pflicht-Tokens und dass jede Schriftkette mit einer generischen Familie endet. Ob die Farben richtig *aussehen*, prüft es nicht.
+Prüft Hex-Format, Verlaufsstopps (aufsteigend, 0..1), positive Maße, Pflicht-Tokens, dass jede Schriftkette mit einer generischen Familie endet und dass Varianten nur vorhandene Tokens überschreiben. Der Prüfer selbst wird von `tests/test-check-tokens.py` getestet. Ob die Farben richtig *aussehen*, prüft es nicht.
 
 ## Offene Punkte
 

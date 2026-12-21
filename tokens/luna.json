@@ -4,93 +4,399 @@
     "schema_version": 1,
     "status": "startwerte",
     "hinweis": "Alle Werte sind Näherungen aus dem Gedächtnis (Strukturplan, Abschnitt 5). Gegen eine eigene Referenzskizze des Nutzers abgleichen, bevor daraus Dateien generiert werden. Felder mit \"status\": \"ungeprueft\" stammen nicht aus dem Plan, sondern wurden in Phase 0 ergänzt.",
-    "einheiten": "Längen in logischen Pixeln bei 100 % Skalierung; Schriftgrößen in pt."
+    "einheiten": "Längen in logischen Pixeln bei 100 % Skalierung; Schriftgrößen in pt.",
+    "hinweis_varianten": "Basis (colors/gradients/metrics/fonts) ist die blaue Variante. Unter \"variants\" stehen nur Abweichungen; ein Generator setzt Basis + Abweichungen zusammen. Alle Varianten-Werte sind Schätzungen aus dem Gedächtnis."
   },
-
   "colors": {
-    "window.background":   { "value": "#ECE9D8", "use": "Fensterfläche (beige)" },
-    "window.text":         { "value": "#000000", "use": "normaler Text" },
-    "view.background":     { "value": "#FFFFFF", "use": "Listen, Eingabefelder, Dokumentflächen", "status": "ungeprueft" },
-    "selection.background":{ "value": "#316AC5", "use": "Markierung, Menü-Hover" },
-    "selection.text":      { "value": "#FFFFFF", "use": "Text auf Markierung" },
-    "titlebar.text":       { "value": "#FFFFFF", "use": "Titel der Fensterleiste, fett, leichter Schatten" },
-    "titlebar.text.shadow":{ "value": "#0A1883", "use": "Schatten unter dem Titeltext", "status": "ungeprueft" },
-    "window.border":       { "value": "#0831D9", "use": "Rahmen links/rechts/unten (aktiv)" },
-    "button.border":       { "value": "#003C74", "use": "dunkelblaue Kontur von Schaltflächen", "status": "ungeprueft" },
-    "tooltip.background":  { "value": "#FFFFE1", "use": "Tooltip-Fläche" },
-    "tooltip.border":      { "value": "#000000", "use": "Tooltip-Rand, 1 px" },
-    "tooltip.text":        { "value": "#000000", "use": "Tooltip-Text" },
-    "startbutton.text":    { "value": "#FFFFFF", "use": "\"start\", kursiv, fett" },
-    "startmenu.right.background": { "value": "#D3E5FA", "use": "rechte Spalte des Startmenüs" },
-    "startmenu.left.background":  { "value": "#FFFFFF", "use": "linke Spalte des Startmenüs" },
-    "link.text":           { "value": "#0000FF", "use": "Links", "status": "ungeprueft" },
-    "disabled.text":       { "value": "#ACA899", "use": "deaktivierter Text", "status": "ungeprueft" }
+    "window.background": {
+      "value": "#ECE9D8",
+      "use": "Fensterfläche (beige)"
+    },
+    "window.text": {
+      "value": "#000000",
+      "use": "normaler Text"
+    },
+    "view.background": {
+      "value": "#FFFFFF",
+      "use": "Listen, Eingabefelder, Dokumentflächen",
+      "status": "ungeprueft"
+    },
+    "selection.background": {
+      "value": "#316AC5",
+      "use": "Markierung, Menü-Hover"
+    },
+    "selection.text": {
+      "value": "#FFFFFF",
+      "use": "Text auf Markierung"
+    },
+    "titlebar.text": {
+      "value": "#FFFFFF",
+      "use": "Titel der Fensterleiste, fett, leichter Schatten"
+    },
+    "titlebar.text.shadow": {
+      "value": "#0A1883",
+      "use": "Schatten unter dem Titeltext",
+      "status": "ungeprueft"
+    },
+    "window.border": {
+      "value": "#0831D9",
+      "use": "Rahmen links/rechts/unten (aktiv)"
+    },
+    "button.border": {
+      "value": "#003C74",
+      "use": "dunkelblaue Kontur von Schaltflächen",
+      "status": "ungeprueft"
+    },
+    "tooltip.background": {
+      "value": "#FFFFE1",
+      "use": "Tooltip-Fläche"
+    },
+    "tooltip.border": {
+      "value": "#000000",
+      "use": "Tooltip-Rand, 1 px"
+    },
+    "tooltip.text": {
+      "value": "#000000",
+      "use": "Tooltip-Text"
+    },
+    "startbutton.text": {
+      "value": "#FFFFFF",
+      "use": "\"start\", kursiv, fett"
+    },
+    "startmenu.right.background": {
+      "value": "#D3E5FA",
+      "use": "rechte Spalte des Startmenüs"
+    },
+    "startmenu.left.background": {
+      "value": "#FFFFFF",
+      "use": "linke Spalte des Startmenüs"
+    },
+    "link.text": {
+      "value": "#0000FF",
+      "use": "Links",
+      "status": "ungeprueft"
+    },
+    "disabled.text": {
+      "value": "#ACA899",
+      "use": "deaktivierter Text",
+      "status": "ungeprueft"
+    }
   },
-
   "gradients": {
     "_hinweis": "Stopp-Positionen sind gleichmäßig verteilt, solange keine Referenz vorliegt. Richtung: von oben nach unten (titlebar, taskbar, tray) bzw. von links nach rechts (startbutton) – zu prüfen.",
     "titlebar.active": {
       "direction": "vertical",
       "stops": [
-        { "offset": 0.0, "color": "#0058EE" },
-        { "offset": 0.5, "color": "#3593FF" },
-        { "offset": 1.0, "color": "#0054E3" }
+        {
+          "offset": 0.0,
+          "color": "#0058EE"
+        },
+        {
+          "offset": 0.5,
+          "color": "#3593FF"
+        },
+        {
+          "offset": 1.0,
+          "color": "#0054E3"
+        }
       ]
     },
     "titlebar.inactive": {
       "direction": "vertical",
       "stops": [
-        { "offset": 0.0, "color": "#7697E7" },
-        { "offset": 1.0, "color": "#7E9EE3" }
+        {
+          "offset": 0.0,
+          "color": "#7697E7"
+        },
+        {
+          "offset": 1.0,
+          "color": "#7E9EE3"
+        }
       ]
     },
     "taskbar.background": {
       "direction": "vertical",
       "stops": [
-        { "offset": 0.0, "color": "#245EDC" },
-        { "offset": 0.5, "color": "#3F8CF3" },
-        { "offset": 1.0, "color": "#245EDC" }
+        {
+          "offset": 0.0,
+          "color": "#245EDC"
+        },
+        {
+          "offset": 0.5,
+          "color": "#3F8CF3"
+        },
+        {
+          "offset": 1.0,
+          "color": "#245EDC"
+        }
       ]
     },
     "startbutton.background": {
       "direction": "vertical",
       "stops": [
-        { "offset": 0.0, "color": "#3C9A3C" },
-        { "offset": 1.0, "color": "#5CC15C" }
+        {
+          "offset": 0.0,
+          "color": "#3C9A3C"
+        },
+        {
+          "offset": 1.0,
+          "color": "#5CC15C"
+        }
       ]
     },
     "tray.background": {
       "direction": "vertical",
       "stops": [
-        { "offset": 0.0, "color": "#0F8CE8" },
-        { "offset": 1.0, "color": "#0C6AC9" }
+        {
+          "offset": 0.0,
+          "color": "#0F8CE8"
+        },
+        {
+          "offset": 1.0,
+          "color": "#0C6AC9"
+        }
       ]
     }
   },
-
   "metrics": {
-    "titlebar.height":   { "value": 30, "unit": "px" },
-    "window.radius.top": { "value": 8,  "unit": "px", "use": "oben abgerundet, unten eckig" },
-    "window.border.width": { "value": 4, "unit": "px" },
-    "taskbar.height":    { "value": 30, "unit": "px" },
-    "tooltip.border.width": { "value": 1, "unit": "px" },
-    "startmenu.width":   { "value": 380, "unit": "px", "use": "Popup, ca." },
-    "startmenu.height":  { "value": 480, "unit": "px", "use": "Popup, ca." }
+    "titlebar.height": {
+      "value": 30,
+      "unit": "px"
+    },
+    "window.radius.top": {
+      "value": 8,
+      "unit": "px",
+      "use": "oben abgerundet, unten eckig"
+    },
+    "window.border.width": {
+      "value": 4,
+      "unit": "px"
+    },
+    "taskbar.height": {
+      "value": 30,
+      "unit": "px"
+    },
+    "tooltip.border.width": {
+      "value": 1,
+      "unit": "px"
+    },
+    "startmenu.width": {
+      "value": 380,
+      "unit": "px",
+      "use": "Popup, ca."
+    },
+    "startmenu.height": {
+      "value": 480,
+      "unit": "px",
+      "use": "Popup, ca."
+    }
   },
-
   "fonts": {
     "_hinweis": "Tahoma und Trebuchet MS sind proprietär und werden nicht mitgeliefert. Die Ketten sind Kandidaten; Auswahl und Lizenzprüfung folgen in einer späteren Phase (Plan 6.10).",
     "font.ui": {
-      "size_pt": [8, 9],
+      "size_pt": [
+        8,
+        9
+      ],
       "weight": "normal",
-      "family_chain": ["Tahoma", "Noto Sans", "DejaVu Sans", "sans-serif"],
+      "family_chain": [
+        "Tahoma",
+        "Noto Sans",
+        "DejaVu Sans",
+        "sans-serif"
+      ],
       "status": "ungeprueft"
     },
     "font.title": {
       "size_pt": 10,
       "weight": "bold",
-      "family_chain": ["Trebuchet MS", "Noto Sans", "DejaVu Sans", "sans-serif"],
+      "family_chain": [
+        "Trebuchet MS",
+        "Noto Sans",
+        "DejaVu Sans",
+        "sans-serif"
+      ],
       "status": "ungeprueft"
+    }
+  },
+  "variants": {
+    "_hinweis": "Die Variante \"blue\" ist leer, weil sie der Basis entspricht. Der grüne Start-Button bleibt in allen Varianten gleich (wie im Original).",
+    "blue": {
+      "label": "Standard (blau)"
+    },
+    "olive": {
+      "label": "Olivgrün",
+      "colors": {
+        "selection.background": {
+          "value": "#93A070",
+          "status": "ungeprueft"
+        },
+        "window.border": {
+          "value": "#8BA169",
+          "status": "ungeprueft"
+        },
+        "startmenu.right.background": {
+          "value": "#E5EBD3",
+          "status": "ungeprueft"
+        }
+      },
+      "gradients": {
+        "titlebar.active": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#8CA165"
+            },
+            {
+              "offset": 0.5,
+              "color": "#C5D2A1"
+            },
+            {
+              "offset": 1.0,
+              "color": "#8BA169"
+            }
+          ]
+        },
+        "titlebar.inactive": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#D6DCC2"
+            },
+            {
+              "offset": 1.0,
+              "color": "#E2E6D1"
+            }
+          ]
+        },
+        "taskbar.background": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#8DA060"
+            },
+            {
+              "offset": 0.5,
+              "color": "#B9C78E"
+            },
+            {
+              "offset": 1.0,
+              "color": "#8DA060"
+            }
+          ]
+        },
+        "tray.background": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#DCE3C3"
+            },
+            {
+              "offset": 1.0,
+              "color": "#C3CEA4"
+            }
+          ]
+        }
+      }
+    },
+    "silver": {
+      "label": "Silber",
+      "colors": {
+        "window.background": {
+          "value": "#E0DFE3",
+          "status": "ungeprueft"
+        },
+        "selection.background": {
+          "value": "#B2B4BF",
+          "status": "ungeprueft"
+        },
+        "titlebar.text": {
+          "value": "#000000",
+          "status": "ungeprueft"
+        },
+        "window.border": {
+          "value": "#B6B5C4",
+          "status": "ungeprueft"
+        },
+        "startmenu.right.background": {
+          "value": "#EEF0F6",
+          "status": "ungeprueft"
+        }
+      },
+      "gradients": {
+        "titlebar.active": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#C7C6D2"
+            },
+            {
+              "offset": 0.5,
+              "color": "#FAFAFB"
+            },
+            {
+              "offset": 1.0,
+              "color": "#BBBAC8"
+            }
+          ]
+        },
+        "titlebar.inactive": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#E7E7EC"
+            },
+            {
+              "offset": 1.0,
+              "color": "#F4F4F6"
+            }
+          ]
+        },
+        "taskbar.background": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#C6C5D2"
+            },
+            {
+              "offset": 0.5,
+              "color": "#F2F2F5"
+            },
+            {
+              "offset": 1.0,
+              "color": "#C6C5D2"
+            }
+          ]
+        },
+        "tray.background": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#F7F7F9"
+            },
+            {
+              "offset": 1.0,
+              "color": "#DCDCE4"
+            }
+          ]
+        }
+      }
     }
   }
 }

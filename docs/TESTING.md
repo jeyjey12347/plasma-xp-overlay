@@ -8,7 +8,8 @@ Nie zuerst im echten Profil. Erst im zweiten Benutzerkonto oder in einer VM, dan
 
 | Test | Befehl | prüft |
 |---|---|---|
-| Tokens | `python3 tools/check-tokens.py` | Form von `tokens/luna.json` |
+| Tokens | `python3 tools/check-tokens.py` | Form von `tokens/luna.json` inkl. Varianten |
+| Token-Prüfer | `python3 tests/test-check-tokens.py` | dass der Prüfer kaputte Tokens wirklich ablehnt |
 | Sichern/Zurückspielen | `./tests/test-backup-restore.sh` | Sicherung, Probelauf, Zurückspielen, Entfernen neu angelegter Dateien, Symlinks, `pre-restore`, Rückgängigmachen, abgelehnte Pfade mit `..` – alles in einem temporären Home, das echte Home bleibt unberührt |
 
 Beide laufen ohne Plasma. Der Backup-Test hält plasmashell nie an (`--no-restart`).
@@ -25,6 +26,7 @@ Beide laufen ohne Plasma. Der Backup-Test hält plasmashell nie an (`--no-restar
 
 - Skalierung **120 % (Hauptfall: Laptop 1920×1080, Faktor 1,2)**, dazu 100 % und 150 %
 - ein Monitor (Laptop); zwei Monitore nur, falls einer angeschlossen wird
+- jede Variante: Blau, Olivgrün, Silber (Blau zuerst abnehmen, dann die beiden anderen)
 - Hell/Dunkel-Schalter darf das Theme nicht zerstören (Theme ist bewusst nur hell)
 - KDE-Apps: Dolphin, Kate, Konsole, Systemeinstellungen
 - GTK: Firefox
