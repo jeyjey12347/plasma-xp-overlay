@@ -10,7 +10,11 @@
 # Installiert (Stand Phase 1):
 #   ~/.local/share/color-schemes/Luna{Blue,Olive,Silver}.colors
 #   ~/.local/share/wallpapers/XP-Meadow/
-#   ~/.local/share/icons/luna-cursors/
+#   ~/.icons/luna-cursors/
+#
+# Die Mauszeiger liegen bewusst in ~/.icons und nicht in ~/.local/share/icons:
+# plasma-apply-cursortheme und die Systemeinstellungen (Plasma 6.8.4) suchen ohne
+# gesetztes XCURSOR_PATH nur in ~/.icons und /usr/share/icons (siehe docs/DECISIONS.md).
 #
 # Jede angelegte Datei steht danach in
 #   ~/.local/share/plasma-xp-overlay/install-manifest.txt
@@ -25,6 +29,7 @@ BUILD="$ROOT/build"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
 STATE="$DATA/plasma-xp-overlay"
 MANIFEST="$STATE/install-manifest.txt"
+CURSOR_BASE="$HOME/.icons"
 
 apply=0
 build=1
@@ -79,7 +84,7 @@ for f in "$BUILD"/color-schemes/*.colors; do
     SOURCES+=("$f"); TARGETS+=("$DATA/color-schemes/$(basename "$f")")
 done
 SOURCES+=("$BUILD/wallpapers/XP-Meadow"); TARGETS+=("$DATA/wallpapers/XP-Meadow")
-SOURCES+=("$BUILD/icons/luna-cursors");   TARGETS+=("$DATA/icons/luna-cursors")
+SOURCES+=("$BUILD/icons/luna-cursors");   TARGETS+=("$CURSOR_BASE/luna-cursors")
 
 # Konflikte: Ziel existiert, gehört aber nicht uns
 for target in "${TARGETS[@]}"; do
@@ -159,6 +164,9 @@ failed=0
 echo "Aktiviere Farbschema $scheme …"
 plasma-apply-colorscheme "$scheme" || failed=1
 echo "Aktiviere Mauszeiger luna-cursors …"
+if [[ -n "${XCURSOR_PATH:-}" && ":$XCURSOR_PATH:" != *":$CURSOR_BASE:"* && ":$XCURSOR_PATH:" != *":~/.icons:"* ]]; then
+    echo "  Hinweis: XCURSOR_PATH ist gesetzt und enthält $CURSOR_BASE nicht – der Zeiger wird dann evtl. nicht gefunden."
+fi
 plasma-apply-cursortheme luna-cursors || failed=1
 echo "Setze Hintergrundbild …"
 plasma-apply-wallpaperimage "$DATA/wallpapers/XP-Meadow" || failed=1

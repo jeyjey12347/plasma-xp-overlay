@@ -37,11 +37,19 @@ Daraus folgt eine Regel für alle weiteren Phasen: **Jedes SVG, das Plasma oder 
 
 ### Erster Test am echten System (eigenes Konto statt `xptest`)
 - Farbschema und Hintergrundbild ließen sich aktivieren.
-- `plasma-apply-cursortheme luna-cursors` meldete „nicht gefunden“, obwohl das Theme in `~/.local/share/icons/luna-cursors` liegt. Gelistet wurden nur Themes aus `/usr/share/icons`. **Ursache noch offen** – Verdacht: der Suchpfad für Zeiger (`XCURSOR_PATH`) enthält `~/.local/share/icons` nicht. Diagnose beim Nutzer angefragt; keine Änderung auf Verdacht.
+- `plasma-apply-cursortheme luna-cursors` meldete „nicht gefunden“, obwohl das Theme in `~/.local/share/icons/luna-cursors` lag. Gelistet wurden nur Themes aus `/usr/share/icons`.
+- **Ursache (im Quelltext von Plasma 6.8.4 nachgelesen, 2026-12-22):**
+  - `plasma-apply-cursortheme` und die Systemeinstellungen nutzen `CursorThemeModel::searchPaths()` (`plasma-workspace/kcms/cursortheme/xcursor/thememodel.cpp`). Ohne `XCURSOR_PATH` sucht es nur in `~/.icons:/usr/share/icons:/usr/share/pixmaps:/usr/X11R6/lib/X11/icons`, **nicht** in `~/.local/share/icons`.
+  - `startplasma` setzt `XCURSOR_PATH` (mit `~/.local/share/icons`) nur, wenn Plasma *nicht* nach `/usr` installiert ist (`startkde/CMakeLists.txt`, `if(NOT CMAKE_INSTALL_PREFIX STREQUAL "/usr")`). CachyOS/Arch installieren nach `/usr` → Variable bleibt leer.
+  - KWin selbst (`kwin/src/utils/cursortheme.cpp`) sucht in `~/.icons` **und** allen XDG-Datenordnern; dort wäre das Theme gefunden worden. Nur der Weg zum Aktivieren war blockiert.
+- **Lösung:** Zeiger werden nach `~/.icons/luna-cursors` installiert. Diesen Ordner durchsuchen alle Beteiligten: Systemeinstellungen, `plasma-apply-cursortheme`, KWin, libXcursor (XWayland-Programme) und GTK. Kein root, keine Umgebungsvariable nötig.
+- **Verworfen:** `XCURSOR_PATH` über `~/.config/plasma-workspace/env/` setzen – greift erst nach Neuanmeldung, betrifft alle Programme und ist schwerer rückgängig zu machen.
+- `install.sh` warnt, wenn `XCURSOR_PATH` gesetzt ist und `~/.icons` nicht enthält. Ein Upgrade von der alten Installation entfernt die Zeiger unter `~/.local/share/icons` (laut Manifest) und legt sie unter `~/.icons` neu an. `uninstall.sh` löscht außerhalb von `~/.local/share` nur `~/.icons/luna-cursors` (und `~/.icons`, falls leer und von uns angelegt).
+- Der Platzhalter für `plasma-apply-cursortheme` in `tests/test-install.sh` sucht jetzt genau wie das Original; mit dem alten Installationsort schlägt der Test mit derselben Meldung fehl wie beim Nutzer.
 - `tests/test-install.sh` baute beim ersten Lauf ohne Ausgabe und wirkte deshalb hängend → meldet das Bauen jetzt.
 
 ### Installation
-- `scripts/install.sh` installiert nur nach `~/.local/share`, schreibt `install-manifest.txt` und bricht ab, wenn ein Ziel existiert, das nicht von diesem Projekt stammt.
+- `scripts/install.sh` installiert nur nach `~/.local/share` (Zeiger: `~/.icons`, siehe oben), schreibt `install-manifest.txt` und bricht ab, wenn ein Ziel existiert, das nicht von diesem Projekt stammt.
 - Aktivieren nur mit `--apply`; vorher automatische Sicherung mit Label `vor-install`.
 - `scripts/uninstall.sh` entfernt nur Manifest-Einträge und nur leere, selbst angelegte Ordner; `--restore` spielt danach die `vor-install`-Sicherung zurück.
 - Der Plan empfiehlt `kpackagetool6`. Für Farbschemata, Hintergrundbilder und Zeiger ist das Kopieren in diese Ordner der übliche Weg (so macht es auch „Neue … holen“); `kpackagetool6` kommt bei Plasma-Style, Plasmoid und globalem Design zum Einsatz.

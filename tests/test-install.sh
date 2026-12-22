@@ -23,13 +23,31 @@ export HOME="$TMP/home"
 unset XDG_DATA_HOME
 mkdir -p "$HOME/.config" "$TMP/bin"
 DATA="$HOME/.local/share"
+ICONS="$HOME/.icons"
 LOG="$TMP/calls.log"
 
 # Platzhalter für Plasma-Befehle
-for cmd in plasma-apply-colorscheme plasma-apply-cursortheme plasma-apply-wallpaperimage kbuildsycoca6; do
+for cmd in plasma-apply-colorscheme plasma-apply-wallpaperimage kbuildsycoca6; do
     printf '#!/bin/sh\necho "%s $*" >> "%s"\n' "$cmd" "$LOG" > "$TMP/bin/$cmd"
     chmod +x "$TMP/bin/$cmd"
 done
+# plasma-apply-cursortheme sucht wie das echte Programm in Plasma 6.8.4
+# (kcms/cursortheme/xcursor/thememodel.cpp): XCURSOR_PATH, sonst
+# ~/.icons:/usr/share/icons:/usr/share/pixmaps – also NICHT ~/.local/share/icons.
+# Ein Design zählt nur mit index.theme und Unterordner cursors.
+cat > "$TMP/bin/plasma-apply-cursortheme" <<EOS
+#!/bin/bash
+echo "plasma-apply-cursortheme \$*" >> "$LOG"
+IFS=: read -ra dirs <<< "\${XCURSOR_PATH:-\$HOME/.icons:/usr/share/icons:/usr/share/pixmaps}"
+for d in "\${dirs[@]}"; do
+    d="\${d/#\~/\$HOME}"
+    [[ -f "\$d/\$1/index.theme" && -d "\$d/\$1/cursors" ]] && exit 0
+done
+echo "Das Design \"\$1\" wurde nicht gefunden." >&2
+exit 1
+EOS
+chmod +x "$TMP/bin/plasma-apply-cursortheme"
+unset XCURSOR_PATH
 # kreadconfig6 meldet "nichts aktiv"
 printf '#!/bin/sh\nexit 0\n' > "$TMP/bin/kreadconfig6"; chmod +x "$TMP/bin/kreadconfig6"
 export PATH="$TMP/bin:$PATH"
@@ -50,11 +68,15 @@ check "Manifest angelegt" test -f "$M"
 check "Farbschema installiert" test -f "$DATA/color-schemes/LunaBlue.colors"
 check "alle drei Varianten" test -f "$DATA/color-schemes/LunaSilver.colors"
 check "Wallpaper-Paket installiert" test -f "$DATA/wallpapers/XP-Meadow/contents/images/1920x1080.png"
-check "Zeiger installiert" test -f "$DATA/icons/luna-cursors/cursors/default"
-check "Zeiger-Alias als Symlink" test -L "$DATA/icons/luna-cursors/cursors/left_ptr"
+check "Zeiger installiert" test -f "$ICONS/luna-cursors/cursors/default"
+check "Zeiger-Alias als Symlink" test -L "$ICONS/luna-cursors/cursors/left_ptr"
+check "SVG-Zeiger für Plasma 6 installiert" test -f "$ICONS/luna-cursors/cursors_scalable/default/metadata.json"
+check "nichts unter ~/.local/share/icons" test ! -e "$DATA/icons"
 check "kein Plasma-Befehl aufgerufen" bash -c "! grep -q plasma-apply '$LOG' 2>/dev/null"
 check "fremde Datei steht nicht im Manifest" bash -c "! grep -q Fremd.colors '$M'"
 check "vorhandener Ordner color-schemes nicht als 'angelegt' vermerkt" bash -c "! grep -qx 'd .local/share/color-schemes' '$M'"
+check "Zeiger findet auch plasma-apply-cursortheme" plasma-apply-cursortheme luna-cursors 2>/dev/null
+: > "$LOG"
 n_files="$(grep -c '^f ' "$M")"
 
 echo "2) Erneut installieren (Upgrade)"
@@ -63,17 +85,19 @@ check "gleich viele Dateien im Manifest" test "$(grep -c '^f ' "$M")" -eq "$n_fi
 check "keine doppelten Einträge" test -z "$(grep -v '^#' "$M" | sort | uniq -d)"
 
 echo "3) Aktivieren mit Variante olive"
-"$INSTALL" --no-build --apply --variant olive >/dev/null
+check "Aktivieren meldet Erfolg" bash -c "'$INSTALL' --no-build --apply --variant olive >/dev/null 2>&1"
 check "Sicherung vor dem Aktivieren angelegt" bash -c "ls -d '$DATA'/plasma-xp-overlay/backup-*-vor-install >/dev/null 2>&1"
 check "Farbschema LunaOlive aktiviert" grep -qx "plasma-apply-colorscheme LunaOlive" "$LOG"
 check "Zeiger aktiviert" grep -qx "plasma-apply-cursortheme luna-cursors" "$LOG"
 check "Wallpaper gesetzt" grep -qx "plasma-apply-wallpaperimage $DATA/wallpapers/XP-Meadow" "$LOG"
 
+check "Hinweis bei XCURSOR_PATH ohne ~/.icons" bash -c "XCURSOR_PATH=/usr/share/icons '$INSTALL' --no-build --apply 2>&1 | grep -q 'XCURSOR_PATH ist gesetzt'"
+
 echo "4) Fehlerfälle"
 check "unbekannte Variante abgelehnt" bash -c "! '$INSTALL' --no-build --variant pink >/dev/null 2>&1"
 mv "$M" "$TMP/manifest.bak"
 check "fremder Ordner gleichen Namens wird nicht überschrieben" bash -c "! '$INSTALL' --no-build >/dev/null 2>&1"
-check "  … und bleibt unverändert" test -f "$DATA/icons/luna-cursors/cursors/default"
+check "  … und bleibt unverändert" test -f "$ICONS/luna-cursors/cursors/default"
 mv "$TMP/manifest.bak" "$M"
 printf 'f ../../etc/passwd\n' >> "$M"
 check "Manifest mit .. wird abgelehnt" bash -c "! '$UNINSTALL' --yes >/dev/null 2>&1"
@@ -81,17 +105,37 @@ sed -i '$d' "$M"
 
 echo "5) Deinstallieren"
 "$UNINSTALL" --dry-run >/dev/null
-check "dry-run lässt Dateien stehen" test -f "$DATA/icons/luna-cursors/cursors/default"
+check "dry-run lässt Dateien stehen" test -f "$ICONS/luna-cursors/cursors/default"
 check "ohne Terminal und ohne --yes: Abbruch" bash -c "! '$UNINSTALL' </dev/null >/dev/null 2>&1"
 "$UNINSTALL" --yes >/dev/null
-check "Zeiger entfernt" test ! -e "$DATA/icons/luna-cursors"
+check "Zeiger entfernt" test ! -e "$ICONS/luna-cursors"
 check "Wallpaper entfernt" test ! -e "$DATA/wallpapers/XP-Meadow"
 check "eigene Farbschemata entfernt" test ! -e "$DATA/color-schemes/LunaBlue.colors"
 check "fremdes Farbschema bleibt" test -f "$DATA/color-schemes/Fremd.colors"
-check "von uns angelegter leerer Ordner icons entfernt" test ! -e "$DATA/icons"
+check "von uns angelegter leerer Ordner ~/.icons entfernt" test ! -e "$ICONS"
 check "Manifest entfernt" test ! -e "$M"
 check "Sicherungen bleiben" bash -c "ls -d '$DATA'/plasma-xp-overlay/backup-* >/dev/null 2>&1"
 check "zweites Deinstallieren: nichts zu tun" bash -c "'$UNINSTALL' --yes | grep -q 'Nichts installiert'"
+
+echo "5b) Upgrade von einer Installation mit Zeigern unter ~/.local/share/icons (Stand 9d68455)"
+mkdir -p "$DATA/icons" "$DATA/plasma-xp-overlay"
+cp -a "$ROOT/build/icons/luna-cursors" "$DATA/icons/luna-cursors"
+{
+    echo "# alte Installation"
+    echo "d .local/share/icons"
+    (cd "$HOME" && find .local/share/icons/luna-cursors -type d | sort | sed 's/^/d /')
+    (cd "$HOME" && find .local/share/icons/luna-cursors \( -type f -o -type l \) | sort | sed 's/^/f /')
+} > "$M"
+"$INSTALL" --no-build >/dev/null
+check "alte Zeiger unter ~/.local/share/icons entfernt" test ! -e "$DATA/icons"
+check "neue Zeiger unter ~/.icons" test -f "$ICONS/luna-cursors/index.theme"
+check "Manifest nennt nur noch ~/.icons" bash -c "! grep -q 'local/share/icons' '$M'"
+printf 'f .bashrc\n' >> "$M"
+check "Manifest-Eintrag außerhalb erlaubter Ordner abgelehnt" bash -c "! '$UNINSTALL' --yes >/dev/null 2>&1"
+printf 'f .icons/fremd/index.theme\n' > "$TMP/x"; sed -i '$d' "$M"; cat "$TMP/x" >> "$M"
+check "fremdes Zeigerdesign in ~/.icons abgelehnt" bash -c "! '$UNINSTALL' --yes >/dev/null 2>&1"
+sed -i '$d' "$M"
+"$UNINSTALL" --yes >/dev/null
 
 echo "6) Deinstallieren mit --restore spielt den Zustand vor der Aktivierung zurück"
 printf '[General]\nColorScheme=BreezeDark\n' > "$HOME/.config/kdeglobals"
@@ -100,7 +144,7 @@ sleep 1   # eindeutiger Zeitstempel für die Sicherung
 printf '[General]\nColorScheme=LunaBlue\n' > "$HOME/.config/kdeglobals"   # was Plasma beim Aktivieren schreiben würde
 "$UNINSTALL" --yes --restore >/dev/null
 check "Farbschema-Einstellung zurück auf BreezeDark" grep -q "ColorScheme=BreezeDark" "$HOME/.config/kdeglobals"
-check "Theme-Dateien entfernt" test ! -e "$DATA/icons/luna-cursors"
+check "Theme-Dateien entfernt" test ! -e "$ICONS/luna-cursors"
 
 echo
 echo "Ergebnis: $pass bestanden, $fail fehlgeschlagen"

@@ -50,10 +50,11 @@ declare -a FILES=() DIRS=()
 while read -r kind path; do
     [[ "$kind" == \#* || -z "$kind" ]] && continue
     [[ -n "$path" && "$path" != /* && "/$path/" != */../* ]] || die "Ungültiger Eintrag im Manifest: $kind $path"
-    # nur innerhalb des Datenordners löschen
+    # nur innerhalb des Datenordners und des eigenen Zeiger-Ordners löschen
     case "$HOME/$path" in
-        "$DATA"/*) ;;
-        *) die "Eintrag liegt außerhalb von $DATA: $path" ;;
+        "$DATA"/*|"$HOME/.icons/luna-cursors"|"$HOME/.icons/luna-cursors"/*) ;;
+        "$HOME/.icons") [[ "$kind" == d ]] || die "Ungültiger Eintrag im Manifest: $kind $path" ;;
+        *) die "Eintrag liegt außerhalb der erlaubten Ordner: $path" ;;
     esac
     case "$kind" in
         f) FILES+=("$path") ;;
