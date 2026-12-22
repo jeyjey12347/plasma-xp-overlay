@@ -37,6 +37,13 @@ REQUIRED = {
     "widgets/tooltip.svg": {"": PIECES, "shadow": EDGE_PIECES},
     "solid/widgets/tooltip.svg": {"": PIECES, "shadow": EDGE_PIECES},
     "widgets/viewitem.svg": {s: PIECES for s in ("normal", "hover", "selected", "selected+hover")},
+    # eigene Datei für org.xpoverlay.panel (Hintergrund hinter Systemabschnitt und Uhr)
+    "widgets/xp-tray.svg": {"horizontal": PIECES, "vertical": PIECES},
+}
+# Einzelbilder (keine Rahmen): Datei -> Elemente, die gleich groß sein müssen (je Gruppe)
+PLAIN = {
+    "widgets/xp-startbutton.svg": (("normal", "hover", "pressed"),
+                                   ("compact-normal", "compact-hover", "compact-pressed")),
 }
 FORBIDDEN = ("clipPath", "feComponentTransfer", "mask", "text", "image", "foreignObject")
 
@@ -113,6 +120,19 @@ def check_svg(rel, path):
         ok(all(hints) or not any(hints), f"{rel}: {pre}hint-*-margin vollständig oder keine")
 
 
+def check_plain(rel, path):
+    root = ET.parse(path).getroot()
+    by_id = {el.get("id"): el for el in root.iter() if el.get("id")}
+    for tag in FORBIDDEN:
+        ok(root.find(f".//{NS}{tag}") is None, f"{rel}: kein <{tag}> (Qt SVG / Plasma)")
+    for group in PLAIN[rel]:
+        missing = [e for e in group if e not in by_id]
+        ok(not missing, f"{rel}: Elemente vollständig (fehlt: {missing})")
+        if not missing:
+            sizes = {piece_box(by_id[e]) for e in group}
+            ok(len(sizes) == 1, f"{rel}: {group[0]}… gleich groß ({sizes})")
+
+
 def check_colors(path, t):
     cp = configparser.ConfigParser(interpolation=None, strict=True)
     cp.optionxform = str
@@ -138,6 +158,13 @@ def check_colors(path, t):
         ok(c >= 4.5, f"Uhr/Text auf Taskleiste bei {pos} lesbar ({c:.1f})")
         c = contrast(fg, hex_rgb(t.gradient_at("dialog.background", pos)))
         ok(c >= 4.5, f"Text in Popups bei {pos} lesbar ({c:.1f})")
+        c = contrast(fg, hex_rgb(t.gradient_at("tray.background", pos)))
+        ok(c >= 4.5, f"Uhr auf Systemabschnitt bei {pos} lesbar ({c:.1f})")
+    # Schriftzug „start“: groß und fett → WCAG-Grenze für großen Text (3,0)
+    white = hex_rgb(t.color("startbutton.text"))
+    for name in ("startbutton.background", "startbutton.hover", "startbutton.pressed"):
+        worst = min(contrast(white, hex_rgb(t.gradient_at(name, pos))) for pos in (0.4, 0.6, 0.8))
+        ok(worst >= 3.0, f"„start“ auf {name} lesbar ({worst:.1f} ≥ 3)")
 
 
 def main():
@@ -164,9 +191,17 @@ def main():
             if path.exists():
                 check_svg(rel, path)
                 svgs.append(str(path))
+        for rel in PLAIN:
+            path = base / rel
+            ok(path.exists(), f"{variant}: {rel} vorhanden")
+            if path.exists():
+                check_plain(rel, path)
+                svgs.append(str(path))
         check_colors(base / "colors", t)
-        text = (base / "widgets/tasks.svg").read_text(encoding="utf-8")
-        ok(not re.search(r"Microsoft|Tahoma|Bliss", text), f"{variant}: keine fremden Namen im SVG")
+        for svg in base.rglob("*.svg"):
+            text = svg.read_text(encoding="utf-8")
+            ok(not re.search(r"Microsoft|Windows|Tahoma|Trebuchet|Bliss", text),
+               f"{variant}: keine fremden Namen in {svg.relative_to(base)}")
 
     # Qt-SVG-Prüfung (wie Plasma rendert), wenn PySide6 vorhanden
     python = os.environ.get("QT_PYTHON", sys.executable)

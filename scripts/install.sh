@@ -12,6 +12,9 @@
 #   ~/.local/share/wallpapers/XP-Meadow/
 #   ~/.icons/luna-cursors/
 #   ~/.local/share/plasma/desktoptheme/luna-blue/   (Plasma-Style: Taskleiste, Popups)
+#   ~/.local/share/plasma/plasmoids/org.xpoverlay.panel/      (XP-Taskleiste)
+#   ~/.local/share/plasma/plasmoids/org.xpoverlay.startmenu/  (XP-Startmenü mit Start-Knopf)
+#     – beide wirken erst, wenn scripts/apply-layout.sh die Taskleiste damit anlegt.
 #
 # Die Mauszeiger liegen bewusst in ~/.icons und nicht in ~/.local/share/icons:
 # plasma-apply-cursortheme und die Systemeinstellungen (Plasma 6.8.4) suchen ohne
@@ -67,7 +70,8 @@ rel() { printf '%s' "${1#"$HOME"/}"; }
 if [[ $build -eq 1 ]]; then
     "$ROOT/tools/build.sh"
 fi
-for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors plasma/desktoptheme/luna-blue; do
+for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors plasma/desktoptheme/luna-blue \
+            plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu; do
     [[ -e "$BUILD/$part" ]] || die "Build fehlt: build/$part – ohne --no-build aufrufen."
 done
 
@@ -89,6 +93,10 @@ SOURCES+=("$BUILD/icons/luna-cursors");   TARGETS+=("$CURSOR_BASE/luna-cursors")
 for d in "$BUILD"/plasma/desktoptheme/*/; do
     d="${d%/}"
     SOURCES+=("$d"); TARGETS+=("$DATA/plasma/desktoptheme/$(basename "$d")")
+done
+for d in "$BUILD"/plasma/plasmoids/*/; do
+    d="${d%/}"
+    SOURCES+=("$d"); TARGETS+=("$DATA/plasma/plasmoids/$(basename "$d")")
 done
 
 # Konflikte: Ziel existiert, gehört aber nicht uns

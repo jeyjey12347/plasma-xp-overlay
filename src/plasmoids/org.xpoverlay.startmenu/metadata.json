@@ -1,0 +1,28 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Eike Hein (Kicker, Original)"
+            },
+            {
+                "Name": "plasma-xp-overlay"
+            }
+        ],
+        "Category": "Application Launchers",
+        "Description": "Start menu with an XP-style green start button (based on Kicker from Plasma 6.8.4)",
+        "Description[de]": "Startmenü mit grünem Start-Knopf im XP-Stil (auf Basis von Kicker aus Plasma 6.8.4)",
+        "EnabledByDefault": true,
+        "Icon": "start-here-kde",
+        "Id": "org.xpoverlay.startmenu",
+        "License": "GPL-2.0+",
+        "Name": "XP Start Menu",
+        "Name[de]": "XP-Startmenü",
+        "Version": "0.3",
+        "Website": "https://github.com/jeyjey12347/plasma-xp-overlay"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.launchermenu"
+    ]
+}

@@ -9,6 +9,7 @@
 #   build/wallpapers/XP-Meadow/            (Plasma-Wallpaper-Paket)
 #   build/icons/luna-cursors/              (Xcursor- und SVG-Zeiger)
 #   build/plasma/desktoptheme/luna-blue/   (Plasma-Style)
+#   build/plasma/plasmoids/org.xpoverlay.*/ (XP-Taskleiste und XP-Startmenü)
 
 set -euo pipefail
 
@@ -49,5 +50,9 @@ python3 "$ROOT/tools/make-cursors.py" --out "$BUILD/icons/luna-cursors"
 echo "Plasma-Style …"
 mkdir -p "$BUILD/plasma/desktoptheme"
 cp -a "$ROOT"/src/plasma-style/* "$BUILD/plasma/desktoptheme/"
+
+echo "Widgets …"
+mkdir -p "$BUILD/plasma/plasmoids"
+cp -a "$ROOT"/src/plasmoids/* "$BUILD/plasma/plasmoids/"
 
 echo "Fertig: $BUILD"

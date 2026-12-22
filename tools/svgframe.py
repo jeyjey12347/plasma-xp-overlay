@@ -186,18 +186,25 @@ class SvgDoc:
 
     # --- Rahmen ------------------------------------------------------------------
     def frame(self, prefix, w, h, borders, radii, layers, margins=None, pieces=None,
-              origin=None, gradient_factory=None):
+              origin=None, gradient_factory=None, pad=(0, 0, 0, 0)):
         """Schneidet einen Rahmen in die neun KSvg-Teile.
 
         borders: (oben, rechts, unten, links) – Größe der Rand-/Eckteile
         margins: (oben, rechts, unten, links) – Inhaltsabstand (hint-*-margin), optional
         gradient_factory(x, y): liefert Schichten mit Verläufen an der richtigen Stelle
+        pad: (oben, rechts, unten, links) – durchsichtiger Abstand zwischen Teilgrenze und Form.
+             Nötig, wo Plasma den Rahmen auf die volle Fläche legt (Fensterliste füllt die
+             ganze Leistenhöhe), der Knopf aber Luft haben soll. Muss in borders enthalten sein.
         """
         x0, y0 = origin if origin else self.place(w, h)
         if gradient_factory:
             layers = gradient_factory(x0, y0)
         radii = _norm_radii(radii)
         bt, br, bb, bl = borders
+        pt, pr, pb, pl = pad
+        if pt > bt or pr > br or pb > bb or pl > bl:
+            raise ValueError(f"{prefix}: pad {pad} größer als borders {borders}")
+        sx, sy, sw, sh = x0 + pl, y0 + pt, w - pl - pr, h - pt - pb
         pre = f"{prefix}-" if prefix else ""
         cols = ((x0, bl), (x0 + bl, w - bl - br), (x0 + w - br, br))
         rows = ((y0, bt), (y0 + bt, h - bt - bb), (y0 + h - bb, bb))
@@ -216,7 +223,7 @@ class SvgDoc:
                     f'fill="#000000" fill-opacity="0"/>'
                 ]
                 for layer in layers:
-                    d = self._layer_path(layer, x0, y0, w, h, radii, px, py, pw, ph)
+                    d = self._layer_path(layer, sx, sy, sw, sh, radii, px, py, pw, ph)
                     if not d:
                         continue
                     op = f' fill-opacity="{_fmt(layer.opacity)}"' if layer.opacity != 1 else ""

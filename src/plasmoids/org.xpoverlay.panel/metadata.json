@@ -1,0 +1,25 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Marco Martin (Original-Leiste)"
+            },
+            {
+                "Name": "plasma-xp-overlay"
+            }
+        ],
+        "Category": "",
+        "Description": "Panel containment from Plasma 6.8.4 with a flush start button and an XP-style notification area background",
+        "Description[de]": "Leiste aus Plasma 6.8.4 mit bündigem Start-Knopf und XP-artigem Hintergrund hinter dem Systemabschnitt",
+        "Id": "org.xpoverlay.panel",
+        "License": "GPL-2.0+",
+        "Name": "XP Taskbar",
+        "Name[de]": "XP-Taskleiste",
+        "Version": "0.3",
+        "Website": "https://github.com/jeyjey12347/plasma-xp-overlay"
+    },
+    "NoDisplay": true,
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-ContainmentType": "Panel"
+}

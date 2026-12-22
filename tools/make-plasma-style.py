@@ -16,6 +16,8 @@ Was Plasma 6.8.4 wo nimmt (im Quelltext nachgelesen, siehe docs/DECISIONS.md):
   solid/widgets/tooltip           Tooltips in Popups – Text in Tooltip-Farbe (schwarz)
   widgets/viewitem                Hervorhebung von Listeneinträgen in Popups
   colors                          Farben für alles, was Plasma selbst zeichnet
+  widgets/xp-startbutton          eigene Datei: Start-Knopf (normal, hover, pressed) für org.xpoverlay.startmenu
+  widgets/xp-tray                 eigene Datei: heller Systemabschnitt für org.xpoverlay.traybackground
 Alles andere übernimmt Plasma aus Breeze und färbt es mit unserer colors-Datei ein.
 """
 import importlib.util
@@ -25,7 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from luna_tokens import ROOT, VARIANTS, load_variant, mix  # noqa: E402
-from svgframe import Band, Fill, Ring, SvgDoc  # noqa: E402
+from svgframe import Band, Fill, Ring, SvgDoc, _fmt, _path_d, rounded_rect_polygon  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("gen_colors", ROOT / "tools" / "gen-colors.py")
 gen_colors = importlib.util.module_from_spec(_spec)
@@ -42,12 +44,17 @@ LICENSE_NOTE = "SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make
 WHITE, BLACK = "#FFFFFF", "#000000"
 
 # Größen der Vorlagen (logische Pixel); KSvg streckt Mitte und Ränder
-TASK = dict(w=48, h=26, borders=(4, 4, 4, 4), radius=3, margins=(3, 5, 3, 5))
+# Die Fensterliste legt den Rahmen auf die volle Leistenhöhe (CanFillArea, Task.qml).
+# pad lässt oben/unten Luft wie in XP und links/rechts 3 px Abstand zwischen den Knöpfen.
+TASK = dict(w=48, h=30, pad=(3, 2, 3, 1), borders=(7, 6, 7, 5), radius=3, margins=(6, 7, 6, 6))
 PANEL = dict(w=64, h=30, borders=(2, 2, 2, 2), margins=(2, 2, 2, 2))
 DIALOG = dict(w=64, h=64, borders=(6, 6, 6, 6), radius=4, margins=(6, 6, 6, 6))
 SHADOW = dict(w=48, h=48, size=8)
 TOOLTIP = dict(w=40, h=30, borders=(4, 4, 4, 4), radius=3, margins=(4, 6, 4, 6))
 VIEWITEM = dict(w=32, h=24, borders=(3, 3, 3, 3), radius=2)
+START = dict(w=100, h=30, radius=13)   # Seitenverhältnis bestimmt die Breite in der Leiste
+TRAY = dict(w=64, h=30, borders=(3, 3, 3, 3))
+GLYPHS = ROOT / "src" / "glyphs"
 
 
 def grad(doc, t, name, y0, h):
@@ -90,17 +97,19 @@ def tasks(t):
     }
     for prefix, (gname, edge, relief) in states.items():
         def layers(x0, y0, gname=gname, edge=edge, relief=relief):
-            out = [Fill(grad(doc, t, gname, y0, k["h"])), Ring(0, 1, edge)]
+            pt, _, pb, _ = k["pad"]
+            out = [Fill(grad(doc, t, gname, y0 + pt, k["h"] - pt - pb)), Ring(0, 1, edge)]
             if relief == "light":
                 out.append(Ring(1, 1, WHITE, opacity=0.28, sides="tl"))
             else:   # eingedrückt: Schatten oben links
                 out.append(Ring(1, 1, BLACK, opacity=0.3, sides="tl"))
             return out
         doc.frame(prefix, k["w"], k["h"], k["borders"], k["radius"], None,
-                  margins=k["margins"], gradient_factory=layers)
+                  margins=k["margins"], gradient_factory=layers, pad=k["pad"])
     # Fortschrittsanzeige (z. B. Download): grüne XP-Fortschrittsfarbe, halbtransparent
-    doc.frame("progress", k["w"], k["h"], k["borders"], k["radius"], None,
-              gradient_factory=lambda x0, y0: [Fill(grad(doc, t, "progressbar.chunk", y0, k["h"]), opacity=0.55)])
+    doc.frame("progress", k["w"], k["h"], k["borders"], k["radius"], None, pad=k["pad"],
+              gradient_factory=lambda x0, y0: [Fill(grad(doc, t, "progressbar.chunk", y0 + k["pad"][0],
+                                                          k["h"] - k["pad"][0] - k["pad"][2]), opacity=0.55)])
     doc.flag("hint-stretch-borders")
     return doc.render(LICENSE_NOTE)
 
@@ -163,6 +172,115 @@ def viewitem(t):
     for prefix, (fill_op, ring_op) in states.items():
         doc.frame(prefix, v["w"], v["h"], v["borders"], v["radius"],
                   [Fill(WHITE, opacity=fill_op), Ring(0, 1, WHITE, opacity=ring_op)])
+    doc.flag("hint-stretch-borders")
+    return doc.render(LICENSE_NOTE)
+
+
+# --- Start-Knopf -----------------------------------------------------------------
+def _emblem(doc, cx, cy, cr):
+    """Eigenes Zeichen im Start-Knopf: Hügel unter Himmel in weißem Ring
+    (bewusst kein Microsoft-Logo, siehe Arbeitsregel 9)."""
+    sky = doc.linear_gradient([(0, "#9ED8FF"), (1, "#3A8BE6")], y1=cy - cr, y2=cy + cr)
+    hill = doc.linear_gradient([(0, "#7FD050"), (1, "#3E9A22")], y1=cy, y2=cy + cr)
+    return [
+        f'<circle cx="{_fmt(cx + 0.6)}" cy="{_fmt(cy + 0.8)}" r="{_fmt(cr + 1)}" fill="{BLACK}" fill-opacity="0.3"/>',
+        f'<circle cx="{_fmt(cx)}" cy="{_fmt(cy)}" r="{_fmt(cr + 1)}" fill="{WHITE}"/>',
+        f'<circle cx="{_fmt(cx)}" cy="{_fmt(cy)}" r="{_fmt(cr - 0.2)}" fill="{sky}"/>',
+        # Hügel: Kurve oben, Kreisbogen unten (kein clipPath, Qt SVG kann ihn nicht zuverlässig)
+        f'<path d="M{_fmt(cx - cr + 0.4)},{_fmt(cy + 2.2)} '
+        f'C{_fmt(cx - 3)},{_fmt(cy - 2.4)} {_fmt(cx + 3)},{_fmt(cy - 1.6)} {_fmt(cx + cr - 0.4)},{_fmt(cy + 1.4)} '
+        f'A{_fmt(cr - 0.2)},{_fmt(cr - 0.2)} 0 0 1 {_fmt(cx - cr + 0.4)},{_fmt(cy + 2.2)} Z" fill="{hill}"/>',
+        f'<ellipse cx="{_fmt(cx - 1.5)}" cy="{_fmt(cy - 4)}" rx="5" ry="2.6" fill="{WHITE}" fill-opacity="0.45"/>',
+    ]
+
+
+def _start_shape(doc, t, x0, y0, w, h, radii, state):
+    """Grüne Grundform mit dunkler Kante, Verlauf, Schatten rechts und Glanz oben."""
+    inner_r = [max(0, r - 1) for r in radii]
+    shape = rounded_rect_polygon(x0, y0, w, h, radii)
+    inner = rounded_rect_polygon(x0 + (1 if radii[3] else 0), y0 + 1, w - 1 - (1 if radii[3] else 0), h - 2, inner_r)
+    gname = {"normal": "startbutton.background", "hover": "startbutton.hover", "pressed": "startbutton.pressed"}[state]
+    fill = grad(doc, t, gname, y0, h)
+    shade = doc.linear_gradient([(0, BLACK, 0), (0.6, BLACK, 0), (1, BLACK, 0.22)], x1=x0, y1=0, x2=x0 + w, y2=0)
+    parts = [
+        f'<path d="{_path_d([shape])}" fill="{t.color("startbutton.edge")}"/>',
+        f'<path d="{_path_d([inner])}" fill="{fill}"/>',
+        f'<path d="{_path_d([inner])}" fill="{shade}"/>',
+    ]
+    if state != "pressed":
+        gloss = doc.linear_gradient([(0, WHITE, 0.45), (1, WHITE, 0)], y1=y0, y2=y0 + h * 0.45)
+        top = rounded_rect_polygon(x0 + (2 if radii[3] else 0), y0 + 1, w - 3 - (2 if radii[3] else 0), h * 0.45,
+                                   (max(0, radii[0] - 2), max(0, radii[1] - 2), 0, 0))
+        parts.append(f'<path d="{_path_d([top])}" fill="{gloss}"/>')
+    else:   # eingedrückt: Schatten innen oben
+        shadow = doc.linear_gradient([(0, BLACK, 0.28), (1, BLACK, 0)], y1=y0 + 1, y2=y0 + 5)
+        parts.append(f'<path d="{_path_d([inner])}" fill="{shadow}"/>')
+    return parts
+
+
+def start_button(t):
+    """Grüner Start-Knopf: links gerade (liegt am Bildschirmrand), rechts abgerundet,
+    Schriftzug „start“ kursiv mit Schatten. Elemente normal/hover/pressed für die Leiste,
+    compact-* (quadratisch, nur Zeichen) für schmale senkrechte Leisten."""
+    doc = SvgDoc()
+    k = START
+    glyph = json.loads((GLYPHS / "start.json").read_text(encoding="utf-8"))
+    w, h, r = k["w"], k["h"], k["radius"]
+    for state in ("normal", "hover", "pressed"):
+        x0, y0 = doc.place(w, h)
+        dx = 1 if state == "pressed" else 0   # gedrückt: Inhalt einen Punkt versetzt
+        parts = _start_shape(doc, t, x0, y0, w, h, (0, r, r, 0), state)
+        parts += _emblem(doc, x0 + 17 + dx, y0 + h / 2 + dx, 8.5)
+        # Schriftzug: Großbuchstabenhöhe mittig
+        gx = x0 + 31 + dx - glyph["bbox"][0]
+        gy = y0 + h / 2 + glyph["bbox"][3] / 2 - 0.5 + dx
+        d = glyph["d"]
+        parts += [
+            f'<path transform="translate({_fmt(gx + 1)},{_fmt(gy + 1.2)})" d="{d}" '
+            f'fill="{t.color("startbutton.text.shadow")}" fill-opacity="0.7"/>',
+            f'<path transform="translate({_fmt(gx)},{_fmt(gy)})" d="{d}" fill="{t.color("startbutton.text")}"/>',
+        ]
+        doc.raw(state, x0, y0, w, h, "".join(parts))
+    c = k["h"]
+    for state in ("normal", "hover", "pressed"):
+        x0, y0 = doc.place(c, c)
+        dx = 1 if state == "pressed" else 0
+        parts = _start_shape(doc, t, x0, y0, c, c, (0, 6, 6, 0), state)
+        parts += _emblem(doc, x0 + c / 2 - 1 + dx, y0 + c / 2 + dx, 9)
+        doc.raw(f"compact-{state}", x0, y0, c, c, "".join(parts))
+    return doc.render(LICENSE_NOTE + "; Schriftzug: Umrisse aus DejaVu Sans Bold, geschert "
+                      "(Bitstream-Vera-Lizenz, LICENSES/Bitstream-Vera.txt)")
+
+
+# --- Systemabschnitt -------------------------------------------------------------
+def tray(t):
+    """Hellerer Bereich hinter Systemabschnitt und Uhr, gezeichnet von der Leiste
+    org.xpoverlay.panel. Präfix „horizontal“: Trennkante links/rechts, Lichtkante oben/unten;
+    „vertical“ umgekehrt. Welche Seiten sichtbar sind, wählt die Leiste nach ihrem Rand."""
+    doc = SvgDoc()
+    k = TRAY
+    dark, light = t.color("tray.edge.dark"), t.color("tray.edge.light")
+    edge_dark, edge_light = t.color("taskbar.edge.dark"), t.color("taskbar.edge.light")
+
+    def separator(side):
+        return [Band(side, 0, 1, dark), Band(side, 1, 1, light, opacity=0.85), Band(side, 2, 1, BLACK, opacity=0.12)]
+
+    def edge(side, outer):
+        # outer = zur Bildschirmmitte: dunkle Linie außen, helle innen (wie die Leiste)
+        return [Band(side, 0, 1, edge_dark), Band(side, 1, 1, edge_light, opacity=1 if outer else 0.6)]
+
+    for prefix, sep_sides, edge_sides in (
+            ("horizontal", ("left", "right"), ("top", "bottom")),
+            ("vertical", ("top", "bottom"), ("left", "right"))):
+        def layers(x0, y0, sep_sides=sep_sides, edge_sides=edge_sides):
+            # Verlauf immer senkrecht: KSvg streckt nur, dreht nicht (wie bei der Leiste selbst)
+            out = [Fill(grad(doc, t, "tray.background", y0, k["h"]))]
+            for side in sep_sides:
+                out += separator(side)
+            for side in edge_sides:
+                out += edge(side, side in ("top", "left"))
+            return out
+        doc.frame(prefix, k["w"], k["h"], k["borders"], 0, None, gradient_factory=layers)
     doc.flag("hint-stretch-borders")
     return doc.render(LICENSE_NOTE)
 
@@ -251,6 +369,8 @@ def build(variant):
         "widgets/tooltip.svg": tooltip_panel(t),
         "solid/widgets/tooltip.svg": tooltip_popup(t),
         "widgets/viewitem.svg": viewitem(t),
+        "widgets/xp-startbutton.svg": start_button(t),
+        "widgets/xp-tray.svg": tray(t),
     }
 
 

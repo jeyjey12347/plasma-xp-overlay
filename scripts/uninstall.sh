@@ -75,6 +75,13 @@ if [[ $keep_active -eq 0 && $quiet -eq 0 ]] && command -v kreadconfig6 >/dev/nul
         echo
     fi
 fi
+# Taskleiste mit eigenen Widgets: ohne sie zeigt Plasma dort nur Fehlermeldungen
+if [[ $quiet -eq 0 ]] && grep -qs '^plugin=org\.xpoverlay\.' "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"; then
+    echo "Hinweis: Die Taskleiste benutzt noch XP-Taskleiste/XP-Startmenü. Nach dem Entfernen zeigt"
+    echo "Plasma dort Fehlermeldungen. Vorher zurücksetzen, z. B. mit der Sicherung vor-layout:"
+    echo "  $SCRIPT_DIR/restore-config.sh --list"
+    echo
+fi
 
 say "Zu entfernen: ${#FILES[@]} Dateien, ${#DIRS[@]} Ordner (nur wenn leer)."
 if [[ $dry_run -eq 1 ]]; then

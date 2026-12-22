@@ -4,10 +4,16 @@
 // "var replacePanels = …" wird dort vorangestellt. Später auch Teil des Look-and-Feel-Pakets.
 //
 // Reihenfolge wie im Plan (6.8): Startmenü → Schnellstart → Fensterliste → Systemabschnitt → Uhr.
-// Das eigene Startmenü kommt in Phase 5; bis dahin Kickoff.
+// Eigene Teile (von install.sh installiert), sonst Plasmas eigene:
+//   Leiste    org.xpoverlay.panel     (bündiger Start-Knopf, heller Systemabschnitt) – sonst org.kde.panel
+//   Startmenü org.xpoverlay.startmenu (grüner Start-Knopf; Menü noch wie Kicker)    – sonst Kickoff
 
 if (typeof replacePanels === "undefined") {
     var replacePanels = false;
+}
+
+function known(plugin) {
+    return knownWidgetTypes.indexOf(plugin) !== -1;
 }
 
 function addIfKnown(panel, plugin) {
@@ -39,7 +45,13 @@ if (bottomTaken && !replacePanels) {
         existing.forEach(function (p) { p.remove(); });
     }
 
-    var panel = new Panel;
+    var panel;
+    if (known("org.xpoverlay.panel")) {
+        panel = new Panel("org.xpoverlay.panel");
+    } else {
+        print("HINWEIS: org.xpoverlay.panel fehlt (install.sh noch nicht gelaufen?) – Plasmas Standardleiste.");
+        panel = new Panel;
+    }
     panel.location = "bottom";
     panel.height = 30;          // logische Pixel, bei 120 % also 36 Bildpunkte
     panel.floating = false;     // XP: Leiste liegt am Rand an
@@ -47,7 +59,12 @@ if (bottomTaken && !replacePanels) {
     panel.lengthMode = "fill";
     panel.hiding = "none";
 
-    addIfKnown(panel, "org.kde.plasma.kickoff");
+    if (known("org.xpoverlay.startmenu")) {
+        panel.addWidget("org.xpoverlay.startmenu");
+    } else {
+        print("HINWEIS: org.xpoverlay.startmenu fehlt – vorläufig Kickoff.");
+        addIfKnown(panel, "org.kde.plasma.kickoff");
+    }
 
     // Schnellstart: Dateimanager und Standard-Browser, sofern vorhanden
     var quick = addIfKnown(panel, "org.kde.plasma.quicklaunch");

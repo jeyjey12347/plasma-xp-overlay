@@ -4,9 +4,9 @@ Ein rein benutzerseitiges Theme-Paket, das KDE Plasma 6 (CachyOS) wie Windows XP
 
 „Overlay“ heißt: Nichts am System wird überschrieben. Alles liegt unter `~/.local/share` bzw. `~/.config` und lässt sich zurücknehmen.
 
-> **Stand: Phase 2** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips) und Taskleisten-Layout. Fensterleisten, Startmenü und Start-Knopf folgen in den nächsten Phasen.
+> **Stand: Phase 2b** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips), grüner Start-Knopf, heller Systemabschnitt und Taskleisten-Layout. Fensterleisten und das zweispaltige Startmenü folgen in den nächsten Phasen (das Menü ist vorerst Kickers Kaskadenmenü).
 
-![Taskleiste und Kalender-Popup (gezeichnete Vorschau, kein Plasma-Screenshot)](tests/screenshots/phase2/taskleiste-blue.png)
+![Taskleiste mit Start-Knopf, Systemabschnitt und Kalender-Popup (gezeichnete Vorschau, kein Plasma-Screenshot)](tests/screenshots/phase2b/taskleiste-blue.png)
 
 ![Farbvorschau der drei Varianten](tests/screenshots/phase1/farbvorschau-varianten.png)
 
@@ -45,6 +45,7 @@ python3 tools/check-tokens.py         # prüft tokens/luna.json
 python3 tests/test-check-tokens.py    # testet den Token-Prüfer
 python3 tests/test-plasma-style.py    # prüft den Plasma-Stil (Elemente, Kontraste, mit PySide6 auch Qt)
 ./tests/test-layout.sh                # testet Taskleisten-Layout und apply-layout.sh
+python3 tests/test-plasmoids.py       # prüft XP-Taskleiste und XP-Startmenü (mit qmllint auch QML-Syntax)
 ```
 
 Sicherungen liegen in `~/.local/share/plasma-xp-overlay/backup-<datum>/`.

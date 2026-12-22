@@ -12,7 +12,8 @@ INSTALL="$ROOT/scripts/install.sh"
 UNINSTALL="$ROOT/scripts/uninstall.sh"
 
 need_build=0
-for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors plasma/desktoptheme/luna-blue; do
+for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors plasma/desktoptheme/luna-blue \
+            plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu; do
     [[ -e "$ROOT/build/$part" ]] || need_build=1
 done
 if [[ $need_build -eq 1 ]]; then
@@ -78,6 +79,9 @@ check "SVG-Zeiger für Plasma 6 installiert" test -f "$ICONS/luna-cursors/cursor
 check "nichts unter ~/.local/share/icons" test ! -e "$DATA/icons"
 check "Plasma-Style installiert" test -f "$DATA/plasma/desktoptheme/luna-blue/widgets/tasks.svg"
 check "Plasma-Style: solid-Varianten installiert" test -f "$DATA/plasma/desktoptheme/luna-blue/solid/widgets/panel-background.svg"
+check "XP-Taskleiste installiert" test -f "$DATA/plasma/plasmoids/org.xpoverlay.panel/contents/ui/main.qml"
+check "XP-Startmenü installiert (mit qmldir für das Singleton)" test -f "$DATA/plasma/plasmoids/org.xpoverlay.startmenu/contents/ui/qmldir"
+check "  … und im Manifest" grep -qx "f .local/share/plasma/plasmoids/org.xpoverlay.startmenu/metadata.json" "$M"
 check "kein Plasma-Befehl aufgerufen" bash -c "! grep -q plasma-apply '$LOG' 2>/dev/null"
 check "fremde Datei steht nicht im Manifest" bash -c "! grep -q Fremd.colors '$M'"
 check "vorhandener Ordner color-schemes nicht als 'angelegt' vermerkt" bash -c "! grep -qx 'd .local/share/color-schemes' '$M'"
@@ -114,6 +118,13 @@ check "Manifest mit .. wird abgelehnt" bash -c "! '$UNINSTALL' --yes >/dev/null 
 sed -i '$d' "$M"
 
 echo "5) Deinstallieren"
+APPLETSRC="$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
+mkdir -p "$HOME/.config"
+[[ -e "$APPLETSRC" ]] && cp "$APPLETSRC" "$TMP/appletsrc.bak"
+printf '[Containments][2]\nplugin=org.xpoverlay.panel\n' > "$APPLETSRC"
+check "Hinweis, wenn die Taskleiste noch eigene Widgets nutzt" \
+    bash -c "'$UNINSTALL' --dry-run 2>&1 | grep -q 'XP-Taskleiste/XP-Startmenü'"
+if [[ -e "$TMP/appletsrc.bak" ]]; then mv "$TMP/appletsrc.bak" "$APPLETSRC"; else rm -f "$APPLETSRC"; fi
 "$UNINSTALL" --dry-run >/dev/null
 check "dry-run lässt Dateien stehen" test -f "$ICONS/luna-cursors/cursors/default"
 check "ohne Terminal und ohne --yes: Abbruch" bash -c "! '$UNINSTALL' </dev/null >/dev/null 2>&1"

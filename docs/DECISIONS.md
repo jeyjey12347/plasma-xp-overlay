@@ -2,6 +2,37 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Phase 2b – näher an XP: Start-Knopf, Systemabschnitt, Task-Abstände – 2026-12-22
+
+Rückmeldung nach Phase 2: „soll noch näher an Win XP“. Die drei auffälligsten Unterschiede waren der fehlende grüne Start-Knopf, der fehlende hellblaue Systemabschnitt und Task-Knöpfe ohne Luft. Alles wieder am Quelltext von Plasma 6.8.4 (Tag `v6.8.4`) geprüft.
+
+### Befunde im Quelltext
+| Befund | Fundstelle | Folge |
+|---|---|---|
+| Die Fensterliste meldet `Plasmoid.CanFillArea` und bekommt die **volle Leistenhöhe**; der Task-Rahmen füllt den ganzen Knopf. | `applets/taskmanager/qml/main.qml:47`, `Task.qml:467` | Die Knöpfe aus Phase 2 hätten oben und unten angestoßen. Jetzt steckt die Luft (3 px oben/unten, 3 px zwischen Knöpfen) als durchsichtiger Rand im Rahmen selbst (`tools/svgframe.py`, Parameter `pad`). |
+| Die Leiste rückt Widgets am Anfang/Ende immer um Rand + `smallSpacing` ein. | `containments/panel/main.qml` (Anker von `dropArea`) | Ein Start-Knopf bündig am Bildschirmrand ist mit Plasmas Leiste nicht möglich. |
+| Hinter dem Systemabschnitt zeichnet Plasma 6 nichts; ein Widget kann nicht hinter ein anderes zeichnen. | `applets/systemtray` (kein Hintergrund-SVG) | Die helle Tray-Fläche braucht eine eigene Leiste. |
+| Paket-Leisten ohne C++ werden geladen; `new Panel("<id>")` nimmt jede Leiste vom Typ „Panel“. | `libplasma/src/plasma/pluginloader.cpp:89`, `shell/scripting/scriptengine_v1.cpp:429` | Eigene Leiste als reines QML-Paket im Benutzerordner ist möglich. |
+| Übersetzungsdomäne eines Widgets ist `plasma_applet_<Id>`. | `libplasma/src/plasma/applet.cpp:920` | Abgezweigte Widgets hätten keine deutschen Texte; darum rufen sie ausdrücklich den Katalog des Originals auf (`i18nd("plasma_applet_org.kde.plasma.kicker", …)` bzw. `…org.kde.panel`). `X-Plasma-RootPath` wäre die Alternative, lädt aber die QML-Dateien des Originals aus dessen Ressourcen – verworfen. |
+
+### Entscheidung: zwei Abzweige jetzt statt in Phase 5
+- **`org.xpoverlay.panel`** – Kopie von `containments/panel` (v6.8.4), Änderungen mit `XP-Overlay:` markiert: kein Einzug vor dem XP-Startmenü und nach dem Systemabschnitt, dazu `XpTrayBackground.qml`, das `widgets/xp-tray` aus dem Plasma-Stil hinter Systemabschnitt und Uhr legt (vom Tray bis zum Leistenende, Kanten je nach Rand). Ist der aktive Stil kein Luna-Stil, fehlt die Datei → nichts wird gezeichnet, die Leiste verhält sich wie Plasmas eigene.
+- **`org.xpoverlay.startmenu`** – Kopie von `applets/kicker` (v6.8.4). Ersetzt ist nur `CompactRepresentation.qml`: grüner Knopf `widgets/xp-startbutton` mit normal/hover/pressed (pressed auch solange das Menü offen ist), volle Leistenhöhe (`CanFillArea`), Breite nach Seitenverhältnis; in schmalen senkrechten Leisten nur das runde Zeichen (`compact-*`). Das **Menü selbst ist noch Kickers Kaskadenmenü**; das zweispaltige XP-Menü bleibt Phase 5 und baut auf diesem Abzweig auf. Meta-Taste öffnet es (`X-Plasma-Provides: org.kde.plasma.launchermenu`).
+- Verworfen: Kicker mit eigenem Knopfbild (`useCustomButtonImage`) – nur ein starres Bild ohne Maus-darüber/gedrückt und wegen des Leisteneinzugs nicht bündig.
+- Preis: Beide Abzweige hängen an Plasma 6.8.4. Nach einem Plasma-Update die Originaldateien mit den Kopien vergleichen (siehe `docs/TESTING.md`, „Nach jedem Plasma-Update“).
+
+### Grafik
+- Start-Knopf: eigene Zeichnung. Das Zeichen links (Hügel unter Himmel im weißen Ring) ist bewusst **kein** Microsoft-Logo. Der Schriftzug „start“ (wie im deutschen XP klein geschrieben) besteht aus Umrissen von DejaVu Sans Bold, um 12° geschert (`tools/make-glyphs.py` → `src/glyphs/start.json`); dadurch hängt nichts von installierten Schriften ab und es wird keine Schriftdatei mitgeliefert. Lizenz der Umrisse: Bitstream Vera (`LICENSES/Bitstream-Vera.txt`).
+- Neue Tokens (alle `ungeprueft`): `startbutton.background/hover/pressed`, `startbutton.text`, `startbutton.text.shadow`, `startbutton.edge`, `tray.edge.dark/light`. Geändert: `tray.background` (dunkler als der Plan-Startwert, sonst hätte die weiße Uhr nur Kontrast 4,2), `taskbar.background` und `task.normal` mit hellerer Glanzkante oben.
+- Kontraste getestet: Uhr auf Systemabschnitt ≥ 4,5; „start“ auf allen drei Knopf-Zuständen ≥ 3 (großer fetter Text).
+
+### Offen, weil hier nicht prüfbar
+Ein echtes Plasma ließ sich in dieser Umgebung nicht starten (Ubuntu-Container mit Plasma 5.27; ein heruntergeladenes Arch-Abbild mit Plasma 6.8.4 durfte ich nicht ausführen). Geprüft sind Syntax (qmllint), Paketaufbau und SVG-Elemente; **nicht** geprüft, nur aus dem Quelltext abgeleitet:
+1. Findet Plasma das Singleton `ActionMenu` über die `qmldir` im Paket? (Im Original erledigt das CMake.) Wenn nicht: Rechtsklick auf einen Menüeintrag zeigt kein Kontextmenü.
+2. Rechnet die Leiste Start-/Tray-Erkennung nach dem Verschieben von Widgets im Bearbeitungsmodus neu? (Gebunden an `AppletOrder`, Anzahl und Kinder der Leiste.)
+3. Wie wirkt der durchsichtige Rand der Task-Knöpfe bei mehrzeiliger Fensterliste?
+4. Rechts-nach-links-Sprachen: XP-Anpassungen sind dort bewusst aus.
+
 ## Phase 2 – Plasma-Style „Luna Blau“ und Taskleisten-Layout – 2026-12-22
 
 Grundlage ist der Quelltext von Plasma 6.8.4 (plasma-desktop, plasma-workspace, libplasma, ksvg, kdeplasma-addons, jeweils Tag `v6.8.4` von GitHub), nicht Erinnerung. Daraus übernommen werden nur Namen und Regeln, kein Code.
@@ -20,7 +51,7 @@ Grundlage ist der Quelltext von Plasma 6.8.4 (plasma-desktop, plasma-workspace, 
 ### Folgen für das Aussehen
 - **Taskleiste, Popups und Taskleisten-Tooltips teilen sich die Farbgruppe Window.** Weiße Schrift auf der blauen Leiste heißt deshalb: Popups (Kalender, Systemabschnitt, vorläufig Kickoff) sind ebenfalls blau mit weißer Schrift, wie Kopf- und Fußzeile des XP-Startmenüs. Ein XP-gelber Tooltip über der Taskleiste ist nicht möglich (weiße Schrift auf Gelb wäre unlesbar); gelb sind nur Tooltips innerhalb von Popups.
 - **Die Taskleiste hat kein Randpräfix** (anders als in Plasma 5). Plasma blendet nur die Kante am Bildschirmrand aus. Darum trägt jede Kante die XP-Lichtkante (dunkle Linie außen, helle innen); an jedem Rand zeigt nur die zur Bildschirmmitte. Der Verlauf der Fläche läuft immer von oben nach unten – an einer senkrechten Leiste wirkt sie daher fast einfarbig. Für den Hauptfall (unten) stimmt es.
-- **Der hellere Systemabschnitt (Tray) von XP ist mit dem Plasma-Style allein nicht machbar**: Plasma 6 zeichnet hinter dem Systemabschnitt keine eigene Fläche mehr (`systemtray.svg` gibt es nicht). Kommt ggf. mit einem eigenen Plasmoid in Phase 5.
+- **Der hellere Systemabschnitt (Tray) von XP ist mit dem Plasma-Style allein nicht machbar**: Plasma 6 zeichnet hinter dem Systemabschnitt keine eigene Fläche mehr (`systemtray.svg` gibt es nicht). Kommt ggf. mit einem eigenen Plasmoid in Phase 5. *(Überholt: gelöst in Phase 2b mit einer eigenen Leiste.)*
 - **Task-Knöpfe:** Kontraste sind getestet (weiße Schrift ≥ 4,5 auf normal/aktiv, ≥ 3 auf Maus-darüber/Aufmerksamkeit). Dafür wurden „normal“ und „Aufmerksamkeit“ dunkler, als ich XP in Erinnerung habe. Minimiert sieht aus wie normal (wie bei XP).
 - **Taskleisten-Verlauf:** Der Plan-Startwert (`#245EDC → #3F8CF3 → #245EDC`, heller Mittelstreifen) wurde ersetzt: XP hatte oben eine helle Kante und wurde nach unten dunkler. Schätzung, Status `ungeprueft`.
 

@@ -45,8 +45,9 @@ const all = ["org.kde.plasma.kickoff", "org.kde.plasma.quicklaunch", "org.kde.pl
 const api = {
     print: (s) => log.printed.push(String(s)),
     panels: () => existing,
-    Panel: function () { const p = makePanel("top"); log.panels.push(p); return p; },
-    knownWidgetTypes: scenario === "no-addons" ? all.filter((x) => !x.includes("quicklaunch")) : all,
+    Panel: function (plugin) { const p = makePanel("top"); p.plugin = plugin || "org.kde.panel"; log.panels.push(p); return p; },
+    knownWidgetTypes: scenario === "no-addons" ? all.filter((x) => !x.includes("quicklaunch"))
+        : scenario === "xp" ? all.concat(["org.xpoverlay.panel", "org.xpoverlay.startmenu"]) : all,
     applicationExists: () => true,
     defaultApplication: (name, storage) => (name === "browser" && storage ? "firefox.desktop" : false),
     userDataPath: (type, path) => "/home/x/.local/share/" + path,
@@ -60,7 +61,7 @@ new Function(...Object.keys(api), code)(...Object.values(api));
 const p = log.panels[0];
 console.log(JSON.stringify({
     printed: log.printed, removed: log.removed, count: log.panels.length,
-    panel: p && { location: p.location, height: p.height, floating: p.floating, opacity: p.opacity,
+    panel: p && { plugin: p.plugin, location: p.location, height: p.height, floating: p.floating, opacity: p.opacity,
                   lengthMode: p.lengthMode, hiding: p.hiding,
                   widgets: p.widgets.map((w) => w.plugin),
                   config: Object.fromEntries(p.widgets.map((w) => [w.plugin, w.config])) },
@@ -81,6 +82,15 @@ EOS
         test "$(j 'd["panel"]["config"]["org.kde.plasma.taskmanager"]["General/launchers"]' <<< "$out")" = "[]"
     check "Uhr ohne Datum" test "$(j 'd["panel"]["config"]["org.kde.plasma.digitalclock"]["Appearance/showDate"]' <<< "$out")" = "False"
     check "meldet OK" grep -q "OK: XP-Taskleiste angelegt" <<< "$out"
+
+    check "ohne eigene Teile: Plasmas Standardleiste" test "$(j 'd["panel"]["plugin"]' <<< "$out")" = "org.kde.panel"
+    check "  … mit Hinweis auf fehlendes Startmenü" grep -q "org.xpoverlay.startmenu fehlt" <<< "$out"
+
+    out="$(run xp)"
+    check "mit eigenen Teilen: Leiste org.xpoverlay.panel" test "$(j 'd["panel"]["plugin"]' <<< "$out")" = "org.xpoverlay.panel"
+    check "  … Startmenü org.xpoverlay.startmenu statt Kickoff" \
+        test "$(j '",".join(d["panel"]["widgets"])' <<< "$out")" = "org.xpoverlay.startmenu,org.kde.plasma.quicklaunch,org.kde.plasma.taskmanager,org.kde.plasma.systemtray,org.kde.plasma.digitalclock"
+    check "  … ohne Hinweise auf fehlende Teile" bash -c "! grep -q 'fehlt' <<< '$out'"
 
     out="$(run bottom-taken)"
     check "unten belegt, ohne --replace: keine neue Leiste" test "$(j 'd["count"]' <<< "$out")" = 0

@@ -10,18 +10,18 @@ IntensityAmount=0
 IntensityEffect=0
 
 [Colors:Button]
-BackgroundAlternate=79,131,226
-BackgroundNormal=48,109,221
+BackgroundAlternate=77,129,224
+BackgroundNormal=46,107,219
 DecorationFocus=255,255,255
 DecorationHover=131,166,220
 ForegroundActive=255,255,255
-ForegroundInactive=193,211,245
-ForegroundLink=201,201,255
-ForegroundNegative=240,194,194
-ForegroundNeutral=225,203,166
+ForegroundInactive=192,211,244
+ForegroundLink=199,199,255
+ForegroundNegative=239,191,191
+ForegroundNeutral=223,200,161
 ForegroundNormal=255,255,255
-ForegroundPositive=176,216,176
-ForegroundVisited=226,196,226
+ForegroundPositive=171,213,171
+ForegroundVisited=225,194,225
 
 [Colors:Complementary]
 BackgroundAlternate=38,110,244

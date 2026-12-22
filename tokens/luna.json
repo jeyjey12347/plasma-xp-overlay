@@ -64,7 +64,8 @@
     },
     "startbutton.text": {
       "value": "#FFFFFF",
-      "use": "\"start\", kursiv, fett"
+      "use": "Schriftzug „start“",
+      "status": "ungeprueft"
     },
     "startmenu.right.background": {
       "value": "#D3E5FA",
@@ -168,6 +169,26 @@
       "value": "#FFFFFF",
       "use": "Schrift auf Taskleiste und Popups",
       "status": "ungeprueft"
+    },
+    "startbutton.text.shadow": {
+      "value": "#0F3A0D",
+      "use": "Schatten des Schriftzugs",
+      "status": "ungeprueft"
+    },
+    "startbutton.edge": {
+      "value": "#1D5A1A",
+      "use": "dunkle Kante rechts am Start-Knopf",
+      "status": "ungeprueft"
+    },
+    "tray.edge.dark": {
+      "value": "#0A47A6",
+      "use": "Trennlinie links am Systemabschnitt (dunkel)",
+      "status": "ungeprueft"
+    },
+    "tray.edge.light": {
+      "value": "#4FBAF8",
+      "use": "Trennlinie links am Systemabschnitt (hell)",
+      "status": "ungeprueft"
     }
   },
   "gradients": {
@@ -230,15 +251,15 @@
       "stops": [
         {
           "offset": 0.0,
+          "color": "#4A92F6"
+        },
+        {
+          "offset": 0.05,
           "color": "#3D86F5"
         },
         {
-          "offset": 0.06,
-          "color": "#3A7FF1"
-        },
-        {
-          "offset": 0.2,
-          "color": "#2B6BE4"
+          "offset": 0.18,
+          "color": "#2D6DE6"
         },
         {
           "offset": 0.5,
@@ -256,27 +277,55 @@
     },
     "startbutton.background": {
       "direction": "vertical",
+      "status": "ungeprueft",
+      "use": "Start-Knopf; Plan-Startwert #3C9A3C→#5CC15C in Phase 2b verfeinert (helle Oberkante, unten dunkler)",
       "stops": [
         {
           "offset": 0.0,
-          "color": "#3C9A3C"
+          "color": "#8DD480"
+        },
+        {
+          "offset": 0.08,
+          "color": "#5DB64F"
+        },
+        {
+          "offset": 0.35,
+          "color": "#3F9B3A"
+        },
+        {
+          "offset": 0.75,
+          "color": "#379234"
         },
         {
           "offset": 1.0,
-          "color": "#5CC15C"
+          "color": "#2C7C2A"
         }
       ]
     },
     "tray.background": {
       "direction": "vertical",
+      "status": "ungeprueft",
+      "use": "Systemabschnitt (Tray) rechts; Plan-Startwert #0F8CE8→#0C6AC9 etwas abgedunkelt, damit die weiße Uhr Kontrast ≥ 4,5 hat",
       "stops": [
         {
           "offset": 0.0,
-          "color": "#0F8CE8"
+          "color": "#2AA2F2"
+        },
+        {
+          "offset": 0.06,
+          "color": "#1A8DE6"
+        },
+        {
+          "offset": 0.25,
+          "color": "#0E72D6"
+        },
+        {
+          "offset": 0.6,
+          "color": "#0B6ACB"
         },
         {
           "offset": 1.0,
-          "color": "#0C6AC9"
+          "color": "#0A5CBA"
         }
       ]
     },
@@ -343,11 +392,15 @@
       "stops": [
         {
           "offset": 0.0,
-          "color": "#5590EE"
+          "color": "#6FA6F6"
         },
         {
-          "offset": 0.15,
-          "color": "#3574E4"
+          "offset": 0.1,
+          "color": "#4483EA"
+        },
+        {
+          "offset": 0.22,
+          "color": "#3170E0"
         },
         {
           "offset": 1.0,
@@ -428,6 +481,56 @@
         {
           "offset": 1.0,
           "color": "#1F52C9"
+        }
+      ]
+    },
+    "startbutton.hover": {
+      "direction": "vertical",
+      "status": "ungeprueft",
+      "use": "Start-Knopf unter dem Mauszeiger",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#A3E296"
+        },
+        {
+          "offset": 0.08,
+          "color": "#6CC35E"
+        },
+        {
+          "offset": 0.3,
+          "color": "#4AA543"
+        },
+        {
+          "offset": 0.75,
+          "color": "#449E3E"
+        },
+        {
+          "offset": 1.0,
+          "color": "#378E33"
+        }
+      ]
+    },
+    "startbutton.pressed": {
+      "direction": "vertical",
+      "status": "ungeprueft",
+      "use": "Start-Knopf gedrückt / Menü offen",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#22621F"
+        },
+        {
+          "offset": 0.12,
+          "color": "#2C772A"
+        },
+        {
+          "offset": 0.5,
+          "color": "#2F7D2C"
+        },
+        {
+          "offset": 1.0,
+          "color": "#286D25"
         }
       ]
     }

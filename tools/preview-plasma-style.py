@@ -4,10 +4,11 @@
 Die Rahmen werden wie in KSvg 6 (framesvg.cpp) zusammengesetzt: Ecken in fester Größe,
 Ränder und Mitte gestreckt, abgeschaltete Ränder (am Bildschirmrand) entfallen samt
 ihren Ecken. Gerendert wird mit Qt SVG (PySide6), also mit derselben SVG-Bibliothek
-wie Plasma. Symbole sind schlichte Platzhalter, die Schrift ist DejaVu Sans.
+wie Plasma. Symbole sind schlichte Platzhalter, die Schrift ist DejaVu Sans. Die Anordnung folgt
+org.xpoverlay.panel (Start-Knopf bündig, Systemabschnitt mit eigenem Hintergrund).
 
 Aufruf (PySide6 nötig, siehe docs/TESTING.md):
-  python3 tools/preview-plasma-style.py [--variant blue] [--out tests/screenshots/phase2]
+  python3 tools/preview-plasma-style.py [--variant blue] [--out tests/screenshots/phase2b]
 """
 import argparse
 import os
@@ -143,6 +144,8 @@ class Style:
         self.tip_panel = Frame(base / "widgets/tooltip.svg")
         self.tip_popup = Frame(base / "solid/widgets/tooltip.svg")
         self.view = {s: Frame(base / "widgets/viewitem.svg", s) for s in ("hover", "selected")}
+        self.tray = {o: Frame(base / "widgets/xp-tray.svg", o) for o in ("horizontal", "vertical")}
+        self.start = QSvgRenderer(str(base / "widgets/xp-startbutton.svg"))
         self.colors = read_colors(base / "colors")
         self.fg = rgb(self.colors, "Window", "ForegroundNormal")
         self.tip_fg = rgb(self.colors, "Tooltip", "ForegroundNormal")
@@ -164,56 +167,71 @@ TASKS = [("focus", "Dolphin – Persönlicher Ordner", "#E8B64C"),
          ("minimized", "Systemeinstellungen", "#7A8FA6")]
 
 
-def draw_horizontal_panel(st, p, rect, edge, task_width=160):
-    """Taskleiste an oberem oder unterem Rand; Inhalt wie im geplanten Layout."""
+SPACING = 4   # Kirigami.Units.smallSpacing: Abstand zwischen Widgets in der Leiste
+
+
+def draw_start(st, p, rect, state="normal", compact=False):
+    st.start.render(p, ("compact-" if compact else "") + state, rect)
+
+
+def draw_horizontal_panel(st, p, rect, edge, task_width=160, start_state="normal"):
+    """Taskleiste oben/unten wie org.xpoverlay.panel sie anordnet: Start-Knopf bündig am Rand
+    in voller Höhe, Fensterliste in voller Höhe (Luft steckt im Task-Rahmen), Systemabschnitt
+    mit hellem Hintergrund bis zum Rand."""
     enabled = T if edge == "bottom" else B
     st.panel.paint(p, rect, enabled)
     m = st.panel.margins(enabled)
-    inner = rect.adjusted(m[L], m[T], -m[R], -m[B])
-    h = inner.height()
-    x = inner.x() + 4
-    # Kickoff (vorläufig, Phase 5 bringt den Start-Knopf) und Schnellstart
-    placeholder_icon(p, QRectF(x, inner.y() + (h - 24) / 2, 24, 24), "#3C9A3C", "circle")
-    x += 32
+    full_h = rect.height()
+    inner_y, inner_h = rect.y() + m[T], rect.height() - m[T] - m[B]   # Widgets ohne CanFillArea
+    # Start-Knopf (CanFillArea, bündig): Seitenverhältnis 100:30
+    start = QRectF(rect.x(), rect.y(), round(full_h * 100 / 30), full_h)
+    draw_start(st, p, start, start_state)
+    x = start.right() + SPACING
+    # Schnellstart
     for c in ("#E8724C", "#E8B64C", "#3A3A3A"):
-        placeholder_icon(p, QRectF(x, inner.y() + (h - 16) / 2, 16, 16), c)
+        placeholder_icon(p, QRectF(x + 3, inner_y + (inner_h - 16) / 2, 16, 16), c)
         x += 22
-    x += 8
-    task_h = h - 2
+    x += SPACING
+    first_task = QRectF(x, rect.y(), task_width, full_h)
     for state, label, color in TASKS:
-        r = QRectF(x, inner.y() + 1, task_width, task_h)
+        r = QRectF(x, rect.y(), task_width, full_h)
         st.tasks[state].paint(p, r)
         tm = st.tasks[state].margins()
-        icon = QRectF(r.x() + tm[L], r.y() + (task_h - 16) / 2, 16, 16)
+        icon = QRectF(r.x() + tm[L], r.y() + (full_h - 16) / 2, 16, 16)
         placeholder_icon(p, icon, color)
-        text(p, QRectF(icon.right() + 4, r.y(), r.right() - icon.right() - 4 - tm[R], task_h),
+        text(p, QRectF(icon.right() + 4, r.y(), r.right() - icon.right() - 4 - tm[R], full_h),
              label, st.fg, 8, elide=True)
-        x += task_width + 3
-    # Systemabschnitt + Uhr
-    clock = QRectF(inner.right() - 52, inner.y(), 48, h)
+        x += task_width
+    # Systemabschnitt + Uhr (Uhr ohne Datum, rechts bündig)
+    clock = QRectF(rect.right() - 52, inner_y, 48, inner_h)
+    tray_x = clock.x() - 3 * 22 - SPACING
+    tray_bg = QRectF(tray_x - SPACING, rect.y(), rect.right() - tray_x + SPACING, full_h)
+    st.tray["horizontal"].paint(p, tray_bg, L + (T if edge == "bottom" else B))
+    for i, c in enumerate(("#9FD06A", "#F0F0F0", "#6AB0F0")):
+        placeholder_icon(p, QRectF(tray_x + i * 22 + 3, inner_y + (inner_h - 16) / 2, 16, 16), c)
     text(p, clock, "14:35", st.fg, 8, align=Qt.AlignCenter)
-    tx = clock.x() - 8
-    for c in ("#9FD06A", "#F0F0F0", "#6AB0F0"):
-        tx -= 22
-        placeholder_icon(p, QRectF(tx, inner.y() + (h - 16) / 2, 16, 16), c)
-    return {"clock": clock, "task0": QRectF(inner.x() + 92, inner.y(), task_width, h)}
+    return {"clock": clock, "task0": first_task, "start": start}
 
 
 def draw_vertical_panel(st, p, rect, edge):
     enabled = R if edge == "left" else L
     st.panel.paint(p, rect, enabled)
     m = st.panel.margins(enabled)
-    inner = rect.adjusted(m[L], m[T], -m[R], -m[B])
-    w = inner.width()
-    y = inner.y() + 4
-    placeholder_icon(p, QRectF(inner.x() + (w - 24) / 2, y, 24, 24), "#3C9A3C", "circle")
-    y += 34
+    w = rect.width()
+    # schmale Leiste: nur das Zeichen (compact-*), quadratisch, bündig oben
+    draw_start(st, p, QRectF(rect.x(), rect.y(), w, w), compact=True)
+    y = rect.y() + w + SPACING
     for state, _label, color in TASKS:
-        r = QRectF(inner.x() + 1, y, w - 2, w - 2)
+        r = QRectF(rect.x(), y, w, w)
         st.tasks[state].paint(p, r)
         placeholder_icon(p, QRectF(r.center().x() - 8, r.center().y() - 8, 16, 16), color)
-        y += w + 1
-    text(p, QRectF(inner.x(), inner.bottom() - 40, w, 36), "14:\n35", st.fg, 8, align=Qt.AlignCenter)
+        y += w
+    tray_bg = QRectF(rect.x(), rect.bottom() - 110, w, 110)
+    st.tray["vertical"].paint(p, tray_bg, T + (R if edge == "left" else L))
+    inner_x, inner_w = rect.x() + m[L], w - m[L] - m[R]
+    for i, c in enumerate(("#9FD06A", "#F0F0F0", "#6AB0F0")):
+        placeholder_icon(p, QRectF(inner_x + (inner_w - 16) / 2, tray_bg.y() + 8 + i * 22, 16, 16), c)
+    text(p, QRectF(inner_x, rect.bottom() - 40, inner_w, 36), "14:\n35", st.fg, 8, align=Qt.AlignCenter)
 
 
 def wallpaper(p, rect):
@@ -292,7 +310,7 @@ def render_edges(st, out, scale):
 
 
 def render_states(st, out, scale):
-    lw, lh = 760, 96
+    lw, lh = 780, 150
     img = QImage(round(lw * scale), round(lh * scale), QImage.Format_ARGB32_Premultiplied)
     p = QPainter(img)
     p.setRenderHint(QPainter.Antialiasing)
@@ -302,11 +320,20 @@ def render_states(st, out, scale):
               "attention": "Aufmerksamkeit", "minimized": "minimiert"}
     x = 10
     for state, label in labels.items():
-        r = QRectF(x, 30, 140, 28)
+        r = QRectF(x, 14, 150, 30)          # volle Leistenhöhe wie in Plasma
         st.tasks[state].paint(p, r)
-        text(p, r.adjusted(8, 0, 0, 0), "Fenster", st.fg, 8)
-        text(p, QRectF(x, 62, 140, 20), label, st.fg, 8, align=Qt.AlignCenter)
-        x += 150
+        text(p, r.adjusted(st.tasks[state].margins()[L], 0, 0, 0), "Fenster", st.fg, 8)
+        text(p, QRectF(x, 46, 150, 20), label, st.fg, 8, align=Qt.AlignCenter)
+        x += 152
+    x = 10
+    for state, label in (("normal", "Start"), ("hover", "Start, Maus darüber"), ("pressed", "Start, Menü offen")):
+        draw_start(st, p, QRectF(x, 84, 100, 30), state)
+        text(p, QRectF(x - 20, 116, 140, 20), label, st.fg, 8, align=Qt.AlignCenter)
+        x += 160
+    for state in ("normal", "hover", "pressed"):
+        draw_start(st, p, QRectF(x, 84, 30, 30), state, compact=True)
+        x += 40
+    text(p, QRectF(x - 120, 116, 120, 20), "senkrechte Leiste", st.fg, 8, align=Qt.AlignCenter)
     p.end()
     img.save(str(out))
 
@@ -314,7 +341,7 @@ def render_states(st, out, scale):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--variant", default="blue")
-    ap.add_argument("--out", default=str(ROOT / "tests/screenshots/phase2"))
+    ap.add_argument("--out", default=str(ROOT / "tests/screenshots/phase2b"))
     ap.add_argument("--scale", type=float, default=1.2, help="Skalierung wie beim Nutzer (Standard 1.2)")
     args = ap.parse_args()
     QGuiApplication(sys.argv[:1])
