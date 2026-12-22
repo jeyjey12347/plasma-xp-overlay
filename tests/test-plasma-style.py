@@ -158,8 +158,9 @@ def check_colors(path, t):
         ok(c >= 4.5, f"Uhr/Text auf Taskleiste bei {pos} lesbar ({c:.1f})")
         c = contrast(fg, hex_rgb(t.gradient_at("dialog.background", pos)))
         ok(c >= 4.5, f"Text in Popups bei {pos} lesbar ({c:.1f})")
+        # Systemabschnitt: bewusst XP-hell (Wunsch „1:1“, siehe DECISIONS) → nur Mindestgrenze 3
         c = contrast(fg, hex_rgb(t.gradient_at("tray.background", pos)))
-        ok(c >= 4.5, f"Uhr auf Systemabschnitt bei {pos} lesbar ({c:.1f})")
+        ok(c >= 3.0, f"Uhr auf Systemabschnitt bei {pos} lesbar ({c:.1f} ≥ 3)")
     # Schriftzug „start“: groß und fett → WCAG-Grenze für großen Text (3,0)
     white = hex_rgb(t.color("startbutton.text"))
     for name in ("startbutton.background", "startbutton.hover", "startbutton.pressed"):

@@ -15,6 +15,8 @@
 #   ~/.local/share/plasma/plasmoids/org.xpoverlay.panel/      (XP-Taskleiste)
 #   ~/.local/share/plasma/plasmoids/org.xpoverlay.startmenu/  (XP-Startmenü mit Start-Knopf)
 #     – beide wirken erst, wenn scripts/apply-layout.sh die Taskleiste damit anlegt.
+#   ~/.local/share/fonts/plasma-xp-overlay/   (Tahoma-Nachbau aus Wine; mit --apply wird
+#     Tahoma 8 pt die Plasma-Schrift wie in XP)
 #
 # Die Mauszeiger liegen bewusst in ~/.icons und nicht in ~/.local/share/icons:
 # plasma-apply-cursortheme und die Systemeinstellungen (Plasma 6.8.4) suchen ohne
@@ -71,7 +73,8 @@ if [[ $build -eq 1 ]]; then
     "$ROOT/tools/build.sh"
 fi
 for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors plasma/desktoptheme/luna-blue \
-            plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu; do
+            plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu \
+            fonts/plasma-xp-overlay; do
     [[ -e "$BUILD/$part" ]] || die "Build fehlt: build/$part – ohne --no-build aufrufen."
 done
 
@@ -98,6 +101,7 @@ for d in "$BUILD"/plasma/plasmoids/*/; do
     d="${d%/}"
     SOURCES+=("$d"); TARGETS+=("$DATA/plasma/plasmoids/$(basename "$d")")
 done
+SOURCES+=("$BUILD/fonts/plasma-xp-overlay"); TARGETS+=("$DATA/fonts/plasma-xp-overlay")
 
 # Konflikte: Ziel existiert, gehört aber nicht uns
 for target in "${TARGETS[@]}"; do
@@ -152,6 +156,7 @@ trap - EXIT
 
 # Plasma soll neue Dateien sofort finden
 command -v kbuildsycoca6 >/dev/null 2>&1 && kbuildsycoca6 >/dev/null 2>&1 || true
+command -v fc-cache >/dev/null 2>&1 && fc-cache "$DATA/fonts" >/dev/null 2>&1 || true
 
 echo "Installation fertig ($(grep -c '^f ' "$MANIFEST") Dateien). Liste: $MANIFEST"
 
@@ -164,7 +169,7 @@ if [[ $apply -eq 0 ]]; then
     exit 0
 fi
 
-for cmd in plasma-apply-colorscheme plasma-apply-cursortheme plasma-apply-wallpaperimage plasma-apply-desktoptheme; do
+for cmd in plasma-apply-colorscheme plasma-apply-cursortheme plasma-apply-wallpaperimage plasma-apply-desktoptheme kwriteconfig6; do
     command -v "$cmd" >/dev/null 2>&1 || die "$cmd fehlt – Aktivieren nur in einer Plasma-Sitzung möglich."
 done
 
@@ -188,6 +193,12 @@ if [[ -d "$DATA/plasma/desktoptheme/luna-$variant" ]]; then
 else
     echo "Plasma-Style für $variant gibt es noch nicht (bisher nur blue) – Plasma-Style bleibt unverändert."
 fi
+echo "Setze Schrift Tahoma 8 pt (wie XP; Festbreitenschrift bleibt) …"
+# Qt-6-Schriftbeschreibung wie die Systemeinstellungen sie schreiben (Familie, Punktgröße, …)
+for key in font menuFont toolBarFont; do
+    kwriteconfig6 --file kdeglobals --group General --key "$key" "Tahoma,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" || failed=1
+done
+kwriteconfig6 --file kdeglobals --group General --key smallestReadableFont "Tahoma,7,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" || failed=1
 echo "Setze Hintergrundbild …"
 plasma-apply-wallpaperimage "$DATA/wallpapers/XP-Meadow" || failed=1
 

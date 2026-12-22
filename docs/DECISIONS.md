@@ -2,6 +2,18 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## „1:1 wie XP“ – was geht, was nicht – 2026-12-22
+
+Wunsch nach Phase 2b: „es soll 1 zu 1 aussehen wie Win XP“.
+
+**Nicht 1:1 möglich (rechtlich, Arbeitsregel 9):** Windows-Logo im Start-Knopf (Marke), Bliss-Foto, Original-Icons, -Sounds, -Mauszeiger und die Original-Schriften Tahoma/Trebuchet MS (Microsoft-Dateien; das Repo ist öffentlich). Dafür gibt es eigene Nachzeichnungen im selben Stil.
+
+**Neu: Schrift.** Ein großer Teil des XP-Eindrucks ist Tahoma 8 pt. Wine enthält einen freien, metrisch passenden Nachbau (LGPL-2.1-or-later), der laut `docs/ENVIRONMENT.md` auf dem Zielrechner fehlt (kein Wine installiert). Die beiden Dateien (`tahoma.ttf`, `tahomabd.ttf`) liegen in `src/fonts/wine-tahoma/` (aus dem Debian/Ubuntu-Paket `fonts-wine` 9.0, gebaut aus Wines `fonts/tahoma*.sfd`), werden nach `~/.local/share/fonts/plasma-xp-overlay/` installiert, und `install.sh --apply` setzt in `kdeglobals` `font`, `menuFont`, `toolBarFont` auf Tahoma 8 pt (`smallestReadableFont` 7 pt). Festbreitenschrift und Fensterleisten-Schrift (Phase 3, XP: Trebuchet MS fett) bleiben. Rückweg wie bisher über die Sicherung `vor-install`. Die Schriftdateien sind fremde Binärdateien, keine Build-Ausgaben; Arbeitsregel 5 gilt also nicht. Verworfen: aus den `.sfd`-Quellen selbst bauen (bräuchte FontForge als zusätzliches Paket).
+
+**Geändert: Systemabschnitt wieder XP-hell.** In Phase 2b hatte ich `tray.background` abgedunkelt (Kontrast ≥ 4,5). Für „1:1“ jetzt wieder der Plan-Startwert `#0F8CE8 → #0C6AC9` mit heller Oberkante; die weiße Uhr hat dort nur Kontrast ≈ 3,6. Der Test verlangt für diese Fläche bewusst nur ≥ 3.
+
+**Offen: genaue Maße und Farben.** Alle Luna-Werte außer denen aus XP.css sind Schätzungen (`ungeprueft`). Echte 1:1-Werte gehen nur mit einer Referenz: ein Bildschirmfoto eines echten XP (z. B. aus einer eigenen XP-VM), aus dem ich nur Zahlen ablese – das Bild selbst kommt nicht ins Repo. Ein Nachbau-Projekt als Referenz (winXP von ShizukuIchi) konnte ich in dieser Sitzung nicht öffnen.
+
 ## Phase 2b – näher an XP: Start-Knopf, Systemabschnitt, Task-Abstände – 2026-12-22
 
 Rückmeldung nach Phase 2: „soll noch näher an Win XP“. Die drei auffälligsten Unterschiede waren der fehlende grüne Start-Knopf, der fehlende hellblaue Systemabschnitt und Task-Knöpfe ohne Luft. Alles wieder am Quelltext von Plasma 6.8.4 (Tag `v6.8.4`) geprüft.

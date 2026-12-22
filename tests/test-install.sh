@@ -13,7 +13,8 @@ UNINSTALL="$ROOT/scripts/uninstall.sh"
 
 need_build=0
 for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors plasma/desktoptheme/luna-blue \
-            plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu; do
+            plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu \
+            fonts/plasma-xp-overlay; do
     [[ -e "$ROOT/build/$part" ]] || need_build=1
 done
 if [[ $need_build -eq 1 ]]; then
@@ -32,7 +33,7 @@ ICONS="$HOME/.icons"
 LOG="$TMP/calls.log"
 
 # Platzhalter für Plasma-Befehle
-for cmd in plasma-apply-colorscheme plasma-apply-wallpaperimage plasma-apply-desktoptheme kbuildsycoca6; do
+for cmd in plasma-apply-colorscheme plasma-apply-wallpaperimage plasma-apply-desktoptheme kbuildsycoca6 kwriteconfig6; do
     printf '#!/bin/sh\necho "%s $*" >> "%s"\n' "$cmd" "$LOG" > "$TMP/bin/$cmd"
     chmod +x "$TMP/bin/$cmd"
 done
@@ -82,6 +83,7 @@ check "Plasma-Style: solid-Varianten installiert" test -f "$DATA/plasma/desktopt
 check "XP-Taskleiste installiert" test -f "$DATA/plasma/plasmoids/org.xpoverlay.panel/contents/ui/main.qml"
 check "XP-Startmenü installiert (mit qmldir für das Singleton)" test -f "$DATA/plasma/plasmoids/org.xpoverlay.startmenu/contents/ui/qmldir"
 check "  … und im Manifest" grep -qx "f .local/share/plasma/plasmoids/org.xpoverlay.startmenu/metadata.json" "$M"
+check "Tahoma-Nachbau installiert" test -f "$DATA/fonts/plasma-xp-overlay/tahoma.ttf" -a -f "$DATA/fonts/plasma-xp-overlay/tahomabd.ttf"
 check "kein Plasma-Befehl aufgerufen" bash -c "! grep -q plasma-apply '$LOG' 2>/dev/null"
 check "fremde Datei steht nicht im Manifest" bash -c "! grep -q Fremd.colors '$M'"
 check "vorhandener Ordner color-schemes nicht als 'angelegt' vermerkt" bash -c "! grep -qx 'd .local/share/color-schemes' '$M'"
@@ -104,6 +106,8 @@ check "Plasma-Style für olive noch nicht da → nicht aktiviert" bash -c "! gre
 : > "$LOG"
 "$INSTALL" --no-build --apply >/dev/null
 check "Plasma-Style luna-blue aktiviert" grep -qx "plasma-apply-desktoptheme luna-blue" "$LOG"
+check "Schrift Tahoma 8 pt gesetzt" grep -qx "kwriteconfig6 --file kdeglobals --group General --key font Tahoma,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" "$LOG"
+check "  … Festbreitenschrift unverändert" bash -c "! grep -q 'key fixed' '$LOG'"
 
 check "Hinweis bei XCURSOR_PATH ohne ~/.icons" bash -c "XCURSOR_PATH=/usr/share/icons '$INSTALL' --no-build --apply 2>&1 | grep -q 'XCURSOR_PATH ist gesetzt'"
 
@@ -132,6 +136,7 @@ check "ohne Terminal und ohne --yes: Abbruch" bash -c "! '$UNINSTALL' </dev/null
 check "Zeiger entfernt" test ! -e "$ICONS/luna-cursors"
 check "Wallpaper entfernt" test ! -e "$DATA/wallpapers/XP-Meadow"
 check "Plasma-Style entfernt, leerer Ordner plasma weg" test ! -e "$DATA/plasma"
+check "Schriften entfernt" test ! -e "$DATA/fonts/plasma-xp-overlay"
 check "eigene Farbschemata entfernt" test ! -e "$DATA/color-schemes/LunaBlue.colors"
 check "fremdes Farbschema bleibt" test -f "$DATA/color-schemes/Fremd.colors"
 check "von uns angelegter leerer Ordner ~/.icons entfernt" test ! -e "$ICONS"

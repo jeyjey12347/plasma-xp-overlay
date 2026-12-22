@@ -4,7 +4,7 @@ Ein rein benutzerseitiges Theme-Paket, das KDE Plasma 6 (CachyOS) wie Windows XP
 
 „Overlay“ heißt: Nichts am System wird überschrieben. Alles liegt unter `~/.local/share` bzw. `~/.config` und lässt sich zurücknehmen.
 
-> **Stand: Phase 2b** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips), grüner Start-Knopf, heller Systemabschnitt und Taskleisten-Layout. Fensterleisten und das zweispaltige Startmenü folgen in den nächsten Phasen (das Menü ist vorerst Kickers Kaskadenmenü).
+> **Stand: Phase 2b** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips), grüner Start-Knopf, heller Systemabschnitt, Schrift Tahoma (freier Nachbau aus Wine) und Taskleisten-Layout. Fensterleisten und das zweispaltige Startmenü folgen in den nächsten Phasen (das Menü ist vorerst Kickers Kaskadenmenü).
 
 ![Taskleiste mit Start-Knopf, Systemabschnitt und Kalender-Popup (gezeichnete Vorschau, kein Plasma-Screenshot)](tests/screenshots/phase2b/taskleiste-blue.png)
 
@@ -27,9 +27,10 @@ Ohne `--apply` wird nur installiert; aktivieren lässt sich dann auch in den Sys
 
 ## Rechtliches in Kürze
 
-Dieses Projekt enthält **keine** Dateien von Microsoft: keine Icons, Cursor, Sounds, Schriften, kein Bliss-Hintergrund. Alles wird im XP-Stil neu gezeichnet bzw. synthetisiert. Siehe `CREDITS.md`.
+Dieses Projekt enthält **keine** Dateien von Microsoft: keine Icons, Cursor, Sounds, Schriften, kein Bliss-Hintergrund, kein Windows-Logo. Alles wird im XP-Stil neu gezeichnet bzw. synthetisiert; die Schrift „Tahoma“ ist der freie Nachbau des Wine-Projekts (LGPL). Siehe `CREDITS.md`.
 
 - Code: GPL-2.0-or-later (`LICENSES/GPL-2.0-or-later.txt`)
+- Schrift-Nachbau Tahoma (Wine): LGPL-2.1-or-later (`LICENSES/LGPL-2.1-or-later.txt`); abgezweigter KDE-Code: GPL-2.0-or-later bzw. LGPL-2.0-or-later
 - Eigene Grafiken: CC-BY-SA-4.0 (`LICENSES/CC-BY-SA-4.0.txt`)
 
 ## Prüfen und Testen

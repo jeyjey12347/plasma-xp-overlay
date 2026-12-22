@@ -305,27 +305,27 @@
     "tray.background": {
       "direction": "vertical",
       "status": "ungeprueft",
-      "use": "Systemabschnitt (Tray) rechts; Plan-Startwert #0F8CE8→#0C6AC9 etwas abgedunkelt, damit die weiße Uhr Kontrast ≥ 4,5 hat",
+      "use": "Systemabschnitt (Tray) rechts; Plan-Startwert #0F8CE8→#0C6AC9 mit heller Oberkante. XP-Treue vor Kontrast (Wunsch „1:1“): weiße Uhr nur Kontrast ≥ 3",
       "stops": [
         {
           "offset": 0.0,
-          "color": "#2AA2F2"
+          "color": "#3FB4F7"
         },
         {
-          "offset": 0.06,
-          "color": "#1A8DE6"
+          "offset": 0.08,
+          "color": "#1A9BEE"
         },
         {
-          "offset": 0.25,
-          "color": "#0E72D6"
+          "offset": 0.2,
+          "color": "#0F8CE8"
         },
         {
-          "offset": 0.6,
-          "color": "#0B6ACB"
+          "offset": 0.7,
+          "color": "#0D7ADB"
         },
         {
           "offset": 1.0,
-          "color": "#0A5CBA"
+          "color": "#0C6AC9"
         }
       ]
     },

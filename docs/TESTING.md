@@ -69,6 +69,7 @@ Erwartet in Phase 2: Fensterleisten noch Breeze (Phase 3). Start-Knopf und Syste
    - Menü: öffnet per Klick und per Meta-Taste; Rechtsklick auf ein Programm zeigt ein Kontextmenü (prüft das `qmldir`-Singleton); deutsche Texte.
    - Task-Knöpfe mit Luft oben/unten und zwischen den Knöpfen.
    - Systemabschnitt und Uhr auf hellerem Blau mit Trennkante links, bis zum rechten Rand.
+   - Schrift: Menüs, Taskleiste, Dolphin in Tahoma 8 pt (Systemeinstellungen → Text und Schriftarten zeigt „Tahoma 8“).
    - Bearbeitungsmodus: Uhr vor den Systemabschnitt ziehen, Startmenü in die Mitte ziehen → Hintergrund und Einzug passen sich an; Leiste an den linken Rand ziehen → Start-Knopf wird zum runden Zeichen.
 4. Screenshots: `spectacle -b -n -o tests/screenshots/phase2b/plasma-taskleiste.png`, dazu eines mit offenem Startmenü.
 5. Falls das Startmenü nur eine Fehlermeldung zeigt: Text abschreiben bzw. `journalctl --user -b | grep -i xpoverlay` und mir schicken.

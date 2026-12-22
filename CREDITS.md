@@ -9,6 +9,8 @@ Jede übernommene Datei oder jeder abgeleitete Code wird hier eingetragen, **bev
 | Leiste `org.xpoverlay.panel` (Abzweig, Änderungen mit `XP-Overlay:` markiert) | plasma-desktop v6.8.4, `containments/panel/` – Marco Martin, Niccolò Venerandi, ivan tkachenko u. a. (KDE) | GPL-2.0-or-later; `LayoutManager.js` LGPL-2.0-or-later (laut Dateiköpfen) | `src/plasmoids/org.xpoverlay.panel/` | 2026-12-22 |
 | Startmenü `org.xpoverlay.startmenu` (Abzweig von Kicker; eigener Start-Knopf in `CompactRepresentation.qml`) | plasma-desktop v6.8.4, `applets/kicker/` – Eike Hein, Aurélien Gâteau, ivan tkachenko u. a. (KDE) | GPL-2.0-or-later (laut Dateiköpfen) | `src/plasmoids/org.xpoverlay.startmenu/` | 2026-12-22 |
 | Umrisse des Schriftzugs „start“ (5 Buchstaben, geschert) | DejaVu Sans Bold (DejaVu-Projekt, auf Basis von Bitstream Vera) | Bitstream Vera (`LICENSES/Bitstream-Vera.txt`); keine Schriftdatei mitgeliefert | `src/glyphs/start.json`, `widgets/xp-startbutton.svg` | 2026-12-22 |
+| Schrift „Tahoma“-Nachbau (`tahoma.ttf`, `tahomabd.ttf`) | Wine-Projekt (fonts/tahoma.sfd, tahomabd.sfd), gebaut im Debian/Ubuntu-Paket `fonts-wine` 9.0~repack-4build3 | LGPL-2.1-or-later (`LICENSES/LGPL-2.1-or-later.txt`); Quellen: Wine-Quelltext, Ordner `fonts/` | `src/fonts/wine-tahoma/` | 2026-12-22 |
+| Lizenztext LGPL-2.1 | Debian `/usr/share/common-licenses/LGPL-2.1` (FSF) | Lizenztext | `LICENSES/LGPL-2.1-or-later.txt` | 2026-12-22 |
 | Lizenztext LGPL-2.0 | Debian `/usr/share/common-licenses/LGPL-2` (FSF) | Lizenztext | `LICENSES/LGPL-2.0-or-later.txt` | 2026-12-22 |
 | Lizenztext Bitstream Vera | Debian-Paket fonts-dejavu-core, `copyright` | Lizenztext | `LICENSES/Bitstream-Vera.txt` | 2026-12-22 |
 
@@ -32,7 +34,7 @@ Nicht mitgeliefert, nur zur Laufzeit geerbt: fehlende Mauszeiger kommen aus dem 
 
 | Was | Quelle | Lizenz (zu prüfen) | Phase |
 |---|---|---|---|
-| Tahoma-Ersatz | z. B. Wine-Schriften, Noto Sans, DejaVu Sans | zu prüfen | 4–7 |
+| Trebuchet-MS-Ersatz (Fensterleisten) | zu suchen | zu prüfen | 3 |
 
 ## Bewusst ausgeschlossen
 

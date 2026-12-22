@@ -10,6 +10,7 @@
 #   build/icons/luna-cursors/              (Xcursor- und SVG-Zeiger)
 #   build/plasma/desktoptheme/luna-blue/   (Plasma-Style)
 #   build/plasma/plasmoids/org.xpoverlay.*/ (XP-Taskleiste und XP-Startmenü)
+#   build/fonts/plasma-xp-overlay/          (Tahoma-Nachbau aus Wine, LGPL-2.1-or-later)
 
 set -euo pipefail
 
@@ -54,5 +55,9 @@ cp -a "$ROOT"/src/plasma-style/* "$BUILD/plasma/desktoptheme/"
 echo "Widgets …"
 mkdir -p "$BUILD/plasma/plasmoids"
 cp -a "$ROOT"/src/plasmoids/* "$BUILD/plasma/plasmoids/"
+
+echo "Schriften …"
+mkdir -p "$BUILD/fonts/plasma-xp-overlay"
+cp "$ROOT"/src/fonts/wine-tahoma/*.ttf "$BUILD/fonts/plasma-xp-overlay/"
 
 echo "Fertig: $BUILD"

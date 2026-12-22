@@ -4,7 +4,7 @@
 Die Rahmen werden wie in KSvg 6 (framesvg.cpp) zusammengesetzt: Ecken in fester Größe,
 Ränder und Mitte gestreckt, abgeschaltete Ränder (am Bildschirmrand) entfallen samt
 ihren Ecken. Gerendert wird mit Qt SVG (PySide6), also mit derselben SVG-Bibliothek
-wie Plasma. Symbole sind schlichte Platzhalter, die Schrift ist DejaVu Sans. Die Anordnung folgt
+wie Plasma. Symbole sind schlichte Platzhalter, die Schrift ist der mitgelieferte Tahoma-Nachbau (Wine). Die Anordnung folgt
 org.xpoverlay.panel (Start-Knopf bündig, Systemabschnitt mit eigenem Hintergrund).
 
 Aufruf (PySide6 nötig, siehe docs/TESTING.md):
@@ -104,9 +104,12 @@ def placeholder_icon(p, rect, color, shape="square"):
     p.restore()
 
 
-def text(p, rect, s, color, size=9, bold=False, align=Qt.AlignVCenter | Qt.AlignLeft, elide=False):
-    f = QFont("DejaVu Sans")
-    f.setPixelSize(round(size * 96 / 72 * 0.92))
+FAMILY = "DejaVu Sans"   # main() ersetzt das durch den mitgelieferten Tahoma-Nachbau
+
+
+def text(p, rect, s, color, size=8, bold=False, align=Qt.AlignVCenter | Qt.AlignLeft, elide=False):
+    f = QFont(FAMILY)
+    f.setPixelSize(round(size * 96 / 72))   # Punkt bei 96 dpi, wie Plasma bei 100 %
     f.setBold(bold)
     p.setFont(f)
     p.setPen(QColor(color))
@@ -345,6 +348,12 @@ def main():
     ap.add_argument("--scale", type=float, default=1.2, help="Skalierung wie beim Nutzer (Standard 1.2)")
     args = ap.parse_args()
     QGuiApplication(sys.argv[:1])
+    global FAMILY
+    from PySide6.QtGui import QFontDatabase
+    fid = QFontDatabase.addApplicationFont(str(ROOT / "src/fonts/wine-tahoma/tahoma.ttf"))
+    QFontDatabase.addApplicationFont(str(ROOT / "src/fonts/wine-tahoma/tahomabd.ttf"))
+    if fid >= 0:
+        FAMILY = QFontDatabase.applicationFontFamilies(fid)[0]
     base = ROOT / "src/plasma-style" / f"luna-{args.variant}"
     st = Style(base)
     out = Path(args.out)
