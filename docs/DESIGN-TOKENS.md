@@ -8,6 +8,8 @@ Alle Werte sind **Startwerte** aus dem Strukturplan (Abschnitt 5), aus dem Gedä
 
 Werte mit `"status": "abgeglichen"` wurden mit XP.css (MIT) verglichen, siehe `DECISIONS.md`, Entscheidung 6.
 
+Werte mit `"status": "gemessen"` sind aus Bildschirmfotos eines echten Windows XP abgelesen, die der Nutzer geschickt hat (Feld `"quelle"` nennt Bildbereich und Verfahren, siehe `DECISIONS.md`, „Abgleich mit echten XP-Bildschirmfotos“). Die Bilder selbst liegen nicht im Repo.
+
 Werte mit `"status": "ungeprueft"` stehen nicht im Plan, sondern wurden in Phase 0 ergänzt, weil die Generatoren sie brauchen werden (z. B. Hintergrund von Listen, deaktivierter Text, Button-Kontur).
 
 ## Aufbau von `luna.json`

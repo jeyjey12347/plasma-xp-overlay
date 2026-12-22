@@ -186,8 +186,9 @@ def draw_horizontal_panel(st, p, rect, edge, task_width=160, start_state="normal
     m = st.panel.margins(enabled)
     full_h = rect.height()
     inner_y, inner_h = rect.y() + m[T], rect.height() - m[T] - m[B]   # Widgets ohne CanFillArea
-    # Start-Knopf (CanFillArea, bündig): Seitenverhältnis 100:30
-    start = QRectF(rect.x(), rect.y(), round(full_h * 100 / 30), full_h)
+    # Start-Knopf (CanFillArea, bündig): Seitenverhältnis des SVG-Elements (wie CompactRepresentation)
+    nat = st.start.boundsOnElement("normal")
+    start = QRectF(rect.x(), rect.y(), round(full_h * nat.width() / nat.height()), full_h)
     draw_start(st, p, start, start_state)
     x = start.right() + SPACING
     # Schnellstart
@@ -330,7 +331,8 @@ def render_states(st, out, scale):
         x += 152
     x = 10
     for state, label in (("normal", "Start"), ("hover", "Start, Maus darüber"), ("pressed", "Start, Menü offen")):
-        draw_start(st, p, QRectF(x, 84, 100, 30), state)
+        nat = st.start.boundsOnElement(state)
+        draw_start(st, p, QRectF(x, 84, nat.width(), nat.height()), state)
         text(p, QRectF(x - 20, 116, 140, 20), label, st.fg, 8, align=Qt.AlignCenter)
         x += 160
     for state in ("normal", "hover", "pressed"):

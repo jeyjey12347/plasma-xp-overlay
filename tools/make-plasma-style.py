@@ -52,13 +52,25 @@ DIALOG = dict(w=64, h=64, borders=(6, 6, 6, 6), radius=4, margins=(6, 6, 6, 6))
 SHADOW = dict(w=48, h=48, size=8)
 TOOLTIP = dict(w=40, h=30, borders=(4, 4, 4, 4), radius=3, margins=(4, 6, 4, 6))
 VIEWITEM = dict(w=32, h=24, borders=(3, 3, 3, 3), radius=2)
-START = dict(w=100, h=30, radius=13)   # Seitenverhältnis bestimmt die Breite in der Leiste
+# Start-Knopf nach Referenzbild (DECISIONS 2026-12-22): 96 × 30, rechts nur leicht gewölbt
+# (3 px Bauch, breiteste Stelle bei 42 % der Höhe), Schriftzug ab x = 34, Grundlinie bei y = 20,5,
+# auf 82 % Breite gestaucht (Breite im Bild 36 px). Seitenverhältnis bestimmt die Breite in der Leiste.
+START = dict(w=96, h=30, text_x=34, baseline=20.5, text_scale_x=0.82, emblem=(18, 15, 9))
 TRAY = dict(w=64, h=30, borders=(3, 3, 3, 3))
 GLYPHS = ROOT / "src" / "glyphs"
 
 
 def grad(doc, t, name, y0, h):
     return doc.linear_gradient(t.gradient(name), y1=y0, y2=y0 + h)
+
+
+def grad_bottom_edge(doc, t, name, y0, h, b):
+    """Verlauf für Flächen, deren unterer Rand am Bildschirmrand ausgeblendet wird
+    (Leiste unten wie in XP): KSvg streckt dann die Mitte (b … h−b) auf b … h. Der Verlauf
+    wird so gelegt, dass nach dem Strecken jede Zeile die gemessene Farbe hat,
+    auch die dunkle unterste."""
+    inner = h - 2 * b
+    return doc.linear_gradient(t.gradient(name), y1=y0 + b - b * inner / (h - b), y2=y0 + h - b)
 
 
 # --- Taskleiste ------------------------------------------------------------------
@@ -69,7 +81,7 @@ def panel_background(t):
 
     def layers(x0, y0):
         return [
-            Fill(grad(doc, t, "taskbar.background", y0, p["h"])),
+            Fill(grad_bottom_edge(doc, t, "taskbar.background", y0, p["h"], p["borders"][2])),
             # Kante zur Bildschirmmitte: dunkle Linie außen, helle Linie innen.
             # Plasma blendet die Kanten am Bildschirmrand aus, so passt das an jedem Rand.
             Band("top", 0, 1, dark), Band("top", 1, 1, light),
@@ -194,28 +206,31 @@ def _emblem(doc, cx, cy, cr):
     ]
 
 
-def _start_shape(doc, t, x0, y0, w, h, radii, state):
-    """Grüne Grundform mit dunkler Kante, Verlauf, Schatten rechts und Glanz oben."""
-    inner_r = [max(0, r - 1) for r in radii]
-    shape = rounded_rect_polygon(x0, y0, w, h, radii)
-    inner = rounded_rect_polygon(x0 + (1 if radii[3] else 0), y0 + 1, w - 1 - (1 if radii[3] else 0), h - 2, inner_r)
+def _start_outline(x0, y0, w, h, inset=0.0):
+    """Umriss wie im Referenzbild: links und oben/unten gerade, rechts ein flacher Bauch
+    (oben 8 px abgerundet, breiteste Stelle bei 42 % der Höhe, unten 3 px eingezogen).
+    inset rückt nur die rechte Seite ein: XP hat oben und unten keine dunkle Kante."""
+    r, b = x0 + w - inset, y0 + h
+    f = _fmt
+    return (f"M{f(x0)},{f(y0)} L{f(r - 8)},{f(y0)} "
+            f"C{f(r - 2)},{f(y0)} {f(r)},{f(y0 + h * 0.25)} {f(r)},{f(y0 + h * 0.42)} "
+            f"C{f(r)},{f(y0 + h * 0.7)} {f(r - 2.5)},{f(y0 + h * 0.85)} {f(r - 3)},{f(b)} "
+            f"L{f(x0)},{f(b)} Z")
+
+
+def _start_shape(doc, t, x0, y0, w, h, state):
+    """Grüne Grundform: dunkle Kante, gemessener Verlauf (enthält Glanz und Senke schon),
+    zum rechten Rand hin dunkler wie im Referenzbild."""
     gname = {"normal": "startbutton.background", "hover": "startbutton.hover", "pressed": "startbutton.pressed"}[state]
     fill = grad(doc, t, gname, y0, h)
-    shade = doc.linear_gradient([(0, BLACK, 0), (0.6, BLACK, 0), (1, BLACK, 0.22)], x1=x0, y1=0, x2=x0 + w, y2=0)
-    parts = [
-        f'<path d="{_path_d([shape])}" fill="{t.color("startbutton.edge")}"/>',
-        f'<path d="{_path_d([inner])}" fill="{fill}"/>',
-        f'<path d="{_path_d([inner])}" fill="{shade}"/>',
+    # Die Verläufe sind bei x ≈ 80 gemessen; erst danach dunkelt XP zum Rand hin ab.
+    shade = doc.linear_gradient([(0, BLACK, 0), (0.86, BLACK, 0), (1, BLACK, 0.3)], x1=x0, y1=0, x2=x0 + w, y2=0)
+    inner = _start_outline(x0, y0, w, h, inset=1)
+    return [
+        f'<path d="{_start_outline(x0, y0, w, h)}" fill="{t.color("startbutton.edge")}"/>',
+        f'<path d="{inner}" fill="{fill}"/>',
+        f'<path d="{inner}" fill="{shade}"/>',
     ]
-    if state != "pressed":
-        gloss = doc.linear_gradient([(0, WHITE, 0.45), (1, WHITE, 0)], y1=y0, y2=y0 + h * 0.45)
-        top = rounded_rect_polygon(x0 + (2 if radii[3] else 0), y0 + 1, w - 3 - (2 if radii[3] else 0), h * 0.45,
-                                   (max(0, radii[0] - 2), max(0, radii[1] - 2), 0, 0))
-        parts.append(f'<path d="{_path_d([top])}" fill="{gloss}"/>')
-    else:   # eingedrückt: Schatten innen oben
-        shadow = doc.linear_gradient([(0, BLACK, 0.28), (1, BLACK, 0)], y1=y0 + 1, y2=y0 + 5)
-        parts.append(f'<path d="{_path_d([inner])}" fill="{shadow}"/>')
-    return parts
 
 
 def start_button(t):
@@ -225,28 +240,28 @@ def start_button(t):
     doc = SvgDoc()
     k = START
     glyph = json.loads((GLYPHS / "start.json").read_text(encoding="utf-8"))
-    w, h, r = k["w"], k["h"], k["radius"]
+    w, h = k["w"], k["h"]
+    ex, ey, er = k["emblem"]
+    sx = k["text_scale_x"]
     for state in ("normal", "hover", "pressed"):
+        # Im Referenzbild steht der Schriftzug gedrückt und normal an derselben Stelle.
         x0, y0 = doc.place(w, h)
-        dx = 1 if state == "pressed" else 0   # gedrückt: Inhalt einen Punkt versetzt
-        parts = _start_shape(doc, t, x0, y0, w, h, (0, r, r, 0), state)
-        parts += _emblem(doc, x0 + 17 + dx, y0 + h / 2 + dx, 8.5)
-        # Schriftzug: Großbuchstabenhöhe mittig
-        gx = x0 + 31 + dx - glyph["bbox"][0]
-        gy = y0 + h / 2 + glyph["bbox"][3] / 2 - 0.5 + dx
+        parts = _start_shape(doc, t, x0, y0, w, h, state)
+        parts += _emblem(doc, x0 + ex, y0 + ey, er)
+        gx = x0 + k["text_x"] - glyph["bbox"][0] * sx
+        gy = y0 + k["baseline"]
         d = glyph["d"]
         parts += [
-            f'<path transform="translate({_fmt(gx + 1)},{_fmt(gy + 1.2)})" d="{d}" '
+            f'<path transform="translate({_fmt(gx + 1)},{_fmt(gy + 1)}) scale({sx},1)" d="{d}" '
             f'fill="{t.color("startbutton.text.shadow")}" fill-opacity="0.7"/>',
-            f'<path transform="translate({_fmt(gx)},{_fmt(gy)})" d="{d}" fill="{t.color("startbutton.text")}"/>',
+            f'<path transform="translate({_fmt(gx)},{_fmt(gy)}) scale({sx},1)" d="{d}" fill="{t.color("startbutton.text")}"/>',
         ]
         doc.raw(state, x0, y0, w, h, "".join(parts))
     c = k["h"]
     for state in ("normal", "hover", "pressed"):
         x0, y0 = doc.place(c, c)
-        dx = 1 if state == "pressed" else 0
-        parts = _start_shape(doc, t, x0, y0, c, c, (0, 6, 6, 0), state)
-        parts += _emblem(doc, x0 + c / 2 - 1 + dx, y0 + c / 2 + dx, 9)
+        parts = _start_shape(doc, t, x0, y0, c, c, state)
+        parts += _emblem(doc, x0 + c / 2 - 1, y0 + c / 2, 9)
         doc.raw(f"compact-{state}", x0, y0, c, c, "".join(parts))
     return doc.render(LICENSE_NOTE + "; Schriftzug: Umrisse aus DejaVu Sans Bold, geschert "
                       "(Bitstream-Vera-Lizenz, LICENSES/Bitstream-Vera.txt)")
@@ -262,19 +277,23 @@ def tray(t):
     dark, light = t.color("tray.edge.dark"), t.color("tray.edge.light")
     edge_dark, edge_light = t.color("taskbar.edge.dark"), t.color("taskbar.edge.light")
 
+    glow = t.color("tray.glow")
+
     def separator(side):
-        return [Band(side, 0, 1, dark), Band(side, 1, 1, light, opacity=0.85), Band(side, 2, 1, BLACK, opacity=0.12)]
+        # Referenzbild: dunkle Linie, helle Linie, dann ein Schein, der in die Fläche ausläuft
+        return [Band(side, 0, 1, dark), Band(side, 1, 1, light), Band(side, 2, 1, glow)]
 
     def edge(side, outer):
-        # outer = zur Bildschirmmitte: dunkle Linie außen, helle innen (wie die Leiste)
-        return [Band(side, 0, 1, edge_dark), Band(side, 1, 1, edge_light, opacity=1 if outer else 0.6)]
+        # outer = zur Bildschirmmitte: nur die dunkle Linie wie an der Leiste; der helle
+        # Streifen darunter steckt im gemessenen Verlauf. Innen (Bildschirmrand) nur angedeutet.
+        return [Band(side, 0, 1, edge_dark)] if outer else [Band(side, 0, 1, edge_light, opacity=0.6)]
 
     for prefix, sep_sides, edge_sides in (
             ("horizontal", ("left", "right"), ("top", "bottom")),
             ("vertical", ("top", "bottom"), ("left", "right"))):
         def layers(x0, y0, sep_sides=sep_sides, edge_sides=edge_sides):
             # Verlauf immer senkrecht: KSvg streckt nur, dreht nicht (wie bei der Leiste selbst)
-            out = [Fill(grad(doc, t, "tray.background", y0, k["h"]))]
+            out = [Fill(grad_bottom_edge(doc, t, "tray.background", y0, k["h"], k["borders"][2]))]
             for side in sep_sides:
                 out += separator(side)
             for side in edge_sides:

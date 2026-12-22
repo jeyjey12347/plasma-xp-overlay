@@ -94,18 +94,18 @@ ForegroundPositive=145,200,145
 ForegroundVisited=214,173,214
 
 [Colors:Window]
-BackgroundAlternate=58,110,224
-BackgroundNormal=36,94,220
+BackgroundAlternate=57,109,223
+BackgroundNormal=35,93,219
 DecorationFocus=255,255,255
 DecorationHover=131,166,220
 ForegroundActive=255,255,255
-ForegroundInactive=189,207,244
-ForegroundLink=184,184,255
-ForegroundNegative=235,176,176
+ForegroundInactive=189,206,244
+ForegroundLink=181,181,255
+ForegroundNegative=235,173,173
 ForegroundNeutral=214,185,135
 ForegroundNormal=255,255,255
 ForegroundPositive=148,202,148
-ForegroundVisited=217,178,217
+ForegroundVisited=216,176,216
 
 [General]
 Name=Luna Blue

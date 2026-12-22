@@ -69,11 +69,15 @@
     },
     "startmenu.right.background": {
       "value": "#D3E5FA",
-      "use": "rechte Spalte des Startmenüs"
+      "use": "rechte Spalte des Startmenüs",
+      "status": "gemessen",
+      "quelle": "Referenzbilder des Nutzers (XP, 800×600, verkleinert auf 515×388), Median über Spalten, siehe DECISIONS 2026-12-22 – gemessen #D3E5FB, Abweichung unter JPEG-Rauschen"
     },
     "startmenu.left.background": {
       "value": "#FFFFFF",
-      "use": "linke Spalte des Startmenüs"
+      "use": "linke Spalte des Startmenüs",
+      "status": "gemessen",
+      "quelle": "Referenzbilder des Nutzers (XP, 800×600, verkleinert auf 515×388), Median über Spalten, siehe DECISIONS 2026-12-22"
     },
     "link.text": {
       "value": "#0000FF",
@@ -141,14 +145,16 @@
       "status": "ungeprueft"
     },
     "taskbar.edge.light": {
-      "value": "#6FA8F7",
-      "use": "helle Kante der Taskleiste zur Bildschirmmitte hin",
-      "status": "ungeprueft"
+      "value": "#4685DF",
+      "use": "helle Linie direkt unter der dunklen Oberkante (= gemessene Zeile 1 der Leiste)",
+      "status": "gemessen",
+      "quelle": "Referenzbilder des Nutzers (XP, 800×600, verkleinert auf 515×388), Median über Spalten, siehe DECISIONS 2026-12-22"
     },
     "taskbar.edge.dark": {
-      "value": "#1641A8",
-      "use": "dunkle Linie direkt über der hellen Kante",
-      "status": "ungeprueft"
+      "value": "#044CB6",
+      "use": "dunkle Linie ganz oben an der Taskleiste (aus Bild 1, Zeile 367 gegen den Himmel darüber entmischt – nur ungefähr)",
+      "status": "gemessen",
+      "quelle": "Referenzbilder des Nutzers (XP, 800×600, verkleinert auf 515×388), Median über Spalten, siehe DECISIONS 2026-12-22"
     },
     "task.border": {
       "value": "#1B4DB8",
@@ -176,19 +182,28 @@
       "status": "ungeprueft"
     },
     "startbutton.edge": {
-      "value": "#1D5A1A",
-      "use": "dunkle Kante rechts am Start-Knopf",
-      "status": "ungeprueft"
+      "value": "#1E6B2E",
+      "use": "dunkle Kante rechts am Start-Knopf (Spalte 59–60 in Bild 2)",
+      "status": "gemessen",
+      "quelle": "Referenzbilder des Nutzers (XP, 800×600, verkleinert auf 515×388), Median über Spalten, siehe DECISIONS 2026-12-22"
     },
     "tray.edge.dark": {
-      "value": "#0A47A6",
-      "use": "Trennlinie links am Systemabschnitt (dunkel)",
-      "status": "ungeprueft"
+      "value": "#0A5EC2",
+      "use": "Trennlinie links am Systemabschnitt, dunkel (Bild 2, Spalte 454–455)",
+      "status": "gemessen",
+      "quelle": "Referenzbilder des Nutzers (XP, 800×600, verkleinert auf 515×388), Median über Spalten, siehe DECISIONS 2026-12-22"
     },
     "tray.edge.light": {
-      "value": "#4FBAF8",
-      "use": "Trennlinie links am Systemabschnitt (hell)",
-      "status": "ungeprueft"
+      "value": "#3AAEFF",
+      "use": "Trennlinie links am Systemabschnitt, hell (Bild 2, Spalte 456)",
+      "status": "gemessen",
+      "quelle": "Referenzbilder des Nutzers (XP, 800×600, verkleinert auf 515×388), Median über Spalten, siehe DECISIONS 2026-12-22"
+    },
+    "tray.glow": {
+      "value": "#1CA2EC",
+      "use": "heller Schein rechts neben der Trennlinie, nach rechts auslaufend (Bild 2, Spalten 457–462)",
+      "status": "gemessen",
+      "quelle": "Referenzbilder des Nutzers (XP, 800×600, verkleinert auf 515×388), Median über Spalten, siehe DECISIONS 2026-12-22"
     }
   },
   "gradients": {
@@ -246,88 +261,219 @@
     },
     "taskbar.background": {
       "direction": "vertical",
-      "status": "ungeprueft",
-      "use": "Taskleiste; Plan-Startwert (#245EDC→#3F8CF3→#245EDC) in Phase 2 ersetzt: XP hatte oben eine helle Kante, keinen hellen Mittelstreifen",
+      "status": "gemessen",
+      "use": "Taskleiste, 30 px; heller Streifen oben (Zeilen 2–4), unten dunkle Kante",
       "stops": [
         {
           "offset": 0.0,
-          "color": "#4A92F6"
+          "color": "#4685DF"
         },
         {
           "offset": 0.05,
-          "color": "#3D86F5"
+          "color": "#4685DF"
         },
         {
-          "offset": 0.18,
-          "color": "#2D6DE6"
+          "offset": 0.083,
+          "color": "#4E8CEC"
         },
         {
-          "offset": 0.5,
-          "color": "#245EDC"
+          "offset": 0.117,
+          "color": "#427EE2"
         },
         {
-          "offset": 0.85,
-          "color": "#2158D6"
+          "offset": 0.15,
+          "color": "#2E6AD4"
+        },
+        {
+          "offset": 0.183,
+          "color": "#225ECE"
+        },
+        {
+          "offset": 0.283,
+          "color": "#2158D4"
+        },
+        {
+          "offset": 0.383,
+          "color": "#225ADA"
+        },
+        {
+          "offset": 0.717,
+          "color": "#2662DE"
+        },
+        {
+          "offset": 0.783,
+          "color": "#2860DA"
+        },
+        {
+          "offset": 0.817,
+          "color": "#275ED5"
+        },
+        {
+          "offset": 0.883,
+          "color": "#2C60D6"
+        },
+        {
+          "offset": 0.95,
+          "color": "#194DC3"
+        },
+        {
+          "offset": 0.983,
+          "color": "#1347BD"
         },
         {
           "offset": 1.0,
-          "color": "#1B49BD"
+          "color": "#1347BD"
         }
-      ]
+      ],
+      "quelle": "Referenzbilder des Nutzers, auf 800×600 zurückgerechnet, je Zeile Median (Leiste x 190–600, Tray x 785–798, Start x 75–86), siehe DECISIONS 2026-12-22"
     },
     "startbutton.background": {
       "direction": "vertical",
-      "status": "ungeprueft",
-      "use": "Start-Knopf; Plan-Startwert #3C9A3C→#5CC15C in Phase 2b verfeinert (helle Oberkante, unten dunkler)",
+      "status": "gemessen",
+      "use": "Start-Knopf normal (Bild 2): heller Rand oben, Senke bei 1/3, nach unten heller, unten dunkel",
       "stops": [
         {
           "offset": 0.0,
-          "color": "#8DD480"
+          "color": "#619E56"
         },
         {
-          "offset": 0.08,
-          "color": "#5DB64F"
+          "offset": 0.05,
+          "color": "#619E56"
         },
         {
-          "offset": 0.35,
-          "color": "#3F9B3A"
+          "offset": 0.083,
+          "color": "#70B064"
         },
         {
-          "offset": 0.75,
-          "color": "#379234"
+          "offset": 0.117,
+          "color": "#6CAE61"
+        },
+        {
+          "offset": 0.183,
+          "color": "#509C4D"
+        },
+        {
+          "offset": 0.283,
+          "color": "#3B963B"
+        },
+        {
+          "offset": 0.317,
+          "color": "#38983A"
+        },
+        {
+          "offset": 0.417,
+          "color": "#3FA543"
+        },
+        {
+          "offset": 0.617,
+          "color": "#46AE44"
+        },
+        {
+          "offset": 0.717,
+          "color": "#47AB3F"
+        },
+        {
+          "offset": 0.783,
+          "color": "#49A648"
+        },
+        {
+          "offset": 0.85,
+          "color": "#48964F"
+        },
+        {
+          "offset": 0.917,
+          "color": "#3D8943"
+        },
+        {
+          "offset": 0.95,
+          "color": "#35833B"
         },
         {
           "offset": 1.0,
-          "color": "#2C7C2A"
+          "color": "#338038"
         }
-      ]
+      ],
+      "quelle": "Referenzbilder des Nutzers, auf 800×600 zurückgerechnet, je Zeile Median (Leiste x 190–600, Tray x 785–798, Start x 75–86), siehe DECISIONS 2026-12-22"
     },
     "tray.background": {
       "direction": "vertical",
-      "status": "ungeprueft",
-      "use": "Systemabschnitt (Tray) rechts; Plan-Startwert #0F8CE8→#0C6AC9 mit heller Oberkante. XP-Treue vor Kontrast (Wunsch „1:1“): weiße Uhr nur Kontrast ≥ 3",
+      "status": "gemessen",
+      "use": "Systemabschnitt rechts (beide Referenzbilder fast gleich); weiße Uhr hat dort nur Kontrast ≈ 3,4 – wie im Original",
       "stops": [
         {
           "offset": 0.0,
-          "color": "#3FB4F7"
+          "color": "#2899D0"
         },
         {
-          "offset": 0.08,
-          "color": "#1A9BEE"
+          "offset": 0.05,
+          "color": "#2899D0"
         },
         {
-          "offset": 0.2,
-          "color": "#0F8CE8"
+          "offset": 0.083,
+          "color": "#32A6E3"
         },
         {
-          "offset": 0.7,
-          "color": "#0D7ADB"
+          "offset": 0.117,
+          "color": "#2A9EDF"
+        },
+        {
+          "offset": 0.15,
+          "color": "#1990DA"
+        },
+        {
+          "offset": 0.183,
+          "color": "#108ADA"
+        },
+        {
+          "offset": 0.25,
+          "color": "#0E88E3"
+        },
+        {
+          "offset": 0.317,
+          "color": "#0C86E7"
+        },
+        {
+          "offset": 0.45,
+          "color": "#1189E5"
+        },
+        {
+          "offset": 0.583,
+          "color": "#108AE5"
+        },
+        {
+          "offset": 0.717,
+          "color": "#0A8CED"
+        },
+        {
+          "offset": 0.783,
+          "color": "#0E90F0"
+        },
+        {
+          "offset": 0.85,
+          "color": "#1891EC"
+        },
+        {
+          "offset": 0.883,
+          "color": "#168CE8"
+        },
+        {
+          "offset": 0.917,
+          "color": "#1283E2"
+        },
+        {
+          "offset": 0.95,
+          "color": "#0876D6"
+        },
+        {
+          "offset": 0.983,
+          "color": "#026FCE"
         },
         {
           "offset": 1.0,
-          "color": "#0C6AC9"
+          "color": "#026FCE"
         }
-      ]
+      ],
+      "quelle": "Referenzbilder des Nutzers, auf 800×600 zurückgerechnet, je Zeile Median (Leiste x 190–600, Tray x 785–798, Start x 75–86), siehe DECISIONS 2026-12-22"
     },
     "button.background": {
       "direction": "vertical",
@@ -487,50 +633,251 @@
     "startbutton.hover": {
       "direction": "vertical",
       "status": "ungeprueft",
-      "use": "Start-Knopf unter dem Mauszeiger",
+      "use": "Start-Knopf unter dem Mauszeiger – NICHT gemessen (in keinem Referenzbild), aus „normal“ 12 % aufgehellt",
       "stops": [
         {
           "offset": 0.0,
-          "color": "#A3E296"
+          "color": "#74AA6A"
         },
         {
-          "offset": 0.08,
-          "color": "#6CC35E"
+          "offset": 0.05,
+          "color": "#74AA6A"
         },
         {
-          "offset": 0.3,
-          "color": "#4AA543"
+          "offset": 0.083,
+          "color": "#81B977"
         },
         {
-          "offset": 0.75,
-          "color": "#449E3E"
+          "offset": 0.117,
+          "color": "#7EB874"
+        },
+        {
+          "offset": 0.183,
+          "color": "#65A862"
+        },
+        {
+          "offset": 0.283,
+          "color": "#53A353"
+        },
+        {
+          "offset": 0.317,
+          "color": "#50A452"
+        },
+        {
+          "offset": 0.417,
+          "color": "#56B05A"
+        },
+        {
+          "offset": 0.617,
+          "color": "#5CB85A"
+        },
+        {
+          "offset": 0.717,
+          "color": "#5DB556"
+        },
+        {
+          "offset": 0.783,
+          "color": "#5FB15E"
+        },
+        {
+          "offset": 0.85,
+          "color": "#5EA364"
+        },
+        {
+          "offset": 0.917,
+          "color": "#54975A"
+        },
+        {
+          "offset": 0.95,
+          "color": "#4D9253"
         },
         {
           "offset": 1.0,
-          "color": "#378E33"
+          "color": "#4B8F50"
         }
       ]
     },
     "startbutton.pressed": {
       "direction": "vertical",
-      "status": "ungeprueft",
-      "use": "Start-Knopf gedrückt / Menü offen",
+      "status": "gemessen",
+      "use": "Start-Knopf gedrückt / Menü offen (Bild 1, dort ist das Startmenü geöffnet)",
       "stops": [
         {
           "offset": 0.0,
-          "color": "#22621F"
+          "color": "#175E39"
         },
         {
-          "offset": 0.12,
-          "color": "#2C772A"
+          "offset": 0.05,
+          "color": "#175E39"
         },
         {
-          "offset": 0.5,
-          "color": "#2F7D2C"
+          "offset": 0.083,
+          "color": "#236E3D"
+        },
+        {
+          "offset": 0.117,
+          "color": "#2F7E46"
+        },
+        {
+          "offset": 0.15,
+          "color": "#348744"
+        },
+        {
+          "offset": 0.217,
+          "color": "#227F28"
+        },
+        {
+          "offset": 0.25,
+          "color": "#208120"
+        },
+        {
+          "offset": 0.317,
+          "color": "#218B1F"
+        },
+        {
+          "offset": 0.35,
+          "color": "#1D8917"
+        },
+        {
+          "offset": 0.483,
+          "color": "#1A8F1B"
+        },
+        {
+          "offset": 0.617,
+          "color": "#1E9720"
+        },
+        {
+          "offset": 0.717,
+          "color": "#1E9819"
+        },
+        {
+          "offset": 0.75,
+          "color": "#1E961A"
+        },
+        {
+          "offset": 0.817,
+          "color": "#24912A"
+        },
+        {
+          "offset": 0.85,
+          "color": "#2A9233"
+        },
+        {
+          "offset": 0.883,
+          "color": "#2A9134"
+        },
+        {
+          "offset": 0.917,
+          "color": "#22882C"
+        },
+        {
+          "offset": 0.95,
+          "color": "#147B1E"
+        },
+        {
+          "offset": 0.983,
+          "color": "#0D7418"
         },
         {
           "offset": 1.0,
-          "color": "#286D25"
+          "color": "#0D7418"
+        }
+      ],
+      "quelle": "Referenzbilder des Nutzers, auf 800×600 zurückgerechnet, je Zeile Median (Leiste x 190–600, Tray x 785–798, Start x 75–86), siehe DECISIONS 2026-12-22"
+    },
+    "startmenu.header": {
+      "direction": "vertical",
+      "status": "gemessen",
+      "quelle": "Referenzbilder des Nutzers (XP, 800×600, verkleinert auf 515×388), Median über Spalten, siehe DECISIONS 2026-12-22",
+      "use": "Kopf des Startmenüs (Benutzerbild und Name), etwa 64 px hoch; für Phase 5",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#3B7AEA"
+        },
+        {
+          "offset": 0.047,
+          "color": "#5B9EFC"
+        },
+        {
+          "offset": 0.093,
+          "color": "#2266C7"
+        },
+        {
+          "offset": 0.186,
+          "color": "#0C5ECC"
+        },
+        {
+          "offset": 0.279,
+          "color": "#0D5FCB"
+        },
+        {
+          "offset": 0.372,
+          "color": "#1467D1"
+        },
+        {
+          "offset": 0.465,
+          "color": "#196CD4"
+        },
+        {
+          "offset": 0.558,
+          "color": "#2072D6"
+        },
+        {
+          "offset": 0.651,
+          "color": "#2677E0"
+        },
+        {
+          "offset": 0.744,
+          "color": "#2D7FE3"
+        },
+        {
+          "offset": 0.837,
+          "color": "#3689E5"
+        },
+        {
+          "offset": 0.93,
+          "color": "#428CF0"
+        },
+        {
+          "offset": 1.0,
+          "color": "#428CF0"
+        }
+      ]
+    },
+    "startmenu.footer": {
+      "direction": "vertical",
+      "status": "gemessen",
+      "quelle": "Referenzbilder des Nutzers (XP, 800×600, verkleinert auf 515×388), Median über Spalten, siehe DECISIONS 2026-12-22",
+      "use": "Fuß des Startmenüs (Abmelden, Ausschalten), etwa 37 px hoch; für Phase 5",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#4489E3"
+        },
+        {
+          "offset": 0.167,
+          "color": "#3E89E5"
+        },
+        {
+          "offset": 0.333,
+          "color": "#3684EB"
+        },
+        {
+          "offset": 0.5,
+          "color": "#287BE1"
+        },
+        {
+          "offset": 0.667,
+          "color": "#1D6FDD"
+        },
+        {
+          "offset": 0.833,
+          "color": "#1769D7"
+        },
+        {
+          "offset": 1.0,
+          "color": "#1264D0"
         }
       ]
     }

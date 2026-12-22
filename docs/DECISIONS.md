@@ -2,6 +2,28 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Abgleich mit echten XP-Bildschirmfotos – 2026-12-22
+
+Der Nutzer hat zwei Bildschirmfotos eines echten Windows XP (Luna Blau, 800 × 600, als JPEG auf 515 × 388 verkleinert) geschickt: eins mit offenem Startmenü, eins ohne. **Die Bilder kommen nicht ins Repo** (Windows-Oberfläche und Bliss sind urheberrechtlich geschützt); ins Repo kommen nur die abgelesenen Zahlen, gekennzeichnet mit `"status": "gemessen"` und `"quelle"` in `tokens/luna.json`.
+
+**Messverfahren:** Bilder auf 800 × 600 zurückgerechnet (Lanczos). Je Pixelzeile der untersten 30 Zeilen der Median über eine Spaltengruppe: Leiste x 190–600 (beide Bilder gemittelt), Systemabschnitt x 785–798 (beide), Start-Knopf x 75–86 (normal aus Bild 2, gedrückt aus Bild 1, dort ist das Menü offen). Stützstellen, die sich auf ±2 linear erklären lassen, sind weggelassen. Zeile 0 ist im Bild mit dem Hintergrund vermischt und übernimmt Zeile 1.
+
+**Ergebnis und Abgleich:** Die Vorschau, auf Skalierung 1,0 zurückgerechnet, weicht Zeile für Zeile im Median um 1 (Start), 2 (Leiste) und 3 (Systemabschnitt) von 255 Stufen ab; das liegt im JPEG-Rauschen. Größte Abweichung ist die jeweils oberste Zeile, deren Referenzwert unsicher ist.
+
+**Geometrie (umgerechnet auf 800 × 600):**
+- Leiste 30 px hoch. Oben eine dunkle Linie, darunter ein 3 px heller Streifen, der in eine Senke übergeht. Nach unten wird es leicht heller, die letzten 3 Zeilen dann deutlich dunkler.
+- Start-Knopf **96 × 30** (bisher 100). Rechts kein Halbkreis, sondern ein flacher Bauch: oben bei 93 px, breiteste Stelle 96 px bei ~42 % der Höhe, unten wieder 93 px. Oben und unten keine dunkle Kante, nur rechts. Schriftzug ab x ≈ 34, Grundlinie bei y ≈ 20,5, etwa 36 px breit; daher die DejaVu-Bold-Umrisse auf 82 % gestaucht. Zeichen bei x ≈ 18.
+- **Gedrückt verschiebt XP den Schriftzug nicht** (in beiden Bildern exakt dieselbe Lage); die 1-px-Verschiebung von Phase 2b ist entfernt. Der Glanz und die Senke stecken schon im gemessenen Verlauf; die zusätzliche Glanzschicht und der Innenschatten beim Drücken sind entfernt. Die Abdunklung nach rechts beginnt erst bei ~86 % der Breite.
+- Systemabschnitt: links eine dunkle Linie, eine helle Linie (`#3AAEFF`) und ein Schein (`#1CA2EC`), der in die Fläche ausläuft.
+
+**Randausgleich:** Plasma blendet bei der Leiste unten den unteren Rand aus und streckt die Mitte darüber. Dadurch fehlten die dunklen letzten Zeilen. `grad_bottom_edge()` legt den Verlauf so, dass nach dem Strecken jede Zeile die gemessene Farbe hat. Das ist auf die XP-Standardlage unten abgestimmt; bei Leiste oben oder seitlich ist der Verlauf um 2–3 px verschoben (kaum sichtbar).
+
+**Kontrast:** Die gemessenen XP-Farben geben weißem Text weniger Kontrast als die WCAG-Grenzen: Uhr auf Systemabschnitt ≈ 3,4, „start“ auf Grün ≈ 2,8 (XP hilft mit dem dunklen Schatten). Auf Wunsch „1:1“ gehen XP-Treue und die gemessenen Werte vor; die Tests verlangen dort bewusst nur ≥ 3 bzw. ≥ 2,5 und prüfen den Schatten (≥ 7).
+
+**Startmenü (für Phase 5, schon gemessen):** linke Spalte `#FFFFFF`, rechte `#D3E5FB` (bestätigt den Token `#D3E5FA`), Verläufe für Kopf und Fuß als `startmenu.header` / `startmenu.footer`.
+
+**Nicht gemessen, weiter geschätzt (`ungeprueft`):** Start-Knopf unter der Maus (in keinem Bild; aus „normal“ 12 % aufgehellt), Task-Knöpfe (in den Bildern ist kein Fenster offen), die dunkle Oberkante der Leiste (`taskbar.edge.dark`, im Bild nur verwischt, ungefähr `#044CB6`). Für die Task-Knöpfe hilft ein weiteres Bildschirmfoto mit zwei, drei offenen Fenstern, eins davon aktiv, und der Maus über einem Knopf und über „start“.
+
 ## „1:1 wie XP“ – was geht, was nicht – 2026-12-22
 
 Wunsch nach Phase 2b: „es soll 1 zu 1 aussehen wie Win XP“.
@@ -10,7 +32,7 @@ Wunsch nach Phase 2b: „es soll 1 zu 1 aussehen wie Win XP“.
 
 **Neu: Schrift.** Ein großer Teil des XP-Eindrucks ist Tahoma 8 pt. Wine enthält einen freien, metrisch passenden Nachbau (LGPL-2.1-or-later), der laut `docs/ENVIRONMENT.md` auf dem Zielrechner fehlt (kein Wine installiert). Die beiden Dateien (`tahoma.ttf`, `tahomabd.ttf`) liegen in `src/fonts/wine-tahoma/` (aus dem Debian/Ubuntu-Paket `fonts-wine` 9.0, gebaut aus Wines `fonts/tahoma*.sfd`), werden nach `~/.local/share/fonts/plasma-xp-overlay/` installiert, und `install.sh --apply` setzt in `kdeglobals` `font`, `menuFont`, `toolBarFont` auf Tahoma 8 pt (`smallestReadableFont` 7 pt). Festbreitenschrift und Fensterleisten-Schrift (Phase 3, XP: Trebuchet MS fett) bleiben. Rückweg wie bisher über die Sicherung `vor-install`. Die Schriftdateien sind fremde Binärdateien, keine Build-Ausgaben; Arbeitsregel 5 gilt also nicht. Verworfen: aus den `.sfd`-Quellen selbst bauen (bräuchte FontForge als zusätzliches Paket).
 
-**Geändert: Systemabschnitt wieder XP-hell.** In Phase 2b hatte ich `tray.background` abgedunkelt (Kontrast ≥ 4,5). Für „1:1“ jetzt wieder der Plan-Startwert `#0F8CE8 → #0C6AC9` mit heller Oberkante; die weiße Uhr hat dort nur Kontrast ≈ 3,6. Der Test verlangt für diese Fläche bewusst nur ≥ 3.
+**Geändert: Systemabschnitt wieder XP-hell.** In Phase 2b hatte ich `tray.background` abgedunkelt (Kontrast ≥ 4,5). Für „1:1“ jetzt wieder der Plan-Startwert `#0F8CE8 → #0C6AC9` mit heller Oberkante; die weiße Uhr hat dort nur Kontrast ≈ 3,6. Der Test verlangt für diese Fläche bewusst nur ≥ 3. (Inzwischen durch Messwerte ersetzt, siehe „Abgleich mit echten XP-Bildschirmfotos“.)
 
 **Offen: genaue Maße und Farben.** Alle Luna-Werte außer denen aus XP.css sind Schätzungen (`ungeprueft`). Echte 1:1-Werte gehen nur mit einer Referenz: ein Bildschirmfoto eines echten XP (z. B. aus einer eigenen XP-VM), aus dem ich nur Zahlen ablese – das Bild selbst kommt nicht ins Repo. Ein Nachbau-Projekt als Referenz (winXP von ShizukuIchi) konnte ich in dieser Sitzung nicht öffnen.
 

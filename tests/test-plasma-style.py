@@ -161,11 +161,15 @@ def check_colors(path, t):
         # Systemabschnitt: bewusst XP-hell (Wunsch „1:1“, siehe DECISIONS) → nur Mindestgrenze 3
         c = contrast(fg, hex_rgb(t.gradient_at("tray.background", pos)))
         ok(c >= 3.0, f"Uhr auf Systemabschnitt bei {pos} lesbar ({c:.1f} ≥ 3)")
-    # Schriftzug „start“: groß und fett → WCAG-Grenze für großen Text (3,0)
+    # Schriftzug „start“: groß, fett und mit dunklem Schatten. Die Grüntöne sind aus dem
+    # XP-Referenzbild gemessen und geben dort selbst nur ≈ 3,0 → Grenze bewusst 2,5
+    # (XP-Treue auf Wunsch, DECISIONS 2026-12-22); der Schatten wird extra geprüft.
     white = hex_rgb(t.color("startbutton.text"))
+    shadow = hex_rgb(t.color("startbutton.text.shadow"))
     for name in ("startbutton.background", "startbutton.hover", "startbutton.pressed"):
         worst = min(contrast(white, hex_rgb(t.gradient_at(name, pos))) for pos in (0.4, 0.6, 0.8))
-        ok(worst >= 3.0, f"„start“ auf {name} lesbar ({worst:.1f} ≥ 3)")
+        ok(worst >= 2.5, f"„start“ auf {name} lesbar ({worst:.1f} ≥ 2,5)")
+        ok(contrast(white, shadow) >= 7, f"„start“-Schatten hebt Schrift ab ({contrast(white, shadow):.1f} ≥ 7)")
 
 
 def main():
