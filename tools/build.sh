@@ -7,7 +7,8 @@
 # Ergebnis:
 #   build/color-schemes/Luna{Blue,Olive,Silver}.colors
 #   build/wallpapers/XP-Meadow/            (Plasma-Wallpaper-Paket)
-#   build/icons/luna-cursors/              (Xcursor-Theme)
+#   build/icons/luna-cursors/              (Xcursor- und SVG-Zeiger)
+#   build/plasma/desktoptheme/luna-blue/   (Plasma-Style)
 
 set -euo pipefail
 
@@ -23,6 +24,7 @@ echo "Prüfe Tokens und erzeugte Quellen …"
 python3 "$ROOT/tools/check-tokens.py" >/dev/null
 python3 "$ROOT/tools/gen-colors.py" --check >/dev/null || die "Farbschemata veraltet: python3 tools/gen-colors.py"
 python3 "$ROOT/tools/make-wallpaper.py" --check >/dev/null || die "Wallpaper-SVG veraltet: python3 tools/make-wallpaper.py"
+python3 "$ROOT/tools/make-plasma-style.py" --check >/dev/null || die "Plasma-Style veraltet: python3 tools/make-plasma-style.py"
 
 rm -rf "$BUILD"
 mkdir -p "$BUILD"
@@ -43,5 +45,9 @@ rsvg-convert -w 400 -h 225 "$wp_src/meadow.svg" -o "$wp_out/contents/screenshot.
 
 echo "Mauszeiger …"
 python3 "$ROOT/tools/make-cursors.py" --out "$BUILD/icons/luna-cursors"
+
+echo "Plasma-Style …"
+mkdir -p "$BUILD/plasma/desktoptheme"
+cp -a "$ROOT"/src/plasma-style/* "$BUILD/plasma/desktoptheme/"
 
 echo "Fertig: $BUILD"

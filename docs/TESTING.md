@@ -12,6 +12,9 @@ Nie zuerst im echten Profil. Erst im zweiten Benutzerkonto oder in einer VM, dan
 | Token-Prüfer | `python3 tests/test-check-tokens.py` | dass der Prüfer kaputte Tokens wirklich ablehnt |
 | Farbschemata | `python3 tests/test-gen-colors.py` | aktuell gegenüber den Tokens, vollständig, WCAG-Kontraste |
 | Mauszeiger | `python3 tests/test-cursors.py` | Xcursor-Dateien (Größen, Hotspots, Frames), SVG-Zeiger (`metadata.json`), Aliase; mit PySide6 zusätzlich Qt-SVG-Prüfung |
+| Plasma-Style | `python3 tests/test-plasma-style.py` | aktuell gegenüber den Tokens, alle von Plasma 6.8.4 angefragten Rahmen-Elemente, passende Teilgrößen, keine Qt-untauglichen SVG-Funktionen, Kontraste (Taskleiste, Task-Knöpfe, Popups); mit PySide6 zusätzlich Qt-SVG-Prüfung (`QT_PYTHON=<python mit PySide6>`) |
+| Taskleisten-Layout | `./tests/test-layout.sh` | Plasma-Skript mit nachgebauter Skript-API (braucht `node`): Reihenfolge, 30 px, deckend, Schnellstart-Pfade, belegter Rand, `--replace`; `apply-layout.sh` mit `qdbus6`-Platzhalter: Probelauf ändert nichts, Sicherung vorher |
+| Vorschau Plasma-Style | `python3 tools/preview-plasma-style.py` | zeichnet Taskleiste, Popup, Tooltips und alle vier Ränder nach KSvg-Regeln mit Qt (PySide6) – gezeichnete Vorschau, kein Plasma-Screenshot |
 | Qt-SVG | `python3 tools/qt-svg-check.py <ordner>` | rendert SVGs mit Qt (wie Plasma/KWin) und meldet Warnungen |
 | Installieren/Entfernen | `./tests/test-install.sh` | Manifest, Upgrade, Aktivieren (mit Platzhaltern statt Plasma-Befehlen; der Zeiger-Platzhalter sucht wie Plasma 6.8.4), Upgrade vom alten Zeiger-Ort, fremde Dateien bleiben, `--restore` |
 | Sichern/Zurückspielen | `./tests/test-backup-restore.sh` | Sicherung, Probelauf, Zurückspielen, Entfernen neu angelegter Dateien, Symlinks, `pre-restore`, Rückgängigmachen, abgelehnte Pfade mit `..` – alles in einem temporären Home, das echte Home bleibt unberührt |
@@ -37,6 +40,24 @@ Alle laufen ohne Plasma. Der Backup-Test hält plasmashell nie an (`--no-restart
 7. `./scripts/uninstall.sh --restore` → Ausgangszustand zurück (nach Neuanmeldung prüfen).
 
 Erwartet in Phase 1: Fensterleisten bleiben noch Breeze (kommt in Phase 3), Buttons/Scrollbalken noch Breeze (Phase 4), Taskleiste noch Breeze (Phase 2).
+
+Hinweis: Bis Commit `9d68455` landeten die Zeiger in `~/.local/share/icons`, wo Plasma sie zum Aktivieren nicht findet. Seit `796b27a` liegen sie in `~/.icons`; ein erneutes `install.sh` zieht sie automatisch um.
+
+## Phase 2 – Abnahme im Testbenutzer `xptest`
+
+1. Als `xptest` anmelden, im Projektordner `git pull`.
+2. `./tests/test-install.sh` und `./tests/test-layout.sh` → je „0 fehlgeschlagen“.
+3. `./scripts/install.sh --apply` → zusätzlich zu Phase 1 wird der Plasma-Stil „Luna Blau“ aktiv; der Mauszeiger sollte jetzt ebenfalls umschalten.
+4. `./scripts/apply-layout.sh` (Probelauf), dann `./scripts/apply-layout.sh --apply --replace` → neue Taskleiste unten.
+5. Prüfen:
+   - Task-Knöpfe: normal, Maus darüber, aktives Fenster (eingedrückt), minimiert; Aufmerksamkeit z. B. mit `kdialog --passivepopup` oder einem Konsole-Tab mit Glocke.
+   - Popups: Uhr anklicken (Kalender), Systemabschnitt öffnen, Kickoff öffnen – alles lesbar?
+   - Tooltip über einem Task-Knopf.
+   - Taskleiste per Rechtsklick → „Bearbeitungsmodus“ an den oberen, linken und rechten Rand ziehen.
+6. Screenshots: `spectacle -b -n -o tests/screenshots/phase2/plasma-taskleiste.png`, dazu je ein Bild mit offenem Kalender und offenem Kickoff.
+7. Zurück: `./scripts/restore-config.sh <backup-…-vor-layout>` bzw. `./scripts/uninstall.sh --restore`.
+
+Erwartet in Phase 2: Start-Knopf ist noch das Kickoff-Symbol (Phase 5), Fensterleisten noch Breeze (Phase 3), Systemabschnitt ohne helleren Hintergrund (siehe DECISIONS.md).
 
 ## Testmatrix (ab Phase 1)
 

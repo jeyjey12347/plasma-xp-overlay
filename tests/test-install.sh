@@ -11,8 +11,12 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 INSTALL="$ROOT/scripts/install.sh"
 UNINSTALL="$ROOT/scripts/uninstall.sh"
 
-if [[ ! -d "$ROOT/build/icons/luna-cursors" ]]; then
-    echo "build/ fehlt – baue das Theme zuerst (dauert etwa eine Minute) …"
+need_build=0
+for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors plasma/desktoptheme/luna-blue; do
+    [[ -e "$ROOT/build/$part" ]] || need_build=1
+done
+if [[ $need_build -eq 1 ]]; then
+    echo "build/ fehlt oder ist unvollständig – baue das Theme zuerst (dauert etwa eine Minute) …"
     "$ROOT/tools/build.sh"
     echo
 fi
@@ -27,7 +31,7 @@ ICONS="$HOME/.icons"
 LOG="$TMP/calls.log"
 
 # Platzhalter für Plasma-Befehle
-for cmd in plasma-apply-colorscheme plasma-apply-wallpaperimage kbuildsycoca6; do
+for cmd in plasma-apply-colorscheme plasma-apply-wallpaperimage plasma-apply-desktoptheme kbuildsycoca6; do
     printf '#!/bin/sh\necho "%s $*" >> "%s"\n' "$cmd" "$LOG" > "$TMP/bin/$cmd"
     chmod +x "$TMP/bin/$cmd"
 done
@@ -72,6 +76,8 @@ check "Zeiger installiert" test -f "$ICONS/luna-cursors/cursors/default"
 check "Zeiger-Alias als Symlink" test -L "$ICONS/luna-cursors/cursors/left_ptr"
 check "SVG-Zeiger für Plasma 6 installiert" test -f "$ICONS/luna-cursors/cursors_scalable/default/metadata.json"
 check "nichts unter ~/.local/share/icons" test ! -e "$DATA/icons"
+check "Plasma-Style installiert" test -f "$DATA/plasma/desktoptheme/luna-blue/widgets/tasks.svg"
+check "Plasma-Style: solid-Varianten installiert" test -f "$DATA/plasma/desktoptheme/luna-blue/solid/widgets/panel-background.svg"
 check "kein Plasma-Befehl aufgerufen" bash -c "! grep -q plasma-apply '$LOG' 2>/dev/null"
 check "fremde Datei steht nicht im Manifest" bash -c "! grep -q Fremd.colors '$M'"
 check "vorhandener Ordner color-schemes nicht als 'angelegt' vermerkt" bash -c "! grep -qx 'd .local/share/color-schemes' '$M'"
@@ -90,6 +96,10 @@ check "Sicherung vor dem Aktivieren angelegt" bash -c "ls -d '$DATA'/plasma-xp-o
 check "Farbschema LunaOlive aktiviert" grep -qx "plasma-apply-colorscheme LunaOlive" "$LOG"
 check "Zeiger aktiviert" grep -qx "plasma-apply-cursortheme luna-cursors" "$LOG"
 check "Wallpaper gesetzt" grep -qx "plasma-apply-wallpaperimage $DATA/wallpapers/XP-Meadow" "$LOG"
+check "Plasma-Style für olive noch nicht da → nicht aktiviert" bash -c "! grep -q plasma-apply-desktoptheme '$LOG'"
+: > "$LOG"
+"$INSTALL" --no-build --apply >/dev/null
+check "Plasma-Style luna-blue aktiviert" grep -qx "plasma-apply-desktoptheme luna-blue" "$LOG"
 
 check "Hinweis bei XCURSOR_PATH ohne ~/.icons" bash -c "XCURSOR_PATH=/usr/share/icons '$INSTALL' --no-build --apply 2>&1 | grep -q 'XCURSOR_PATH ist gesetzt'"
 
@@ -110,6 +120,7 @@ check "ohne Terminal und ohne --yes: Abbruch" bash -c "! '$UNINSTALL' </dev/null
 "$UNINSTALL" --yes >/dev/null
 check "Zeiger entfernt" test ! -e "$ICONS/luna-cursors"
 check "Wallpaper entfernt" test ! -e "$DATA/wallpapers/XP-Meadow"
+check "Plasma-Style entfernt, leerer Ordner plasma weg" test ! -e "$DATA/plasma"
 check "eigene Farbschemata entfernt" test ! -e "$DATA/color-schemes/LunaBlue.colors"
 check "fremdes Farbschema bleibt" test -f "$DATA/color-schemes/Fremd.colors"
 check "von uns angelegter leerer Ordner ~/.icons entfernt" test ! -e "$ICONS"

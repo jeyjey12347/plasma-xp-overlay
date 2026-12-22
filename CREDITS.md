@@ -14,6 +14,12 @@ Jede übernommene Datei oder jeder abgeleitete Code wird hier eingetragen, **bev
 | Hintergrundbild „Luna-Wiese“ (prozedural, eigene Komposition) | `tools/make-wallpaper.py`, `src/wallpaper/XP-Meadow/` | CC-BY-SA-4.0 |
 | Mauszeiger „Luna-Zeiger“ (eigene Zeichnungen) | `tools/make-cursors.py` | CC-BY-SA-4.0 |
 | Farbschemata | `tools/gen-colors.py`, `src/colors/` | GPL-2.0-or-later |
+| Plasma-Stil „Luna Blau“ (eigene Zeichnungen) | `tools/make-plasma-style.py`, `src/plasma-style/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
+| Taskleisten-Layout | `src/layout/xp-panel.js`, `scripts/apply-layout.sh` | GPL-2.0-or-later |
+
+Element-Namen und Verhalten des Plasma-Stils und der Skript-API wurden im Quelltext von KDE Plasma 6.8.4 nachgelesen (libplasma, ksvg, plasma-desktop, plasma-workspace, kdeplasma-addons; GPL/LGPL). Übernommen wurden nur Namen und Regeln, kein Code und keine Grafik.
+
+Nicht mitgeliefert, nur zur Laufzeit geerbt: Plasma-Stil-Teile, die wir nicht zeichnen (Knöpfe, Eingabefelder, Schieberegler …), nimmt Plasma aus dem installierten Breeze und färbt sie mit unseren Farben ein.
 
 Nicht mitgeliefert, nur zur Laufzeit geerbt: fehlende Mauszeiger kommen aus dem auf dem System installierten Breeze-Theme (`Inherits=breeze_cursors`).
 

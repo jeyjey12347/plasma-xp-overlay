@@ -138,6 +138,36 @@
       "value": "#008000",
       "use": "Erfolg",
       "status": "ungeprueft"
+    },
+    "taskbar.edge.light": {
+      "value": "#6FA8F7",
+      "use": "helle Kante der Taskleiste zur Bildschirmmitte hin",
+      "status": "ungeprueft"
+    },
+    "taskbar.edge.dark": {
+      "value": "#1641A8",
+      "use": "dunkle Linie direkt über der hellen Kante",
+      "status": "ungeprueft"
+    },
+    "task.border": {
+      "value": "#1B4DB8",
+      "use": "Rand der Task-Knöpfe",
+      "status": "ungeprueft"
+    },
+    "task.focus.border": {
+      "value": "#0E2F80",
+      "use": "Rand des aktiven Task-Knopfs",
+      "status": "ungeprueft"
+    },
+    "dialog.border": {
+      "value": "#0B37A3",
+      "use": "Rand der Popups",
+      "status": "ungeprueft"
+    },
+    "taskbar.text": {
+      "value": "#FFFFFF",
+      "use": "Schrift auf Taskleiste und Popups",
+      "status": "ungeprueft"
     }
   },
   "gradients": {
@@ -195,18 +225,32 @@
     },
     "taskbar.background": {
       "direction": "vertical",
+      "status": "ungeprueft",
+      "use": "Taskleiste; Plan-Startwert (#245EDC→#3F8CF3→#245EDC) in Phase 2 ersetzt: XP hatte oben eine helle Kante, keinen hellen Mittelstreifen",
       "stops": [
         {
           "offset": 0.0,
-          "color": "#245EDC"
+          "color": "#3D86F5"
+        },
+        {
+          "offset": 0.06,
+          "color": "#3A7FF1"
+        },
+        {
+          "offset": 0.2,
+          "color": "#2B6BE4"
         },
         {
           "offset": 0.5,
-          "color": "#3F8CF3"
+          "color": "#245EDC"
+        },
+        {
+          "offset": 0.85,
+          "color": "#2158D6"
         },
         {
           "offset": 1.0,
-          "color": "#245EDC"
+          "color": "#1B49BD"
         }
       ]
     },
@@ -289,6 +333,101 @@
         {
           "offset": 1.0,
           "color": "#FFFFFF"
+        }
+      ]
+    },
+    "task.normal": {
+      "direction": "vertical",
+      "status": "ungeprueft",
+      "use": "Task-Knopf, nicht aktiv",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#5590EE"
+        },
+        {
+          "offset": 0.15,
+          "color": "#3574E4"
+        },
+        {
+          "offset": 1.0,
+          "color": "#2A62D2"
+        }
+      ]
+    },
+    "task.hover": {
+      "direction": "vertical",
+      "status": "ungeprueft",
+      "use": "Task-Knopf unter dem Mauszeiger",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#7AB0FA"
+        },
+        {
+          "offset": 0.15,
+          "color": "#5592F3"
+        },
+        {
+          "offset": 1.0,
+          "color": "#3C78E6"
+        }
+      ]
+    },
+    "task.focus": {
+      "direction": "vertical",
+      "status": "ungeprueft",
+      "use": "Task-Knopf des aktiven Fensters (eingedrückt)",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#14399A"
+        },
+        {
+          "offset": 0.12,
+          "color": "#1D4AB3"
+        },
+        {
+          "offset": 1.0,
+          "color": "#2255C6"
+        }
+      ]
+    },
+    "task.attention": {
+      "direction": "vertical",
+      "status": "ungeprueft",
+      "use": "Task-Knopf, Fenster verlangt Aufmerksamkeit",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#F0983A"
+        },
+        {
+          "offset": 0.15,
+          "color": "#DD7720"
+        },
+        {
+          "offset": 1.0,
+          "color": "#BE580B"
+        }
+      ]
+    },
+    "dialog.background": {
+      "direction": "vertical",
+      "status": "ungeprueft",
+      "use": "Popups aus der Taskleiste (Kalender, Systemabschnitt, vorläufig Kickoff)",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#3474E6"
+        },
+        {
+          "offset": 0.08,
+          "color": "#2A66DE"
+        },
+        {
+          "offset": 1.0,
+          "color": "#1F52C9"
         }
       ]
     }

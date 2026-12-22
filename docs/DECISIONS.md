@@ -2,6 +2,47 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Phase 2 – Plasma-Style „Luna Blau“ und Taskleisten-Layout – 2026-12-22
+
+Grundlage ist der Quelltext von Plasma 6.8.4 (plasma-desktop, plasma-workspace, libplasma, ksvg, kdeplasma-addons, jeweils Tag `v6.8.4` von GitHub), nicht Erinnerung. Daraus übernommen werden nur Namen und Regeln, kein Code.
+
+### Was Plasma wo zeichnet
+| Teil | Datei im Plasma-Style | Fundstelle |
+|---|---|---|
+| Taskleiste, deckend | `solid/widgets/panel-background.svg` | `desktoppackage/contents/views/Panel.qml` |
+| Taskleiste, durchscheinend | `widgets/panel-background.svg` | ebd. |
+| Task-Knöpfe | `widgets/tasks.svg`, Präfixe `normal`, `hover`, `focus`, `attention`, `minimized`, `progress`; zuerst mit Randpräfix (`south-focus` …), sonst ohne | `applets/taskmanager/qml/code/TaskTools.js` |
+| Popups | `dialogs/background.svg` bzw. `solid/dialogs/background.svg` | `plasmaquick/plasmawindow.cpp` |
+| Tooltips der Taskleiste | `widgets/tooltip.svg`, Farbgruppe **Window** | `core/tooltipdialog.cpp`, `DefaultToolTip.qml` |
+| Tooltips in Popups | `solid/widgets/tooltip.svg`, Farbgruppe **Tooltip** | `plasmacomponents3/ToolTip.qml` |
+| Fehlende Dateien | kommen aus Breeze und werden mit unserer `colors`-Datei eingefärbt | `theme_p.cpp` (Rückfall auf `default`) |
+
+### Folgen für das Aussehen
+- **Taskleiste, Popups und Taskleisten-Tooltips teilen sich die Farbgruppe Window.** Weiße Schrift auf der blauen Leiste heißt deshalb: Popups (Kalender, Systemabschnitt, vorläufig Kickoff) sind ebenfalls blau mit weißer Schrift, wie Kopf- und Fußzeile des XP-Startmenüs. Ein XP-gelber Tooltip über der Taskleiste ist nicht möglich (weiße Schrift auf Gelb wäre unlesbar); gelb sind nur Tooltips innerhalb von Popups.
+- **Die Taskleiste hat kein Randpräfix** (anders als in Plasma 5). Plasma blendet nur die Kante am Bildschirmrand aus. Darum trägt jede Kante die XP-Lichtkante (dunkle Linie außen, helle innen); an jedem Rand zeigt nur die zur Bildschirmmitte. Der Verlauf der Fläche läuft immer von oben nach unten – an einer senkrechten Leiste wirkt sie daher fast einfarbig. Für den Hauptfall (unten) stimmt es.
+- **Der hellere Systemabschnitt (Tray) von XP ist mit dem Plasma-Style allein nicht machbar**: Plasma 6 zeichnet hinter dem Systemabschnitt keine eigene Fläche mehr (`systemtray.svg` gibt es nicht). Kommt ggf. mit einem eigenen Plasmoid in Phase 5.
+- **Task-Knöpfe:** Kontraste sind getestet (weiße Schrift ≥ 4,5 auf normal/aktiv, ≥ 3 auf Maus-darüber/Aufmerksamkeit). Dafür wurden „normal“ und „Aufmerksamkeit“ dunkler, als ich XP in Erinnerung habe. Minimiert sieht aus wie normal (wie bei XP).
+- **Taskleisten-Verlauf:** Der Plan-Startwert (`#245EDC → #3F8CF3 → #245EDC`, heller Mittelstreifen) wurde ersetzt: XP hatte oben eine helle Kante und wurde nach unten dunkler. Schätzung, Status `ungeprueft`.
+
+### Technik
+- Die SVGs entstehen aus `tools/make-plasma-style.py` mit dem Baukasten `tools/svgframe.py`: Ein Rahmen wird als Ganzes beschrieben (Fläche, Rahmenlinie, Lichtkante) und rechnerisch in die neun KSvg-Teile geschnitten – ohne `clipPath` (Qt-Regel aus Phase 1).
+- **Haarlinien vermieden:** Beim Zerschneiden liegen Kanten zweier Teilflächen genau übereinander. Mit `fill-rule="evenodd"` ließ die Kantenglättung dort feine dunkle Linien stehen (in der Vorschau sichtbar). Jetzt laufen Löcher gegen die Fläche und es gilt `nonzero` – die Kanten heben sich exakt auf.
+- `hint-stretch-borders` in jeder Datei: ohne ihn kachelt KSvg die Ränder, und Verläufe würden streifig.
+- Ohne Unschärfe/Kontrast (`plasmarc`), deckend wie XP.
+- `tools/preview-plasma-style.py` setzt die Teile wie KSvg zusammen (Gerätepixel, ganze Pixel, abgeschaltete Ränder) und zeichnet mit Qt SVG. Das ist eine **gezeichnete Vorschau, kein Plasma-Screenshot**; Symbole sind Platzhalter.
+- Olivgrün und Silber: Generator ist vorbereitet, gebaut wird erst nach Abnahme von Blau (`BUILT_VARIANTS`). Bei `--variant olive/silver` bleibt der Plasma-Style unverändert, `install.sh` sagt das.
+
+### Taskleisten-Layout
+- `src/layout/xp-panel.js` (Plasma-Skript-API, Namen aus `shell/scripting/panel.h`): unten, 30 px, `opacity = "opaque"`, nicht schwebend, volle Breite. Reihenfolge Kickoff (vorläufig) → Schnellstart → Fensterliste mit Text → Systemabschnitt → Uhr ohne Datum.
+- **Schnellstart** ist `org.kde.plasma.quicklaunch` aus kdeplasma-addons (statt einer zweiten Fensterliste nur mit Symbolen, die auch laufende Fenster doppelt zeigen würde). Er speichert **Dateipfade** zu `.desktop`-Dateien (`quicklaunch_p.cpp`), deshalb sucht das Skript die Dateien; vorbelegt sind Dolphin und der Standard-Browser. Fehlt das Paket, wird der Schnellstart mit Hinweis übersprungen.
+- `scripts/apply-layout.sh` ändert Leisten nur mit `--apply`, sichert vorher (`vor-layout`) und ersetzt vorhandene Leisten nur mit `--replace`. Ohne `--replace` und mit belegtem unterem Rand passiert nichts.
+- `install.sh --apply` aktiviert Farben, Zeiger, Hintergrund und Plasma-Style, aber **nicht** das Layout: Leisten umbauen ist ein größerer Eingriff und bleibt ein eigener Schritt.
+
+### Offen / am echten System zu prüfen
+- Wirkt die Auswahlfarbe (`#316AC5`) in blauen Popups kräftig genug (Fokusrahmen, Schalter)? Die Hervorhebung von Listeneinträgen ist eigene, weiß-durchscheinende Grafik und sollte passen.
+- Kickoff in Blau ist nur Übergang bis Phase 5.
+- Tooltip-Schatten und Popup-Abstände bei 120 %.
+
 ## Phase 1 – Farbschema, Hintergrundbild, Mauszeiger – 2026-12-21
 
 ### Erzeugen statt von Hand pflegen

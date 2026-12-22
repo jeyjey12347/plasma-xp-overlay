@@ -11,6 +11,7 @@
 #   ~/.local/share/color-schemes/Luna{Blue,Olive,Silver}.colors
 #   ~/.local/share/wallpapers/XP-Meadow/
 #   ~/.icons/luna-cursors/
+#   ~/.local/share/plasma/desktoptheme/luna-blue/   (Plasma-Style: Taskleiste, Popups)
 #
 # Die Mauszeiger liegen bewusst in ~/.icons und nicht in ~/.local/share/icons:
 # plasma-apply-cursortheme und die Systemeinstellungen (Plasma 6.8.4) suchen ohne
@@ -66,7 +67,7 @@ rel() { printf '%s' "${1#"$HOME"/}"; }
 if [[ $build -eq 1 ]]; then
     "$ROOT/tools/build.sh"
 fi
-for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors; do
+for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors plasma/desktoptheme/luna-blue; do
     [[ -e "$BUILD/$part" ]] || die "Build fehlt: build/$part – ohne --no-build aufrufen."
 done
 
@@ -85,6 +86,10 @@ for f in "$BUILD"/color-schemes/*.colors; do
 done
 SOURCES+=("$BUILD/wallpapers/XP-Meadow"); TARGETS+=("$DATA/wallpapers/XP-Meadow")
 SOURCES+=("$BUILD/icons/luna-cursors");   TARGETS+=("$CURSOR_BASE/luna-cursors")
+for d in "$BUILD"/plasma/desktoptheme/*/; do
+    d="${d%/}"
+    SOURCES+=("$d"); TARGETS+=("$DATA/plasma/desktoptheme/$(basename "$d")")
+done
 
 # Konflikte: Ziel existiert, gehört aber nicht uns
 for target in "${TARGETS[@]}"; do
@@ -146,11 +151,12 @@ echo "Installation fertig ($(grep -c '^f ' "$MANIFEST") Dateien). Liste: $MANIFE
 if [[ $apply -eq 0 ]]; then
     echo
     echo "Noch nichts aktiviert. Aktivieren mit:  $0 --apply --no-build [--variant blue|olive|silver]"
-    echo "oder einzeln in den Systemeinstellungen (Farben, Zeiger, Hintergrundbild)."
+    echo "oder einzeln in den Systemeinstellungen (Farben, Zeiger, Hintergrundbild, Plasma-Stil)."
+    echo "Die Taskleisten-Anordnung ändert nur:  $SCRIPT_DIR/apply-layout.sh"
     exit 0
 fi
 
-for cmd in plasma-apply-colorscheme plasma-apply-cursortheme plasma-apply-wallpaperimage; do
+for cmd in plasma-apply-colorscheme plasma-apply-cursortheme plasma-apply-wallpaperimage plasma-apply-desktoptheme; do
     command -v "$cmd" >/dev/null 2>&1 || die "$cmd fehlt – Aktivieren nur in einer Plasma-Sitzung möglich."
 done
 
@@ -168,6 +174,12 @@ if [[ -n "${XCURSOR_PATH:-}" && ":$XCURSOR_PATH:" != *":$CURSOR_BASE:"* && ":$XC
     echo "  Hinweis: XCURSOR_PATH ist gesetzt und enthält $CURSOR_BASE nicht – der Zeiger wird dann evtl. nicht gefunden."
 fi
 plasma-apply-cursortheme luna-cursors || failed=1
+if [[ -d "$DATA/plasma/desktoptheme/luna-$variant" ]]; then
+    echo "Aktiviere Plasma-Style luna-$variant …"
+    plasma-apply-desktoptheme "luna-$variant" || failed=1
+else
+    echo "Plasma-Style für $variant gibt es noch nicht (bisher nur blue) – Plasma-Style bleibt unverändert."
+fi
 echo "Setze Hintergrundbild …"
 plasma-apply-wallpaperimage "$DATA/wallpapers/XP-Meadow" || failed=1
 
@@ -179,3 +191,4 @@ if [[ $failed -ne 0 ]]; then
 fi
 echo "Aktiviert. Der Mauszeiger wechselt in manchen Programmen erst nach dem Neustart des Programms bzw. nach Neuanmeldung."
 echo "Zurück zum vorherigen Zustand:  $SCRIPT_DIR/restore-config.sh $(basename "$backup")"
+echo "Die Taskleisten-Anordnung (Reihenfolge, Höhe) ändert separat:  $SCRIPT_DIR/apply-layout.sh"

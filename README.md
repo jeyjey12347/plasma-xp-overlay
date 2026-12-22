@@ -4,7 +4,9 @@ Ein rein benutzerseitiges Theme-Paket, das KDE Plasma 6 (CachyOS) wie Windows XP
 
 „Overlay“ heißt: Nichts am System wird überschrieben. Alles liegt unter `~/.local/share` bzw. `~/.config` und lässt sich zurücknehmen.
 
-> **Stand: Phase 1** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger. Fensterleisten, Taskleiste und Startmenü folgen in den nächsten Phasen.
+> **Stand: Phase 2** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips) und Taskleisten-Layout. Fensterleisten, Startmenü und Start-Knopf folgen in den nächsten Phasen.
+
+![Taskleiste und Kalender-Popup (gezeichnete Vorschau, kein Plasma-Screenshot)](tests/screenshots/phase2/taskleiste-blue.png)
 
 ![Farbvorschau der drei Varianten](tests/screenshots/phase1/farbvorschau-varianten.png)
 
@@ -15,8 +17,11 @@ Benötigt: `python`, `librsvg`, `xorg-xcursorgen` (alle in den CachyOS-Paketquel
 ```bash
 ./scripts/install.sh --apply                    # bauen, installieren, aktivieren (Blau)
 ./scripts/install.sh --apply --variant olive    # oder: silver
+./scripts/apply-layout.sh --apply --replace     # Taskleiste im XP-Aufbau (ersetzt vorhandene Leisten)
 ./scripts/uninstall.sh --restore                # alles entfernen, vorherigen Zustand zurück
 ```
+
+Erst im Testkonto ausprobieren. `apply-layout.sh` ohne `--apply` ist ein Probelauf; ohne `--replace` legt es die Leiste nur an, wenn unten noch keine ist.
 
 Ohne `--apply` wird nur installiert; aktivieren lässt sich dann auch in den Systemeinstellungen. Vor dem Aktivieren wird die aktuelle Konfiguration automatisch gesichert.
 
@@ -38,6 +43,8 @@ Dieses Projekt enthält **keine** Dateien von Microsoft: keine Icons, Cursor, So
 python3 tests/test-gen-colors.py      # prüft Farbschemata inkl. Kontrasten
 python3 tools/check-tokens.py         # prüft tokens/luna.json
 python3 tests/test-check-tokens.py    # testet den Token-Prüfer
+python3 tests/test-plasma-style.py    # prüft den Plasma-Stil (Elemente, Kontraste, mit PySide6 auch Qt)
+./tests/test-layout.sh                # testet Taskleisten-Layout und apply-layout.sh
 ```
 
 Sicherungen liegen in `~/.local/share/plasma-xp-overlay/backup-<datum>/`.
