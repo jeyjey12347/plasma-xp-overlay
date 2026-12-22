@@ -69,7 +69,8 @@ class Frame:
         # damit sich die Teile ohne Naht berühren.
         sc = p.worldTransform().m11()
         bd = {k: (v if k in enabled else 0.0) * sc for k, v in self.borders().items()}
-        x0, y0, w, h = rect.x() * sc, rect.y() * sc, rect.width() * sc, rect.height() * sc
+        dev = p.worldTransform().mapRect(QRectF(rect))   # samt Verschiebung (translate)
+        x0, y0, w, h = dev.x(), dev.y(), dev.width(), dev.height()
         xs = [round(v) for v in (x0, x0 + bd[L], x0 + w - bd[R], x0 + w)]
         ys = [round(v) for v in (y0, y0 + bd[T], y0 + h - bd[B], y0 + h)]
         p.save()

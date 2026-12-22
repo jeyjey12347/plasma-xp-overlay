@@ -17,6 +17,8 @@
 #     – beide wirken erst, wenn scripts/apply-layout.sh die Taskleiste damit anlegt.
 #   ~/.local/share/fonts/plasma-xp-overlay/   (Tahoma-Nachbau aus Wine; mit --apply wird
 #     Tahoma 8 pt die Plasma-Schrift wie in XP)
+#   ~/.local/share/aurorae/themes/LunaBlue/   (Fensterdekoration; mit --apply aktiv, Knöpfe
+#     wie XP: links Programmsymbol, rechts Minimieren, Maximieren, Schließen)
 #
 # Die Mauszeiger liegen bewusst in ~/.icons und nicht in ~/.local/share/icons:
 # plasma-apply-cursortheme und die Systemeinstellungen (Plasma 6.8.4) suchen ohne
@@ -74,7 +76,7 @@ if [[ $build -eq 1 ]]; then
 fi
 for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors plasma/desktoptheme/luna-blue \
             plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu \
-            fonts/plasma-xp-overlay; do
+            fonts/plasma-xp-overlay aurorae/themes/LunaBlue; do
     [[ -e "$BUILD/$part" ]] || die "Build fehlt: build/$part – ohne --no-build aufrufen."
 done
 
@@ -102,6 +104,7 @@ for d in "$BUILD"/plasma/plasmoids/*/; do
     SOURCES+=("$d"); TARGETS+=("$DATA/plasma/plasmoids/$(basename "$d")")
 done
 SOURCES+=("$BUILD/fonts/plasma-xp-overlay"); TARGETS+=("$DATA/fonts/plasma-xp-overlay")
+SOURCES+=("$BUILD/aurorae/themes/LunaBlue");  TARGETS+=("$DATA/aurorae/themes/LunaBlue")
 
 # Konflikte: Ziel existiert, gehört aber nicht uns
 for target in "${TARGETS[@]}"; do
@@ -199,6 +202,27 @@ for key in font menuFont toolBarFont; do
     kwriteconfig6 --file kdeglobals --group General --key "$key" "Tahoma,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" || failed=1
 done
 kwriteconfig6 --file kdeglobals --group General --key smallestReadableFont "Tahoma,7,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" || failed=1
+echo "Aktiviere Fensterdekoration Luna Blau …"
+# Schlüssel wie die Systemeinstellungen (kcm_kwindecoration) sie schreiben; KWin 6.8.4 nimmt
+# SVG-Aurorae-Themes über die Bibliothek org.kde.kwin.aurorae.v2.
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library "org.kde.kwin.aurorae.v2" || failed=1
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__LunaBlue" || failed=1
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft "M" || failed=1
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight "IAX" || failed=1
+# Rahmengröße „Klein“: erlaubt 1–4 px, sonst hebt KWin die 3-px-Ränder auf 4 px an
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize "Tiny" || failed=1
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSizeAuto "false" || failed=1
+# Titelschrift: XP nimmt Trebuchet MS Fett (nicht frei). Am nächsten kommt Fira Sans Fett 10 pt
+# (OFL, bei CachyOS vorinstalliert). Der Wine-Tahoma-Nachbau ist als Fettschrift zu dünn.
+title_family="Fira Sans"
+if command -v fc-list >/dev/null 2>&1 && [[ -z "$(fc-list "Fira Sans:style=Bold" family 2>/dev/null)" ]]; then
+    echo "  Hinweis: Fira Sans Fett ist nicht installiert (Paket ttf-fira-sans) – Titel in Tahoma Fett."
+    title_family="Tahoma"
+fi
+kwriteconfig6 --file kdeglobals --group WM --key activeFont "$title_family,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1" || failed=1
+if command -v dbus-send >/dev/null 2>&1; then
+    dbus-send --session --type=signal /KWin org.kde.KWin.reloadConfig >/dev/null 2>&1 || true
+fi
 echo "Setze Hintergrundbild …"
 plasma-apply-wallpaperimage "$DATA/wallpapers/XP-Meadow" || failed=1
 

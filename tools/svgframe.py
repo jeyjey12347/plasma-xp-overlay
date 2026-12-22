@@ -128,6 +128,19 @@ class Band:
 
 
 @dataclass
+class Rect:
+    """Rechteck relativ zur linken oberen Ecke der Form, an den Eckrundungen beschnitten.
+    Negative x/y zählen vom rechten/unteren Rand (−1 = letzte Spalte/Zeile);
+    w/h = None heißt „bis zum Rand“."""
+    x: float
+    y: float
+    w: float
+    h: float
+    paint: str
+    opacity: float = 1.0
+
+
+@dataclass
 class SvgDoc:
     defs: list = field(default_factory=list)
     body: list = field(default_factory=list)
@@ -292,6 +305,17 @@ class SvgDoc:
             }[layer.side]
             cx0, cy0 = max(rect[0], px), max(rect[1], py)
             cx1, cy1 = min(rect[0] + rect[2], px + pw), min(rect[1] + rect[3], py + ph)
+            if cx1 <= cx0 or cy1 <= cy0:
+                return ""
+            return _path_d([clip_polygon(fill, cx0, cy0, cx1 - cx0, cy1 - cy0)])
+        if isinstance(layer, Rect):
+            fill = rounded_rect_polygon(x0, y0, w, h, radii)
+            rx = x0 + (layer.x if layer.x >= 0 else w + layer.x)
+            ry = y0 + (layer.y if layer.y >= 0 else h + layer.y)
+            rw = (x0 + w - rx) if layer.w is None else layer.w
+            rh = (y0 + h - ry) if layer.h is None else layer.h
+            cx0, cy0 = max(rx, px), max(ry, py)
+            cx1, cy1 = min(rx + rw, px + pw), min(ry + rh, py + ph)
             if cx1 <= cx0 or cy1 <= cy0:
                 return ""
             return _path_d([clip_polygon(fill, cx0, cy0, cx1 - cx0, cy1 - cy0)])

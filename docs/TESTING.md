@@ -15,6 +15,8 @@ Nie zuerst im echten Profil. Erst im zweiten Benutzerkonto oder in einer VM, dan
 | Plasma-Style | `python3 tests/test-plasma-style.py` | aktuell gegenüber den Tokens, alle von Plasma 6.8.4 angefragten Rahmen-Elemente, passende Teilgrößen, keine Qt-untauglichen SVG-Funktionen, Kontraste (Taskleiste, Task-Knöpfe, Popups); mit PySide6 zusätzlich Qt-SVG-Prüfung (`QT_PYTHON=<python mit PySide6>`) |
 | Eigene Widgets | `python3 tests/test-plasmoids.py` | XP-Taskleiste und XP-Startmenü: Paketaufbau, Lizenzköpfe der KDE-Abzweige, `qmldir` mit Singleton, Texte aus Kickers Übersetzungskatalog, angeforderte SVG-Elemente vorhanden; mit `qmllint` (`QMLLINT=…`, z. B. `pyside6-qmllint`) zusätzlich QML-Syntax |
 | Taskleisten-Layout | `./tests/test-layout.sh` | Plasma-Skript mit nachgebauter Skript-API (braucht `node`): Reihenfolge, 30 px, deckend, Schnellstart-Pfade, belegter Rand, `--replace`; `apply-layout.sh` mit `qdbus6`-Platzhalter: Probelauf ändert nichts, Sicherung vorher |
+| Fensterdekoration | `python3 tests/test-aurorae.py` | aktuell gegenüber den Tokens, `metadata.desktop`, nur Schlüssel, die Aurorae 6.8.4 liest, Titelhöhe/Rahmen/Knöpfe = Tokens, alle Rahmen- und Knopf-Elemente, keine 1-px-Streifen in gestreckten Teilen, unterer Teil hält 4 px aus, Kontrast des Titels; mit PySide6 zusätzlich Qt-SVG-Prüfung und Pixelprüfung der Knöpfe (weißer Rand, weißes Zeichen, Zustände verschieden, Schließen rot) |
+| Vorschau Fensterdekoration | `python3 tools/preview-aurorae.py [--title-font-file …]` | zeichnet aktives und inaktives Fenster, alle Knopf-Zustände und ein maximiertes Fenster nach den Regeln von Aurorae v2 und KSvg (gezeichnete Vorschau, kein KWin-Screenshot) |
 | Vorschau Plasma-Style | `python3 tools/preview-plasma-style.py` | zeichnet Taskleiste, Popup, Tooltips und alle vier Ränder nach KSvg-Regeln mit Qt (PySide6) – gezeichnete Vorschau, kein Plasma-Screenshot |
 | Qt-SVG | `python3 tools/qt-svg-check.py <ordner>` | rendert SVGs mit Qt (wie Plasma/KWin) und meldet Warnungen |
 | Installieren/Entfernen | `./tests/test-install.sh` | Manifest, Upgrade, Aktivieren (mit Platzhaltern statt Plasma-Befehlen; der Zeiger-Platzhalter sucht wie Plasma 6.8.4), Upgrade vom alten Zeiger-Ort, fremde Dateien bleiben, `--restore` |
@@ -76,6 +78,22 @@ Erwartet in Phase 2: Fensterleisten noch Breeze (Phase 3). Start-Knopf und Syste
 
 Gezeichnete Vorschau dazu: `tests/screenshots/phase2b/`.
 
+## Phase 3 – Abnahme im Testbenutzer `xptest` (Fensterrahmen)
+
+1. `git pull`, dann `./tests/test-install.sh` → „0 fehlgeschlagen“.
+2. `./scripts/install.sh --apply` – setzt zusätzlich Fensterdekoration, Knopf-Anordnung, Rahmengröße „Klein“ und die Titelschrift. KWin lädt sofort neu; falls nicht: ab- und wieder anmelden.
+3. Prüfen (Skalierung 120 %, dann 100 % und 150 %):
+   - Dolphin, Kate, Konsole, Systemeinstellungen: blaue Titelleiste mit runden Ecken oben, links Programmsymbol, weißer fetter Titel, rechts drei Knöpfe (Minimieren, Maximieren, rotes Schließen).
+   - Maus über den Knöpfen: heller; gedrückt halten: dunkler.
+   - Zweites Fenster anklicken: das erste wird blassblau, Titel hellblau.
+   - Maximieren: Titelleiste ohne Rand und Ecken, Knopf zeigt „Wiederherstellen“ (zwei Fenster). Doppelklick auf den Titel stellt wieder her.
+   - Systemeinstellungen → Fensterverwaltung → Fensterdekorationen zeigt „Luna Blau (XP-Stil)“; Systemeinstellungen → Text und Schriftarten → Fenstertitel zeigt „Fira Sans 10, fett“.
+   - Rahmen links, rechts, unten: 3 px, Fenster lassen sich daran in der Größe ändern.
+4. Screenshots: `spectacle -b -n -o tests/screenshots/phase3/plasma-fenster.png`, dazu eines mit maximiertem Fenster.
+5. Zurück: `./scripts/restore-config.sh <Sicherung>` (Name steht in der Ausgabe von Schritt 2).
+
+Gezeichnete Vorschau dazu: `tests/screenshots/phase3/` (Titel dort in Fira Sans Fett aus dem npm-Paket `@fontsource/fira-sans`, OFL – nur zum Zeichnen, nicht im Repo).
+
 ## Testmatrix (ab Phase 1)
 
 - Skalierung **120 % (Hauptfall: Laptop 1920×1080, Faktor 1,2)**, dazu 100 % und 150 %
@@ -88,7 +106,7 @@ Gezeichnete Vorschau dazu: `tests/screenshots/phase2b/`.
 
 ## Einzeltests je Schicht
 
-`plasmoidviewer`, `plasmawindowed`, Kvantum-Vorschau, `kcmshell6 kwindecoration`, `kcmshell6 colors`, `kcmshell6 cursortheme`.
+`plasmoidviewer`, `plasmawindowed`, Kvantum-Vorschau, `kcmshell6 kcm_kwindecoration`, `kcmshell6 colors`, `kcmshell6 cursortheme`.
 
 Screenshots: `spectacle -b -n -o tests/screenshots/phaseN/<name>.png`
 

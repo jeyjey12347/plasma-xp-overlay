@@ -33,7 +33,7 @@ ICONS="$HOME/.icons"
 LOG="$TMP/calls.log"
 
 # Platzhalter für Plasma-Befehle
-for cmd in plasma-apply-colorscheme plasma-apply-wallpaperimage plasma-apply-desktoptheme kbuildsycoca6 kwriteconfig6; do
+for cmd in plasma-apply-colorscheme plasma-apply-wallpaperimage plasma-apply-desktoptheme kbuildsycoca6 kwriteconfig6 dbus-send; do
     printf '#!/bin/sh\necho "%s $*" >> "%s"\n' "$cmd" "$LOG" > "$TMP/bin/$cmd"
     chmod +x "$TMP/bin/$cmd"
 done
@@ -54,6 +54,10 @@ exit 1
 EOS
 chmod +x "$TMP/bin/plasma-apply-cursortheme"
 unset XCURSOR_PATH
+# fc-list: Fira Sans Fett nur vorhanden, wenn FAKE_FIRA=1
+# shellcheck disable=SC2016  # $FAKE_FIRA soll erst im Platzhalter-Skript ausgewertet werden
+printf '#!/bin/sh\n[ "$FAKE_FIRA" = 1 ] && echo "Fira Sans"\nexit 0\n' > "$TMP/bin/fc-list"; chmod +x "$TMP/bin/fc-list"
+export FAKE_FIRA=1
 # kreadconfig6 meldet "nichts aktiv"
 printf '#!/bin/sh\nexit 0\n' > "$TMP/bin/kreadconfig6"; chmod +x "$TMP/bin/kreadconfig6"
 export PATH="$TMP/bin:$PATH"
@@ -84,6 +88,9 @@ check "XP-Taskleiste installiert" test -f "$DATA/plasma/plasmoids/org.xpoverlay.
 check "XP-Startmenü installiert (mit qmldir für das Singleton)" test -f "$DATA/plasma/plasmoids/org.xpoverlay.startmenu/contents/ui/qmldir"
 check "  … und im Manifest" grep -qx "f .local/share/plasma/plasmoids/org.xpoverlay.startmenu/metadata.json" "$M"
 check "Tahoma-Nachbau installiert" test -f "$DATA/fonts/plasma-xp-overlay/tahoma.ttf" -a -f "$DATA/fonts/plasma-xp-overlay/tahomabd.ttf"
+check "Fensterdekoration installiert" test -f "$DATA/aurorae/themes/LunaBlue/decoration.svg" -a -f "$DATA/aurorae/themes/LunaBlue/LunaBluerc"
+check "  … mit metadata.desktop (ohne lässt Aurorae das Theme aus)" test -f "$DATA/aurorae/themes/LunaBlue/metadata.desktop"
+check "  … alle vier Knöpfe" bash -c "for b in minimize maximize restore close; do test -f '$DATA/aurorae/themes/LunaBlue/'\$b.svg || exit 1; done"
 check "kein Plasma-Befehl aufgerufen" bash -c "! grep -q plasma-apply '$LOG' 2>/dev/null"
 check "fremde Datei steht nicht im Manifest" bash -c "! grep -q Fremd.colors '$M'"
 check "vorhandener Ordner color-schemes nicht als 'angelegt' vermerkt" bash -c "! grep -qx 'd .local/share/color-schemes' '$M'"
@@ -108,6 +115,15 @@ check "Plasma-Style für olive noch nicht da → nicht aktiviert" bash -c "! gre
 check "Plasma-Style luna-blue aktiviert" grep -qx "plasma-apply-desktoptheme luna-blue" "$LOG"
 check "Schrift Tahoma 8 pt gesetzt" grep -qx "kwriteconfig6 --file kdeglobals --group General --key font Tahoma,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" "$LOG"
 check "  … Festbreitenschrift unverändert" bash -c "! grep -q 'key fixed' '$LOG'"
+check "Fensterdekoration: Bibliothek Aurorae v2" grep -qx "kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae.v2" "$LOG"
+check "  … Theme LunaBlue" grep -qx "kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme __aurorae__svg__LunaBlue" "$LOG"
+check "  … Knöpfe wie XP (links Menü, rechts I A X)" bash -c "grep -qx 'kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft M' '$LOG' && grep -qx 'kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight IAX' '$LOG'"
+check "  … Rahmengröße Klein (3 px wie XP)" bash -c "grep -qx 'kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize Tiny' '$LOG' && grep -qx 'kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSizeAuto false' '$LOG'"
+check "  … Titelschrift Fira Sans Fett 10 pt" grep -qx "kwriteconfig6 --file kdeglobals --group WM --key activeFont Fira Sans,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1" "$LOG"
+check "  … KWin lädt neu" grep -q "dbus-send --session --type=signal /KWin org.kde.KWin.reloadConfig" "$LOG"
+: > "$LOG"
+check "ohne Fira Sans: Hinweis und Tahoma Fett" bash -c "FAKE_FIRA=0 '$INSTALL' --no-build --apply 2>&1 | grep -q 'Fira Sans Fett ist nicht installiert'"
+check "  … Titelschrift Tahoma Fett" grep -qx "kwriteconfig6 --file kdeglobals --group WM --key activeFont Tahoma,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1" "$LOG"
 
 check "Hinweis bei XCURSOR_PATH ohne ~/.icons" bash -c "XCURSOR_PATH=/usr/share/icons '$INSTALL' --no-build --apply 2>&1 | grep -q 'XCURSOR_PATH ist gesetzt'"
 
@@ -137,6 +153,7 @@ check "Zeiger entfernt" test ! -e "$ICONS/luna-cursors"
 check "Wallpaper entfernt" test ! -e "$DATA/wallpapers/XP-Meadow"
 check "Plasma-Style entfernt, leerer Ordner plasma weg" test ! -e "$DATA/plasma"
 check "Schriften entfernt" test ! -e "$DATA/fonts/plasma-xp-overlay"
+check "Fensterdekoration entfernt, leerer Ordner aurorae weg" test ! -e "$DATA/aurorae"
 check "eigene Farbschemata entfernt" test ! -e "$DATA/color-schemes/LunaBlue.colors"
 check "fremdes Farbschema bleibt" test -f "$DATA/color-schemes/Fremd.colors"
 check "von uns angelegter leerer Ordner ~/.icons entfernt" test ! -e "$ICONS"

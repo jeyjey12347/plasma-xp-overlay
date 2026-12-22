@@ -2,6 +2,29 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Phase 3 – Fensterrahmen und Titelleisten – 2026-12-22
+
+**Technik: Aurorae-SVG-Theme `LunaBlue`** (`tools/make-aurorae.py` → `src/aurorae/LunaBlue/`), installiert nach `~/.local/share/aurorae/themes/LunaBlue/`. Alternative wäre eine eigene KDecoration3-Bibliothek in C++ gewesen: kompilieren, an jede KWin-Version gebunden, als Benutzer schwer zu installieren. Aurorae kann alles, was XP braucht, bis auf den Textschatten (siehe unten).
+
+**Format im Quelltext nachgelesen** (aurorae v6.8.4, `v2/decorationtheme.cpp`, `decoration.cpp`, `decorationbutton.cpp`; kwin v6.8.4 `src/decorations/settings.cpp`, `src/kcms/decoration/`; plasma-integration v6.8.4 `kfontsettingsdata.cpp`, `kdeplatformtheme.cpp`):
+- `metadata.desktop` ist Pflicht, sonst überspringt Aurorae den Ordner. Theme-Id: `__aurorae__svg__LunaBlue`, Bibliothek `org.kde.kwin.aurorae.v2` (KWin stellt alte v1-Einträge selbst um).
+- Rahmen: KSvg-Präfixe `decoration` und `decoration-inactive`; maximiert `decoration-maximized(-inactive)`. **Maximiert malt Aurorae nur `-center`, gestreckt über das ganze Fenster.** Deshalb ist die maximierte Titelleiste eine Kachel mit `hint-tile-center`. KSvg kachelt in Gerätepixeln (Elementgröße ohne Skalierung), also liegt der Verlauf auf 30 Gerätepixeln = 25 logische px × Skalierung 1,2 (Hauptfall). Darunter ist die Kachel bis 60 px mit der dunklen Endfarbe gefüllt. **Andere Skalierung:** bei 100 % fehlen die letzten 5 Zeilen des Verlaufs (unten etwas weniger dunkel), bei 150 % ist die dunkle Endzone unten 7–8 px statt 1–2 px dick. Ohne diese Füllung würde sich bei mehr als 120 % der helle Anfang des Verlaufs als Streifen am unteren Rand wiederholen.
+- Knöpfe: je Datei Elemente `active`, `hover`, `pressed`, `inactive`, `hover-inactive`, `pressed-inactive`, `deactivated`, `deactivated-inactive` (jeweils `-center`). Ohne `menu.svg` zeigt Aurorae links das Programmsymbol – wie XP.
+- **Titelschrift** kommt aus `kdeglobals [WM] activeFont` (Qt `TitleBarFont`), Farbe aus der rc-Datei. **Ein Textschatten ist in Aurorae v2 nicht möglich**; XP hat einen dunklen 1-px-Schatten. Der Titel bleibt trotzdem gut lesbar (Kontrast weiß auf `#0050EE` ≈ 6,2).
+- **Rahmenbreite:** KWin begrenzt die Ränder je nach „Rahmengröße“ (`borders()`): bei „Normal“ (Standard) mind. 4 px. XP hat 3 px. `install.sh --apply` setzt daher `BorderSize=Tiny`, `BorderSizeAuto=false` (wie die Systemeinstellungen es schreiben; ein Aurorae-Theme kann selbst keine Größe empfehlen, das kann nur das Plugin). Stellt jemand auf „Normal“ zurück, wird der Rahmen 4 px: die 4. Lage wiederholt die innerste Farbe, der untere SVG-Teil ist dafür 4 px hoch – es entsteht keine Lücke (geprüft in der Vorschau für 3 und 4 px).
+
+**Maße und Farben** (Status `abgeglichen` in `tokens/luna.json`, Quelle XP.css 0.2.6, MIT):
+- Titelleiste 28 px: 1 px Kante + 3 px + 21 px Knopf + 3 px (bisheriger Planwert 30 korrigiert). Ecken oben 8 px (links) / 7 px (rechts), unten eckig.
+- Rahmen 3 Lagen: links/oben `#0831D9`, `#166AEE`, `#0855DD`; rechts/unten `#00138C`, `#001EA0`, `#003BDA` (bisheriger Planwert 4 px korrigiert).
+- Knöpfe 21 × 21 px, 2 px Abstand, rechts 5 px Innenabstand + 1 px Kante. Weißer 1-px-Rand, Ecken r = 3, Fläche als Verlauf von oben links (hell) nach unten rechts (dunkel). Farben je Zustand: **Mittelwerte aus Pixelbereichen der XP.css-Knopfbilder abgelesen.** Diese Bilder sind erkennbar Pixel für Pixel vom Original abgezeichnet; sie wurden deshalb **nicht übernommen** (Arbeitsregel 9), auch nicht als Vorlage zum Nachzeichnen. Die Knöpfe sind eigene Vektorzeichnungen; aus den Bildern stammen nur Zahlen (Farben, Lage der Zeichen).
+- Inaktive Fenster: Titel, Rahmen und Knöpfe werden zur Grundfarbe `window.inactive.base` gemischt (Titel 73 %, Knöpfe 55 %). So wird `#0050EE` zu ≈ `#7A9EEC`, nahe am bisherigen Token `titlebar.inactive`. **Geschätzt** (`ungeprueft`), nicht an einem echten XP gemessen.
+
+**Titelschrift: Fira Sans Fett 10 pt statt Trebuchet MS Fett.** Trebuchet ist nicht frei (Arbeitsregel 9). Verglichen wurden die unter CachyOS vorhandenen freien Schriften (`docs/ENVIRONMENT.md`) mit dem XP.css-Vorschaubild (Trebuchet Fett 13 px): Gemessen an „My First Program“ bei 13 px (Vorlage 101,5 px breit): Fira Sans Fett 99 px (−2,5 %), Open Sans Fett 110 px (+8 %), DejaVu Sans Fett 126 px (+24 %). Fira Sans trifft Breite und den humanistischen Charakter am besten. Der **Wine-Tahoma-Nachbau eignet sich als Fettschrift nicht**: `tahomabd.ttf` ist breiter gesetzt, aber kaum dicker – auch seine eingebetteten Pixelschriften (9–16 px). Ist Fira Sans nicht installiert, nimmt `install.sh` Tahoma Fett und sagt es. Fira Sans wird nicht mitgeliefert (bei CachyOS vorinstalliert, Paket `ttf-fira-sans`).
+
+**Nicht übernommen:** XP.css-Knopfbilder (siehe oben), Original-Programmsymbol in der Titelleiste (Aurorae zeigt das Symbol des jeweiligen Programms aus dem Icon-Thema; XP-Icons folgen in Phase 6 als eigene Zeichnungen).
+
+**Offen, braucht ein Bildschirmfoto eines echten XP-Fensters:** inaktive Farben, Knopf-Zustände „gedrückt“ und „abgeschaltet“ im Detail, genaue Titel-Einrückung links.
+
 ## Abgleich mit echten XP-Bildschirmfotos – 2026-12-22
 
 Der Nutzer hat zwei Bildschirmfotos eines echten Windows XP (Luna Blau, 800 × 600, als JPEG auf 515 × 388 verkleinert) geschickt: eins mit offenem Startmenü, eins ohne. **Die Bilder kommen nicht ins Repo** (Windows-Oberfläche und Bliss sind urheberrechtlich geschützt); ins Repo kommen nur die abgelesenen Zahlen, gekennzeichnet mit `"status": "gemessen"` und `"quelle"` in `tokens/luna.json`.

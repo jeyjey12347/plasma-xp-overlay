@@ -42,7 +42,7 @@
     },
     "window.border": {
       "value": "#0831D9",
-      "use": "Rahmen links/rechts/unten (aktiv)",
+      "use": "Rahmen links/oben, äußerstes Pixel; Kante der Titelleiste oben/links (aktiv)",
       "status": "abgeglichen"
     },
     "button.border": {
@@ -91,7 +91,7 @@
     },
     "window.border.dark": {
       "value": "#001EA0",
-      "use": "dunkle Innenkante des Fensterrahmens rechts/unten",
+      "use": "Rahmen rechts/unten, 2. Pixel von außen; rechte Kante der Titelleiste",
       "status": "abgeglichen"
     },
     "input.border": {
@@ -204,6 +204,215 @@
       "use": "heller Schein rechts neben der Trennlinie, nach rechts auslaufend (Bild 2, Spalten 457–462)",
       "status": "gemessen",
       "quelle": "Referenzbilder des Nutzers (XP, 800×600, verkleinert auf 515×388), Median über Spalten, siehe DECISIONS 2026-12-22"
+    },
+    "window.frame.light.2": {
+      "value": "#166AEE",
+      "use": "Rahmen links/oben, 2. Pixel von außen",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_window.scss"
+    },
+    "window.frame.light.3": {
+      "value": "#0855DD",
+      "use": "Rahmen links/oben, 3. Pixel von außen",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_window.scss"
+    },
+    "window.frame.dark.1": {
+      "value": "#00138C",
+      "use": "Rahmen rechts/unten, äußerstes Pixel",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_window.scss"
+    },
+    "window.frame.dark.3": {
+      "value": "#003BDA",
+      "use": "Rahmen rechts/unten, 3. Pixel von außen",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_window.scss"
+    },
+    "titlebutton.normal.ring.light": {
+      "value": "#3E73F5",
+      "use": "Knopf Minimieren/Maximieren, normal: ring.light",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "titlebutton.normal.ring.dark": {
+      "value": "#0C43BE",
+      "use": "Knopf Minimieren/Maximieren, normal: ring.dark",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "titlebutton.normal.tl": {
+      "value": "#82A5F8",
+      "use": "Knopf Minimieren/Maximieren, normal: tl",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "titlebutton.normal.mid": {
+      "value": "#3B77F6",
+      "use": "Knopf Minimieren/Maximieren, normal: mid",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "titlebutton.normal.br": {
+      "value": "#085DED",
+      "use": "Knopf Minimieren/Maximieren, normal: br",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "titlebutton.hover.ring.light": {
+      "value": "#4683FF",
+      "use": "Knopf Minimieren/Maximieren, hover: ring.light",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "titlebutton.hover.ring.dark": {
+      "value": "#1455C9",
+      "use": "Knopf Minimieren/Maximieren, hover: ring.dark",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "titlebutton.hover.tl": {
+      "value": "#8FB4FF",
+      "use": "Knopf Minimieren/Maximieren, hover: tl",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "titlebutton.hover.mid": {
+      "value": "#4A95FF",
+      "use": "Knopf Minimieren/Maximieren, hover: mid",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "titlebutton.hover.br": {
+      "value": "#1789F6",
+      "use": "Knopf Minimieren/Maximieren, hover: br",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "titlebutton.pressed.ring.light": {
+      "value": "#002F6D",
+      "use": "Knopf Minimieren/Maximieren, pressed: ring.light",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "titlebutton.pressed.ring.dark": {
+      "value": "#0050B5",
+      "use": "Knopf Minimieren/Maximieren, pressed: ring.dark",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "titlebutton.pressed.tl": {
+      "value": "#003883",
+      "use": "Knopf Minimieren/Maximieren, pressed: tl",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "titlebutton.pressed.mid": {
+      "value": "#0050B5",
+      "use": "Knopf Minimieren/Maximieren, pressed: mid",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "titlebutton.pressed.br": {
+      "value": "#005CC0",
+      "use": "Knopf Minimieren/Maximieren, pressed: br",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "closebutton.normal.ring.light": {
+      "value": "#E35E3E",
+      "use": "Knopf Schließen, normal: ring.light",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "closebutton.normal.ring.dark": {
+      "value": "#AE2E0C",
+      "use": "Knopf Schließen, normal: ring.dark",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "closebutton.normal.tl": {
+      "value": "#EE9D88",
+      "use": "Knopf Schließen, normal: tl",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "closebutton.normal.mid": {
+      "value": "#E5603A",
+      "use": "Knopf Schließen, normal: mid",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "closebutton.normal.br": {
+      "value": "#DE4210",
+      "use": "Knopf Schließen, normal: br",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "closebutton.hover.ring.light": {
+      "value": "#FF6F5E",
+      "use": "Knopf Schließen, hover: ring.light",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "closebutton.hover.ring.dark": {
+      "value": "#D34632",
+      "use": "Knopf Schließen, hover: ring.dark",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "closebutton.hover.tl": {
+      "value": "#FFACA2",
+      "use": "Knopf Schließen, hover: tl",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "closebutton.hover.mid": {
+      "value": "#FF836E",
+      "use": "Knopf Schließen, hover: mid",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "closebutton.hover.br": {
+      "value": "#F97554",
+      "use": "Knopf Schließen, hover: br",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "closebutton.pressed.ring.light": {
+      "value": "#762511",
+      "use": "Knopf Schließen, pressed: ring.light",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "closebutton.pressed.ring.dark": {
+      "value": "#C13F1D",
+      "use": "Knopf Schließen, pressed: ring.dark",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "closebutton.pressed.tl": {
+      "value": "#8F2E16",
+      "use": "Knopf Schließen, pressed: tl",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "closebutton.pressed.mid": {
+      "value": "#B8401F",
+      "use": "Knopf Schließen, pressed: mid – Mitte im Bild vom Zeichen überdeckt, aus Rand und Ecken gemittelt",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "closebutton.pressed.br": {
+      "value": "#CB4A24",
+      "use": "Knopf Schließen, pressed: br",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/*.svg – Mittelwerte von Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "window.inactive.base": {
+      "value": "#A8BCEB",
+      "use": "Mischfarbe für inaktive Fenster: Titel, Rahmen und Knöpfe werden zu 73 % hierzu gemischt (so wird #0050EE zu ≈ #7A9EEC wie titlebar.inactive)",
+      "status": "ungeprueft"
     }
   },
   "gradients": {
@@ -884,17 +1093,25 @@
   },
   "metrics": {
     "titlebar.height": {
-      "value": 30,
-      "unit": "px"
+      "value": 28,
+      "unit": "px",
+      "use": "Titelleiste gesamt: 1 px Kante + 3 px + 21 px Knopf + 3 px",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_window.scss (.title-bar height 21, padding 3, border-top 1)"
     },
     "window.radius.top": {
       "value": 8,
       "unit": "px",
-      "use": "oben abgerundet, unten eckig"
+      "use": "oben abgerundet, unten eckig",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_window.scss (border-top-left-radius 8, title-bar top-right 7)"
     },
     "window.border.width": {
-      "value": 4,
-      "unit": "px"
+      "value": 3,
+      "unit": "px",
+      "use": "Fensterrahmen links/rechts/unten",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_window.scss (.window box-shadow, 3 Lagen)"
     },
     "taskbar.height": {
       "value": 30,
@@ -913,6 +1130,20 @@
       "value": 480,
       "unit": "px",
       "use": "Popup, ca."
+    },
+    "titlebutton.size": {
+      "value": 21,
+      "unit": "px",
+      "use": "Knöpfe der Titelleiste, quadratisch",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_window.scss"
+    },
+    "titlebutton.spacing": {
+      "value": 2,
+      "unit": "px",
+      "use": "Abstand zwischen den Knöpfen",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_window.scss"
     }
   },
   "fonts": {

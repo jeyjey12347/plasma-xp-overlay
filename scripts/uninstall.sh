@@ -69,6 +69,7 @@ if [[ $keep_active -eq 0 && $quiet -eq 0 ]] && command -v kreadconfig6 >/dev/nul
     [[ "$(kreadconfig6 --file kdeglobals --group General --key ColorScheme 2>/dev/null)" == Luna* ]] && active+=("Farbschema")
     [[ "$(kreadconfig6 --file kcminputrc --group Mouse --key cursorTheme 2>/dev/null)" == luna-cursors ]] && active+=("Mauszeiger")
     [[ "$(kreadconfig6 --file plasmarc --group Theme --key name 2>/dev/null)" == luna-* ]] && active+=("Plasma-Stil")
+    [[ "$(kreadconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme 2>/dev/null)" == __aurorae__svg__Luna* ]] && active+=("Fensterdekoration")
     if [[ ${#active[@]} -gt 0 && $restore -eq 0 ]]; then
         echo "Hinweis: Aktiv sind noch: ${active[*]}. Ohne --restore bleibt die Einstellung stehen,"
         echo "Plasma fällt dann auf Standardwerte zurück. Empfohlen: $0 --restore"
