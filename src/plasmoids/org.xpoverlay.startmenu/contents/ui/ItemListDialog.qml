@@ -2,14 +2,17 @@
     SPDX-FileCopyrightText: 2013-2014 Eike Hein <hein@kde.org>
 
     SPDX-License-Identifier: GPL-2.0-or-later
+
+    XP-Overlay (Abzweig von plasma-desktop v6.8.4): weiße Fläche mit Rand wie ein XP-Menü; das Schließen regelt XpMenuWindow.qml.
 */
 pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Window
 
+import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.core as PlasmaCore
-import org.kde.plasma.plasmoid
 import org.kde.plasma.private.kicker as Kicker
 
 Kicker.SubMenu {
@@ -25,7 +28,8 @@ Kicker.SubMenu {
     signal interactionConcluded
 
     visible: false
-    backgroundHints: Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentPrefersOpaqueBackground ? PlasmaCore.Dialog.SolidBackground : PlasmaCore.Dialog.StandardBackground
+    backgroundHints: PlasmaCore.Dialog.NoBackground
+    onActiveChanged: kicker.menuFocusChanged()
     location: PlasmaCore.Types.Floating
     offset: 0 // slightly overlap submenu to match QtWidgets menu behavior
     LayoutMirroring.enabled: dialogMirrored
@@ -39,7 +43,21 @@ Kicker.SubMenu {
 
     mainItem: ItemListView {
         id: itemListView
-        height: implicitHeight
+
+        // XP: weiße Fläche mit 1 px Rand
+        topPadding: 3
+        bottomPadding: 3
+        leftPadding: 3 + (mirrored ? scrollBarWidth : 0)
+        rightPadding: 3 + (mirrored ? 0 : scrollBarWidth)
+        readonly property real scrollBarWidth: PlasmaComponents3.ScrollBar.vertical.visible ? PlasmaComponents3.ScrollBar.vertical.width : 0
+        background: Rectangle {
+            color: XpTheme.menuBackground
+            border.width: 1
+            border.color: XpTheme.menuBorder
+        }
+
+        // nicht höher als der Bildschirm; der Rest ist mit dem Mausrad erreichbar
+        height: itemDialog.Screen.height > 0 ? Math.min(implicitHeight, itemDialog.Screen.height) : implicitHeight
         width: Math.min(Math.max(Layout.minimumWidth, implicitWidth), Layout.maximumWidth)
 
         hoverEnabled: !hoverBlock.enabled

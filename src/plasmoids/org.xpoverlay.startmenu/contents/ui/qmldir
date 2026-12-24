@@ -3,16 +3,16 @@
 singleton ActionMenu 1.0 ActionMenu.qml
 CompactRepresentation 1.0 CompactRepresentation.qml
 ConfigGeneral 1.0 ConfigGeneral.qml
-DashboardRepresentation 1.0 DashboardRepresentation.qml
 HoverBlocker 1.0 HoverBlocker.qml
 ItemAbstractDelegate 1.0 ItemAbstractDelegate.qml
-ItemGridDelegate 1.0 ItemGridDelegate.qml
-ItemGridView 1.0 ItemGridView.qml
 ItemListDelegate 1.0 ItemListDelegate.qml
 ItemListDialog 1.0 ItemListDialog.qml
 ItemListView 1.0 ItemListView.qml
-ItemMultiGridView 1.0 ItemMultiGridView.qml
-MenuRepresentation 1.0 MenuRepresentation.qml
-RunnerResultsList 1.0 RunnerResultsList.qml
-SideBarItem 1.0 SideBarItem.qml
-SideBarSection 1.0 SideBarSection.qml
+KickerModel 1.0 KickerModel.qml
+XpFooterButton 1.0 XpFooterButton.qml
+XpLabel 1.0 XpLabel.qml
+XpMenu 1.0 XpMenu.qml
+XpMenuEntry 1.0 XpMenuEntry.qml
+XpMenuWindow 1.0 XpMenuWindow.qml
+XpSeparator 1.0 XpSeparator.qml
+singleton XpTheme 1.0 XpTheme.qml

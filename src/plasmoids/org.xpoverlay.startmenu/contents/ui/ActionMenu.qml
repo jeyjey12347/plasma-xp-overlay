@@ -18,7 +18,8 @@ QtObject {
     id: root
 
     property Item visualParent
-    property ItemAbstractDelegate delegate
+    // XP-Overlay: auch Zeilen des XP-Menüs (baseModel, index, interactionConcluded)
+    property var delegate
 
     // See tools.js for a list of possible members
     property var actionList

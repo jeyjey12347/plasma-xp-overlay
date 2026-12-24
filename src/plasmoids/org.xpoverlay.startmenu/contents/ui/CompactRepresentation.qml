@@ -8,7 +8,7 @@
     Statt des Symbols zeigt die Leiste den grünen Start-Knopf "widgets/xp-startbutton"
     aus dem aktiven Plasma-Stil, mit den Zuständen normal, hover und pressed (Menü offen).
     Ist der Stil kein Luna-Stil, erscheint wie bei Kicker das eingestellte Symbol.
-    Die Dashboard-Variante von Kicker entfällt.
+    Die Dashboard-Variante von Kicker entfällt; wie dort erzeugt der Knopf das Fenster.
 */
 
 pragma ComponentBehavior: Bound
@@ -24,8 +24,9 @@ import org.kde.plasma.plasmoid
 Item {
     id: root
 
-    // von main.qml gesetzt; hier ohne Dashboard nicht gebraucht
-    property Component dashWindowComponent
+    // von main.qml gesetzt: das Menüfenster, am Knopf ausgerichtet
+    property Component menuWindowComponent
+    property QtObject menuWindow: null
     property string toolTipSubText: ""
 
     readonly property bool vertical: Plasmoid.formFactor === PlasmaCore.Types.Vertical
@@ -37,7 +38,7 @@ Item {
     readonly property real ratio: xpButton && buttonImage.naturalSize.height > 0
         ? buttonImage.naturalSize.width / buttonImage.naturalSize.height : 1
 
-    readonly property string state_: kicker.expanded || mouseArea.pressed ? "pressed"
+    readonly property string state_: kicker.menuOpen || mouseArea.pressed ? "pressed"
                                    : (mouseArea.containsMouse || mouseArea.activeFocus ? "hover" : "normal")
 
     // Waagerecht: volle Leistenhöhe, Breite nach Seitenverhältnis.
@@ -67,8 +68,7 @@ Item {
         anchors.fill: parent
         visible: !root.xpButton
         active: mouseArea.containsMouse
-        source: Plasmoid.configuration.useCustomButtonImage && Plasmoid.configuration.customButtonImage.length !== 0
-            ? Plasmoid.configuration.customButtonImage : Plasmoid.configuration.icon
+        source: Plasmoid.configuration.icon
         roundToIconSize: true
     }
 
@@ -77,7 +77,7 @@ Item {
 
         anchors.fill: parent
 
-        property bool wasExpanded: false
+        property bool wasOpen: false
 
         activeFocusOnTab: true
         hoverEnabled: true
@@ -92,11 +92,17 @@ Item {
         Accessible.role: Accessible.Button
 
         onPressed: mouse => {
-            wasExpanded = kicker.expanded
+            wasOpen = kicker.menuOpen
         }
 
         onClicked: mouse => {
-            kicker.expanded = !wasExpanded;
+            kicker.menuOpen = !wasOpen;
+        }
+    }
+
+    Component.onCompleted: {
+        if (menuWindowComponent) {
+            menuWindow = menuWindowComponent.createObject(root, { visualParent: root });
         }
     }
 }

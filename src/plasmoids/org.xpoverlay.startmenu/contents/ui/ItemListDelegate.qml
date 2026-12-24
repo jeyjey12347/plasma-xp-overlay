@@ -2,6 +2,8 @@
     SPDX-FileCopyrightText: 2013-2015 Eike Hein <hein@kde.org>
 
     SPDX-License-Identifier: GPL-2.0-or-later
+
+    XP-Overlay (Abzweig von plasma-desktop v6.8.4): XP-Maße und -Farben, eigener Untermenü-Pfeil.
 */
 pragma ComponentBehavior: Bound
 
@@ -9,7 +11,6 @@ import QtQuick
 import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
-import org.kde.ksvg as KSvg
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.private.kicker as Kicker
 import org.kde.plasma.core as PlasmaCore
@@ -23,7 +24,14 @@ ItemAbstractDelegate {
     property bool showDescriptionInTooltip: false
     property alias containsMouse: toolTipArea.containsMouse
 
-    readonly property bool iconAndLabelsShouldlookSelected: pressed && !hasChildren
+    readonly property bool iconAndLabelsShouldlookSelected: ListView.isCurrentItem
+
+    // XP: Zeilen rund 20 px hoch, Symbol 16 px
+    topPadding: isSeparator ? 1 : 2
+    bottomPadding: topPadding
+    leftPadding: 4
+    rightPadding: 4
+    background: null
 
     width: ListView.view.width
     height: implicitHeight
@@ -82,7 +90,7 @@ ItemAbstractDelegate {
             textFormat: Text.PlainText
             wrapMode: Text.NoWrap
             elide: Text.ElideRight
-            color: root.iconAndLabelsShouldlookSelected ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
+            color: root.iconAndLabelsShouldlookSelected ? XpTheme.highlightText : XpTheme.leftText
 
             text: root.model.display ?? ""
         }
@@ -100,20 +108,17 @@ ItemAbstractDelegate {
             }
         }
 
-        Kirigami.Icon {
+        Image {
             id: arrow
 
             Layout.alignment: Qt.AlignVCenter
-
-            implicitWidth: visible ? Kirigami.Units.iconSizes.small : 0
-            implicitHeight: implicitWidth
-
+            Layout.rightMargin: 4
+            Layout.preferredWidth: 4
+            Layout.preferredHeight: 7
             visible: root.hasChildren && !root.isSeparator
-            opacity: (root.ListView.view.currentIndex === root.index) ? 1.0 : 0.4
-            selected: root.iconAndLabelsShouldlookSelected
-            source: root.dialogDefaultRight
-                ? "go-next-symbolic"
-                : "go-next-rtl-symbolic"
+            mirror: !root.dialogDefaultRight
+            source: root.iconAndLabelsShouldlookSelected ? "../images/arrow-selected.svg" : "../images/arrow.svg"
+            sourceSize: Qt.size(16, 28)
         }
 
         Loader {
@@ -153,11 +158,10 @@ ItemAbstractDelegate {
     Component {
         id: separatorComponent
 
-        KSvg.SvgItem {
+        Rectangle {
             width: parent.width
-
-            imagePath: "widgets/line"
-            elementId: "horizontal-line"
+            height: 1
+            color: XpTheme.menuBorder
         }
     }
 

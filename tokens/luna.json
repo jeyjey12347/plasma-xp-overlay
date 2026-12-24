@@ -79,6 +79,65 @@
       "status": "gemessen",
       "quelle": "Referenzbilder des Nutzers (XP, 800×600, verkleinert auf 515×388), Median über Spalten, siehe DECISIONS 2026-12-22"
     },
+    "startmenu.left.text": {
+      "value": "#000000",
+      "use": "Text links",
+      "status": "ungeprueft"
+    },
+    "startmenu.left.subtext": {
+      "value": "#808080",
+      "use": "zweite Zeile bei Internet und E-Mail (dunkelster Wert im Bild)",
+      "status": "gemessen",
+      "quelle": "Referenzbild 1 des Nutzers (XP, 800×600, verkleinert auf 515×388), siehe DECISIONS „Phase 5“"
+    },
+    "startmenu.right.text": {
+      "value": "#0A246A",
+      "use": "Text rechts, dunkelblau",
+      "status": "ungeprueft"
+    },
+    "startmenu.left.separator": {
+      "value": "#BEBEBE",
+      "use": "Trennlinie links, zur Mitte hin am dunkelsten (1 px, aus 3 verwischten Zeilen aufsummiert)",
+      "status": "gemessen",
+      "quelle": "Referenzbild 1 des Nutzers (XP, 800×600, verkleinert auf 515×388), siehe DECISIONS „Phase 5“"
+    },
+    "startmenu.right.separator": {
+      "value": "#AFC4E0",
+      "use": "Trennlinie rechts, Enden auslaufend",
+      "status": "gemessen",
+      "quelle": "Referenzbild 1 des Nutzers (XP, 800×600, verkleinert auf 515×388), siehe DECISIONS „Phase 5“"
+    },
+    "startmenu.divider": {
+      "value": "#BECCD6",
+      "use": "senkrechte Linie zwischen den Spalten",
+      "status": "gemessen",
+      "quelle": "Referenzbild 1 des Nutzers (XP, 800×600, verkleinert auf 515×388), siehe DECISIONS „Phase 5“"
+    },
+    "startmenu.accent": {
+      "value": "#DA8B45",
+      "use": "orange Linie unter dem Kopf, läuft zu beiden Seiten aus; im Bild mit Weiß und Blau verwischt",
+      "status": "ungeprueft"
+    },
+    "startmenu.border": {
+      "value": "#3A5096",
+      "use": "Außenkante links und rechts; im Bild mit dem Hintergrund verwischt",
+      "status": "ungeprueft"
+    },
+    "startmenu.border.light": {
+      "value": "#7C9ADB",
+      "use": "innere Randlinie rechts",
+      "status": "ungeprueft"
+    },
+    "startmenu.header.text": {
+      "value": "#FFFFFF",
+      "use": "Benutzername, Abmelden, Ausschalten",
+      "status": "ungeprueft"
+    },
+    "startmenu.header.shadow": {
+      "value": "#1A3F87",
+      "use": "Schatten hinter dem Benutzernamen",
+      "status": "ungeprueft"
+    },
     "link.text": {
       "value": "#0000FF",
       "use": "Links",
@@ -1358,7 +1417,7 @@
       "direction": "vertical",
       "status": "gemessen",
       "quelle": "Referenzbilder des Nutzers (XP, 800×600, verkleinert auf 515×388), Median über Spalten, siehe DECISIONS 2026-12-22",
-      "use": "Kopf des Startmenüs (Benutzerbild und Name), etwa 64 px hoch; für Phase 5",
+      "use": "Kopf des Startmenüs (Benutzerbild und Name), etwa 64 px hoch",
       "stops": [
         {
           "offset": 0.0,
@@ -1418,7 +1477,7 @@
       "direction": "vertical",
       "status": "gemessen",
       "quelle": "Referenzbilder des Nutzers (XP, 800×600, verkleinert auf 515×388), Median über Spalten, siehe DECISIONS 2026-12-22",
-      "use": "Fuß des Startmenüs (Abmelden, Ausschalten), etwa 37 px hoch; für Phase 5",
+      "use": "Fuß des Startmenüs (Abmelden, Ausschalten), etwa 37 px hoch",
       "stops": [
         {
           "offset": 0.0,
@@ -1612,12 +1671,44 @@
     "startmenu.width": {
       "value": 380,
       "unit": "px",
-      "use": "Popup, ca."
+      "use": "Mindestbreite; längere Texte (deutsche Namen) machen das Menü breiter, wie im deutschen XP",
+      "status": "gemessen",
+      "quelle": "Referenzbild 1 des Nutzers (XP, 800×600, verkleinert auf 515×388), siehe DECISIONS „Phase 5“"
     },
-    "startmenu.height": {
-      "value": 480,
+    "startmenu.header.height": {
+      "value": 64,
       "unit": "px",
-      "use": "Popup, ca."
+      "use": "Kopf",
+      "status": "gemessen",
+      "quelle": "Referenzbild 1 des Nutzers (XP, 800×600, verkleinert auf 515×388), siehe DECISIONS „Phase 5“"
+    },
+    "startmenu.footer.height": {
+      "value": 41,
+      "unit": "px",
+      "use": "Fuß",
+      "status": "gemessen",
+      "quelle": "Referenzbild 1 des Nutzers (XP, 800×600, verkleinert auf 515×388), siehe DECISIONS „Phase 5“"
+    },
+    "startmenu.left.row": {
+      "value": 40,
+      "unit": "px",
+      "use": "Zeile links, Symbol 32 px",
+      "status": "gemessen",
+      "quelle": "Referenzbild 1 des Nutzers (XP, 800×600, verkleinert auf 515×388), siehe DECISIONS „Phase 5“"
+    },
+    "startmenu.right.row": {
+      "value": 32,
+      "unit": "px",
+      "use": "Zeile rechts, Symbol 24 px",
+      "status": "gemessen",
+      "quelle": "Referenzbild 1 des Nutzers (XP, 800×600, verkleinert auf 515×388), siehe DECISIONS „Phase 5“"
+    },
+    "startmenu.picture": {
+      "value": 48,
+      "unit": "px",
+      "use": "Benutzerbild ohne Rahmen",
+      "status": "gemessen",
+      "quelle": "Referenzbild 1 des Nutzers (XP, 800×600, verkleinert auf 515×388), siehe DECISIONS „Phase 5“"
     },
     "titlebutton.size": {
       "value": 21,

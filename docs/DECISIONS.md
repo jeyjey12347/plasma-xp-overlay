@@ -2,6 +2,44 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Phase 5 – Zweispaltiges Startmenü – 2026-12-24
+
+Freigegeben vom Nutzer („ja ok dann mach weiter“), vorgezogen vor Firefox (4b) und Symbole (6).
+
+### Aufbau
+
+- **Eigenes Fenster statt Plasmas Popup.** Plasmas normales Widget-Popup bringt Rahmen, Innenabstand und Trennlinie mit, die nicht zu XP passen und sich nicht abschalten lassen. Das Menü ist deshalb ein `PlasmaCore.Dialog` ohne Hintergrund (`XpMenuWindow.qml`). Kicker geht für sein Vollbild-„Dashboard“ denselben Weg: Der Start-Knopf ist die „volle“ Darstellung und öffnet das Fenster selbst. Ob das Menü offen ist, steht in `kicker.menuOpen`, nicht mehr in `expanded`.
+- **Daten von Kicker, Aussehen von uns.** `KickerModel.qml` ist die einzige Datei neben `main.qml`, die Kickers private Modelle kennt (wie im Plan verlangt). Bricht ein Plasma-Update die Schnittstelle, ist dort die Stelle zum Anpassen.
+- **Farben und Symbole** erzeugt `tools/make-startmenu.py` aus den Tokens. Das Menü hängt damit nicht am aktiven Plasma-Stil. Schlüssel, Ein/Aus-Zeichen, grüner Pfeil und Benutzerbild (Margerite) sind eigene Zeichnungen.
+- Untermenüs („Alle Programme“, zuletzt verwendete Dokumente) nutzen Kickers Listen weiter, aber weiß mit Rand und blauer Markierung.
+- Entfernt, weil nicht mehr benutzt: acht QML-Dateien aus Kicker (Dashboard, Raster, altes Menü, Seitenleiste).
+
+### Maße
+
+Gemessen am XP-Bild des Nutzers (verkleinert, auf 800×600 zurückgerechnet, Genauigkeit etwa ±1 px): Menü 380 × 478, Kopf 64, Fuß 41, Zeilen links 40 mit Symbol 32, rechts 32 mit Symbol 24, Spaltengrenze bei 190. Unser Menü ist 480 px hoch und mindestens 380 px breit; mit deutschen Texten wird die rechte Spalte breiter (425 px insgesamt), damit „Zuletzt verwendete Dokumente“ hineinpasst. Textfarbe rechts, Orange der Linie und Außenkanten sind im Bild verwischt und deshalb Schätzwerte (Status `ungeprueft`).
+
+### Inhalt
+
+- Links: **Internet** = Standard-Browser, **E-Mail** = erstes installiertes Programm einer Liste (Thunderbird, Betterbird, KMail, Evolution, Geary). Plasma bietet keinen direkten Zugriff auf das Standard-Mailprogramm; die Liste steht in der Einstellung `mailApps`. Darunter angeheftete Programme („Zu Favoriten hinzufügen“ im Kontextmenü), dann die sechs meistbenutzten. Solange noch wenig benutzt wurde, füllen Standardprogramme auf, wie bei einem frischen XP.
+- Rechts die Namen des deutschen XP. **Suchen** startet KFind, sonst KRunner; **Hilfe** das Hilfezentrum, sonst „Willkommen“; **Drucker** entfällt ohne Druckermodul. „Netzwerkumgebung“ und „Verbinden mit“ fehlen: Im gemessenen Bild kommen sie nicht vor.
+- **Abmelden** und **Computer ausschalten** öffnen Plasmas Rückfrage; Neustart, Standby, Sperren und Benutzerwechsel stehen im Kontextmenü der beiden Knöpfe.
+- Zusätzlich zu XP: Tippen startet sofort die Suche. Abgewogen gegen „genau wie XP“: ohne Tippen ist davon nichts zu sehen.
+
+### Fettschrift
+
+Die Fettschrift des Tahoma-Nachbaus ist kaum dicker als die normale (siehe Phase 3). Im Menü wird fetter Text deshalb zweimal gezeichnet, 0,8 px versetzt (`XpLabel.qml`). „My Recent Documents“ ist damit 123 px breit, im XP-Bild rund 126 px. Benutzername: Fira Sans Medium statt Franklin Gothic (proprietär).
+
+### Grenzen
+
+- Die Symbole sind bis Phase 6 die des eingestellten Themes (Breeze).
+- Lange Programmlisten rollen; XP öffnete eine zweite Spalte.
+- Programme lassen sich aus den Untermenüs ziehen, aus der linken Spalte nicht.
+- Eigene Texte gibt es auf Deutsch und Englisch; die Kontextmenüs kommen aus Kickers Übersetzung.
+
+### Geprüft und offen
+
+Hier läuft kein Plasma. `tests/test-startmenu.py` führt die echten QML-Dateien mit Qt 6.12.1 (Version des Zielrechners) und nachgebildeten Plasma-Modulen aus: Öffnen/Schließen, Tastatur, Maus, Untermenüs, Kontextmenü, Suche, Pixel. Nicht damit prüfbar und am echten System zu prüfen: Lage direkt über der Leiste, Fokuswechsel durch KWin (öffnet und schließt das Menü zuverlässig?), Meta-Taste, echte Programmlisten, Leiste am oberen oder seitlichen Rand.
+
 ## Phase 4a – GTK-Programme – 2026-12-24
 
 **Technik: GTK-Theme `Luna`** (`tools/make-gtk.py` → `src/gtk/Luna/`), installiert nach `~/.local/share/themes/Luna/`, für GTK 3 und GTK 4. Grundlage ist das in GTK eingebaute Theme; es wird per `@import` zur Laufzeit aus der GTK-Bibliothek geladen, nicht kopiert (GTK 3: `Adwaita/gtk-contained.css`, GTK 4: `Default/Default-light.css`; dessen Quelle gibt es laut GTK-Quelltext auch in 4.18, 4.20, 4.22 und im Hauptzweig). Verworfen: ein Theme ganz ohne Grundlage (jedes vergessene Bedienelement wäre unsichtbar).

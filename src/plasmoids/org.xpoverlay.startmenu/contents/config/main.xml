@@ -10,14 +10,6 @@
       <label>The name of the icon to use for the compact representation (e.g. on a small panel).</label>
       <default>start-here-kde-symbolic</default>
     </entry>
-    <entry name="useCustomButtonImage" type="Bool">
-      <label>Whether to use a custom image instead of an icon in the compact representation (e.g. on a small panel).</label>
-      <default>false</default>
-    </entry>
-    <entry name="customButtonImage" type="Url">
-      <label>The URL of the custom image to use instead of an icon in the compact representation (e.g. on a small panel).</label>
-      <default></default>
-    </entry>
 
     <entry name="appNameFormat" type="Int">
       <label>The format used in the display of application names: 0 = NameOnly, 1 = GenericNameOnly, 2 = NameAndGenericName, 3 = GenericNameAndName</label>
@@ -32,39 +24,34 @@
       <default>false</default>
     </entry>
 
-    <entry name="recentOrdering" type="Int">
-      <label>How should the previously used apps/docs be ordered: 0 = RecentFirst, 1 = PopularFirst</label>
-      <default>0</default>
-    </entry>
     <entry name="favoriteApps" type="StringList">
       <label>List of general favorites. Supported values are menu id's (usually .desktop file names), special URLs that expand into default applications (e.g. preferred://browser), document URLs and KPeople contact URIs.</label>
-      <default>preferred://browser,org.kde.kontact.desktop,systemsettings.desktop,org.kde.dolphin.desktop,org.kde.discover</default>
+      <default></default>
     </entry>
-    <entry name="favoriteSystemActions" type="StringList">
-      <label>List of system action favorites.</label>
-      <default>logout,reboot,shutdown</default>
+    <!-- XP-Overlay -->
+    <entry name="showInternet" type="Bool">
+      <label>Whether to show the default browser as "Internet" at the top of the left column.</label>
+      <default>true</default>
+    </entry>
+    <entry name="showEmail" type="Bool">
+      <label>Whether to show the mail program as "E-mail" at the top of the left column.</label>
+      <default>true</default>
+    </entry>
+    <entry name="mailApps" type="StringList">
+      <label>Desktop files of mail programs; the first installed one is used.</label>
+      <default>org.mozilla.Thunderbird.desktop,thunderbird.desktop,net.thunderbird.Thunderbird.desktop,betterbird.desktop,eu.betterbird.Betterbird.desktop,org.kde.kmail2.desktop,org.gnome.Evolution.desktop,org.gnome.Geary.desktop</default>
+    </entry>
+    <entry name="frequentCount" type="Int">
+      <label>Number of frequently used programs in the left column.</label>
+      <default>6</default>
+      <min>0</min>
+      <max>15</max>
     </entry>
     <entry name="favoritesPortedToKAstats" type="Bool">
       <label>Are the favorites ported to use KActivitiesStats to allow per-activity favorites</label>
       <default>false</default>
     </entry>
-    <entry name="hiddenApplications" type="StringList">
-      <label>List of menu id's (usually .desktop file names) of apps that should not be shown in the menu.</label>
-      <default></default>
-    </entry>
 
-    <entry name="showRecentApps" type="Bool">
-      <label>Whether to show the "Recent Applications" category.</label>
-      <default>true</default>
-    </entry>
-    <entry name="showRecentDocs" type="Bool">
-      <label>Whether to show the "Recent Files" category.</label>
-      <default>true</default>
-    </entry>
-    <entry name="showRecentFolders" type="Bool">
-      <label>Whether to show the "Recent Places" category.</label>
-      <default>false</default>
-    </entry>
 
     <entry name="useExtraRunners" type="Bool">
       <label>Whether to use additional KRunner plugins to produce results in the search.</label>
@@ -74,27 +61,11 @@
       <label>The plugin id's of additional KRunner plugins to use. Only used if useExtraRunners is true.</label>
       <default>krunner_shell,krunner_bookmarksrunner,baloosearch,locations</default>
     </entry>
-    <entry name="alignResultsToBottom" type="Bool">
-      <label>Whether to align search results to the bottom of the menu representation (e.g. panel popup) instead of the top.</label>
-      <default>true</default>
-    </entry>
-    <entry name="showIconsRootLevel" type="Bool">
-      <label>Whether to show icons on the root level of the menu.</label>
-      <default>false</default>
-    </entry>
     <entry name="highlightNewlyInstalledApps" type="Bool">
       <label>Whether to highlight newly-installed applications</label>
       <default>true</default>
     </entry>
 
-    <entry name="forceDarkMode" type="Bool">
-      <label>Whether to force dark mode for the Dashboard.</label>
-      <default>true</default>
-    </entry>
-    <entry name="favoritesColumns" type="Int">
-      <label>The amount of columns in the Favorites Dashboard grid.</label>
-      <default>3</default>
-    </entry>
 
   </group>
 </kcfg>

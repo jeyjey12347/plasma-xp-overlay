@@ -2,6 +2,9 @@
     SPDX-FileCopyrightText: 2013-2014 Eike Hein <hein@kde.org>
 
     SPDX-License-Identifier: GPL-2.0-or-later
+
+    XP-Overlay (Abzweig von plasma-desktop v6.8.4): blaue Markierung, schmalere Mindestbreite, kicker.menuOpen statt
+    kicker.expanded, Absicherung für den Fall ohne ausgewählte Zeile.
 */
 pragma ComponentBehavior: Bound
 
@@ -10,7 +13,6 @@ import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents3
-import org.kde.plasma.extras as PlasmaExtras
 import org.kde.plasma.private.kicker as Kicker
 
 PlasmaComponents3.ScrollView {
@@ -42,8 +44,8 @@ PlasmaComponents3.ScrollView {
     implicitWidth: listView.implicitWidth + leftPadding + rightPadding
     implicitHeight: listView.contentHeight + topPadding + bottomPadding
 
-    Layout.minimumWidth: Kirigami.Units.gridUnit * 14
-    Layout.maximumWidth: Math.round(Layout.minimumWidth * 1.5)
+    Layout.minimumWidth: Kirigami.Units.gridUnit * 8
+    Layout.maximumWidth: Kirigami.Units.gridUnit * 21
     Layout.maximumHeight: contentHeight
 
     PlasmaComponents3.ScrollBar.horizontal.policy: PlasmaComponents3.ScrollBar.AlwaysOff
@@ -53,7 +55,7 @@ PlasmaComponents3.ScrollView {
     }
 
     function subMenuForCurrentItem() {
-        if (!kicker.expanded || !itemList.model || itemList.currentIndex === -1 || ActionMenu.opened) {
+        if (!kicker.menuOpen || !itemList.model || itemList.currentIndex === -1 || ActionMenu.opened) {
             return;
         }
         if (itemList && !(itemList.currentItem as ItemListDelegate).hasChildren) {
@@ -84,6 +86,14 @@ PlasmaComponents3.ScrollView {
         }
     }
 
+    // XP-Overlay: tieferes Untermenü zu, Tastatur zurück in dieses (sonst hielte
+    // XpMenuWindow.qml das Menü für verlassen und schlösse es)
+    onChildDialogChanged: {
+        if (!childDialog && kicker.menuOpen) {
+            dialog?.requestActivate();
+        }
+    }
+
     Keys.priority: Keys.AfterItem
     Keys.forwardTo: [itemList.mainSearchField]
 
@@ -95,7 +105,7 @@ PlasmaComponents3.ScrollView {
         Qt.callLater( () =>{
             if (ActionMenu.opened) {
                 return
-            } else if (hovered || (listView.currentItem as ItemListDelegate).dragActive || (listView.currentItem as ItemListDelegate).containsMouse) {
+            } else if (hovered || (listView.currentItem as ItemListDelegate)?.dragActive || (listView.currentItem as ItemListDelegate)?.containsMouse) {
                 resetIndexTimer.stop();
             } else {
                 resetIndexTimer.start();
@@ -113,7 +123,9 @@ PlasmaComponents3.ScrollView {
         anchors {
             top: parent.top
             left: parent.left
-            leftMargin: itemList.innerLeftMargin
+            // XP-Overlay: die Anker übergehen den Innenabstand, deshalb hier für den Rand
+            topMargin: itemList.topPadding
+            leftMargin: (itemList.mirrored ? itemList.rightPadding : itemList.leftPadding) + itemList.innerLeftMargin
         }
 
         property int maxDelegateImplicitWidth: 0 // used to set implicitWidth
@@ -167,11 +179,10 @@ PlasmaComponents3.ScrollView {
             }
         }
 
-        highlight: PlasmaExtras.Highlight {
+        highlight: Rectangle {
+            color: XpTheme.highlight
             anchors.left: listView.contentItem.left
             visible: !(listView.currentItem as ItemListDelegate)?.isSeparator
-            pressed: !!((listView.currentItem as ItemListDelegate)?.iconAndLabelsShouldlookSelected)
-            active: !!(listView.currentItem as ItemListDelegate)?.hovered
         }
 
         highlightMoveDuration: 0
@@ -187,7 +198,7 @@ PlasmaComponents3.ScrollView {
         onCurrentIndexChanged: {
             if (currentIndex === itemList.childDialog?.index) {
                 return;
-            } else if (currentIndex === -1  || !(currentItem as ItemListDelegate)?.hasChildren || !kicker.expanded) {
+            } else if (currentIndex === -1  || !(currentItem as ItemListDelegate)?.hasChildren || !kicker.menuOpen) {
                 dialogSpawnTimer.stop();
                 itemList.clearChildDialog();
             } else if (itemList.childDialog) {

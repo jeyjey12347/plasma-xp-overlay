@@ -7,7 +7,7 @@ Jede übernommene Datei oder jeder abgeleitete Code wird hier eingetragen, **bev
 | Farbwerte, Verlaufsstopps und Maße als Referenz (nur Zahlen, keine Dateien übernommen; die Knopfbilder `themes/XP/icon/*.svg` nur ausgemessen, nicht nachgezeichnet) | XP.css 0.2.6 von Adam Hammad und Jordan Scales (npm `xp.css`, github.com/botoxparty/XP.css), `themes/XP/` | MIT | `tokens/luna.json` (Status `abgeglichen`) | 2026-12-21, Knöpfe/Rahmen 2026-12-22, Bedienelemente 2026-12-24 |
 | Lizenztexte GPL-2.0-or-later, CC-BY-SA-4.0 | SPDX License List Data (github.com/spdx/license-list-data) | jeweilige Lizenztexte | `LICENSES/` | 2026-12-21 |
 | Leiste `org.xpoverlay.panel` (Abzweig, Änderungen mit `XP-Overlay:` markiert) | plasma-desktop v6.8.4, `containments/panel/` – Marco Martin, Niccolò Venerandi, ivan tkachenko u. a. (KDE) | GPL-2.0-or-later; `LayoutManager.js` LGPL-2.0-or-later (laut Dateiköpfen) | `src/plasmoids/org.xpoverlay.panel/` | 2026-12-22 |
-| Startmenü `org.xpoverlay.startmenu` (Abzweig von Kicker; eigener Start-Knopf in `CompactRepresentation.qml`) | plasma-desktop v6.8.4, `applets/kicker/` – Eike Hein, Aurélien Gâteau, ivan tkachenko u. a. (KDE) | GPL-2.0-or-later (laut Dateiköpfen) | `src/plasmoids/org.xpoverlay.startmenu/` | 2026-12-22 |
+| Startmenü `org.xpoverlay.startmenu` (Abzweig von Kicker; eigener Start-Knopf in `CompactRepresentation.qml`, eigenes Menü in `Xp*.qml` und `KickerModel.qml`) | plasma-desktop v6.8.4, `applets/kicker/` – Eike Hein, Aurélien Gâteau, ivan tkachenko u. a. (KDE) | GPL-2.0-or-later (laut Dateiköpfen) | `src/plasmoids/org.xpoverlay.startmenu/` | 2026-12-22 |
 | Umrisse des Schriftzugs „start“ (5 Buchstaben, geschert) | DejaVu Sans Bold (DejaVu-Projekt, auf Basis von Bitstream Vera) | Bitstream Vera (`LICENSES/Bitstream-Vera.txt`); keine Schriftdatei mitgeliefert | `src/glyphs/start.json`, `widgets/xp-startbutton.svg` | 2026-12-22 |
 | Schrift „Tahoma“-Nachbau (`tahoma.ttf`, `tahomabd.ttf`) | Wine-Projekt (fonts/tahoma.sfd, tahomabd.sfd), gebaut im Debian/Ubuntu-Paket `fonts-wine` 9.0~repack-4build3 | LGPL-2.1-or-later (`LICENSES/LGPL-2.1-or-later.txt`); Quellen: Wine-Quelltext, Ordner `fonts/` | `src/fonts/wine-tahoma/` | 2026-12-22 |
 | Lizenztext LGPL-2.1 | Debian `/usr/share/common-licenses/LGPL-2.1` (FSF) | Lizenztext | `LICENSES/LGPL-2.1-or-later.txt` | 2026-12-22 |
@@ -26,6 +26,10 @@ Jede übernommene Datei oder jeder abgeleitete Code wird hier eingetragen, **bev
 | Fensterdekoration „Luna Blau“ (eigene Zeichnungen: Rahmen, Titelleiste, vier Knöpfe) | `tools/make-aurorae.py`, `src/aurorae/LunaBlue/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
 | Kvantum-Theme „Luna“ (eigene Zeichnungen aller Qt-Bedienelemente) | `tools/make-kvantum.py`, `src/kvantum/Luna/` | CC-BY-SA-4.0 (Grafik und Konfiguration), Generator GPL-2.0-or-later |
 | GTK-Theme „Luna“ (eigene Zeichnungen, eigenes CSS) | `tools/make-gtk.py`, `src/gtk/Luna/` | CC-BY-SA-4.0 (Grafik und CSS), Generator GPL-2.0-or-later |
+| Startmenü-Symbole und Farben (eigene Zeichnungen: Schlüssel, Ein/Aus-Zeichen, Pfeile, Margerite als Benutzerbild) | `tools/make-startmenu.py`, `src/plasmoids/org.xpoverlay.startmenu/contents/images/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
+| Nachbildungen der Plasma-Module für Tests | `tests/plasma_mocks.py`, `tests/mocks/` | GPL-2.0-or-later |
+
+Die Vorschaubilder `tests/screenshots/phase5/*.png` zeigen Programmsymbole aus KDEs breeze-icons (LGPL-3.0-or-later); die Dateien selbst sind nicht im Repo.
 
 Element-Namen und Verhalten des Plasma-Stils und der Skript-API wurden im Quelltext von KDE Plasma 6.8.4 nachgelesen (libplasma, ksvg, plasma-desktop, plasma-workspace, kdeplasma-addons; GPL/LGPL). Außer den beiden oben genannten Abzweigen wurden daraus nur Namen und Regeln übernommen, kein Code und keine Grafik.
 

@@ -14,6 +14,7 @@ Nie zuerst im echten Profil. Erst im zweiten Benutzerkonto oder in einer VM, dan
 | Mauszeiger | `python3 tests/test-cursors.py` | Xcursor-Dateien (Größen, Hotspots, Frames), SVG-Zeiger (`metadata.json`), Aliase; mit PySide6 zusätzlich Qt-SVG-Prüfung |
 | Plasma-Style | `python3 tests/test-plasma-style.py` | aktuell gegenüber den Tokens, alle von Plasma 6.8.4 angefragten Rahmen-Elemente, passende Teilgrößen, keine Qt-untauglichen SVG-Funktionen, Kontraste (Taskleiste, Task-Knöpfe, Popups); mit PySide6 zusätzlich Qt-SVG-Prüfung (`QT_PYTHON=<python mit PySide6>`) |
 | Eigene Widgets | `python3 tests/test-plasmoids.py` | XP-Taskleiste und XP-Startmenü: Paketaufbau, Lizenzköpfe der KDE-Abzweige, `qmldir` mit Singleton, Texte aus Kickers Übersetzungskatalog, angeforderte SVG-Elemente vorhanden; mit `qmllint` (`QMLLINT=…`, z. B. `pyside6-qmllint`) zusätzlich QML-Syntax |
+| Startmenü | `python3 tests/test-startmenu.py` | führt das echte Menü mit nachgebildeten Plasma-Modulen aus (braucht PySide6, sonst `QT_PYTHON=…`): Inhalt beider Spalten, Öffnen/Schließen, Tastatur, Maus, Untermenüs, Kontextmenü, Suche, Einstellungen, fehlende Programme, Farben; `--preview DATEI.png` zeichnet es. Startet nichts und beendet keine Sitzung |
 | Taskleisten-Layout | `./tests/test-layout.sh` | Plasma-Skript mit nachgebauter Skript-API (braucht `node`): Reihenfolge, 30 px, deckend, Schnellstart-Pfade, belegter Rand, `--replace`; `apply-layout.sh` mit `qdbus6`-Platzhalter: Probelauf ändert nichts, Sicherung vorher |
 | Fensterdekoration | `python3 tests/test-aurorae.py` | aktuell gegenüber den Tokens, `metadata.desktop`, nur Schlüssel, die Aurorae 6.8.4 liest, Titelhöhe/Rahmen/Knöpfe = Tokens, alle Rahmen- und Knopf-Elemente, keine 1-px-Streifen in gestreckten Teilen, unterer Teil hält 4 px aus, Kontrast des Titels; mit PySide6 zusätzlich Qt-SVG-Prüfung und Pixelprüfung der Knöpfe (weißer Rand, weißes Zeichen, Zustände verschieden, Schließen rot) |
 | Qt-Stil (Kvantum) | `python3 tests/test-kvantum.py` | aktuell gegenüber den Tokens, nur Sektionen und Schlüssel, die Kvantum 1.1.9 liest, jede Sektion selbst festgelegt, jedes angefragte Element vorhanden (sonst nimmt Kvantum die dunkle Standardgrafik), Palette = Farbschema LunaBlue, Kontraste; mit PySide6 zusätzlich Qt-SVG-Prüfung und Pixelprüfung (Knopfrand, oranger Hover, grünes Häkchen, Bildlaufknopf, Reiter, Menü, Tooltip) |
@@ -120,6 +121,23 @@ Vorschau dazu: `tests/screenshots/phase4/` – mit echtem Kvantum 1.1.9 gezeichn
 5. Zurück: `./scripts/restore-config.sh <Sicherung>`; danach steht dort wieder das vorherige Theme.
 
 Nicht betroffen: libadwaita-Programme (siehe `docs/DECISIONS.md`).
+
+## Phase 5 – Abnahme im Testbenutzer `xptest` (Startmenü)
+
+1. `git pull`, dann `./tests/test-install.sh` → „0 fehlgeschlagen“.
+2. `./scripts/install.sh --apply`. Fehlt der grüne Start-Knopf noch: `./scripts/apply-layout.sh --apply --replace`.
+3. Ab- und wieder anmelden (Plasma lädt geänderte Widgets erst beim Neustart).
+4. Prüfen:
+   - Klick auf „start“ und Meta-Taste öffnen das Menü; es steht unten links direkt auf der Taskleiste, ohne Lücke und ohne zusätzlichen Rahmen.
+   - Es schließt bei erneutem Klick auf „start“, bei Klick daneben und mit Escape, bleibt aber offen, wenn die Maus in ein Untermenü fährt.
+   - „Alle Programme“ klappt nach rechts auf, tiefere Ebenen auch; „Zuletzt verwendete Dokumente“ zeigt Dateien.
+   - Jede Zeile rechts öffnet das Richtige. „Abmelden“ und „Computer ausschalten“ zeigen erst Plasmas Rückfrage (dort abbrechen).
+   - Rechtsklick auf ein Programm: Kontextmenü; „Zu Favoriten hinzufügen“ heftet es oben an.
+   - Tippen sucht, Eingabe startet den ersten Treffer.
+5. Screenshots: `spectacle -b -n -d 4000 -o tests/screenshots/phase5/plasma-startmenue.png` (4 Sekunden Zeit, das Menü zu öffnen), dazu eines mit „Alle Programme“.
+6. Zurück: `./scripts/restore-config.sh <Sicherung>`.
+
+Gezeichnete Vorschau dazu: `tests/screenshots/phase5/`.
 
 ## Testmatrix (ab Phase 1)
 

@@ -131,6 +131,23 @@ def main():
             ok(dom == "plasma_applet_org.kde.plasma.kicker", f"{f.relative_to(ROOT)}: Katalog {dom}")
     ok((ui / "code/tools.js").is_file(), "Startmenü: code/tools.js vorhanden")
 
+    # Farben und Symbole des Menüs stammen aus den Tokens
+    r = subprocess.run([sys.executable, str(ROOT / "tools/make-startmenu.py"), "--check"], capture_output=True, text=True)
+    ok(r.returncode == 0, "Startmenü: XpTheme.qml und Symbole aktuell\n" + r.stdout + r.stderr)
+    ok(re.search(r"^singleton XpTheme 1\.0 XpTheme\.qml$", qmldir, re.M) is not None, "Startmenü: XpTheme ist Singleton")
+    source = "".join(f.read_text(encoding="utf-8") for f in ui.glob("*.qml"))
+    images = {f.name for f in (menu / "contents/images").iterdir()}
+    used = set(re.findall(r"([a-z-]+\.svg)\b", source))
+    ok(used == images, f"Startmenü: benutzte und vorhandene Symbole gleich (fehlt: {sorted(used - images)}, unbenutzt: {sorted(images - used)})")
+    for prop in set(re.findall(r"XpTheme\.(?!qml\b)(\w+)", source)):
+        ok(re.search(rf"property \w+ {prop}:", (ui / "XpTheme.qml").read_text(encoding="utf-8")) is not None, f"Startmenü: XpTheme.{prop} gibt es")
+    ok("kicker.expanded" not in re.sub(r"/\*.*?\*/", "", source, flags=re.S), "Startmenü: menuOpen statt expanded (Plasma öffnet kein eigenes Popup)")
+
+    # jede benutzte Einstellung ist in main.xml angelegt und umgekehrt
+    keys = {e.get("name") for e in ET.parse(menu / "contents/config/main.xml").getroot().iter() if e.tag.endswith("}entry")}
+    wanted = set(re.findall(r"configuration\.(\w+)", source)) | set(re.findall(r"\bcfg_(\w+)", source))
+    ok(wanted == keys, f"Startmenü: Einstellungen vollständig (fehlt: {sorted(wanted - keys)}, unbenutzt: {sorted(keys - wanted)})")
+
     # QML ↔ Plasma-Style
     cr = (ui / "CompactRepresentation.qml").read_text(encoding="utf-8")
     ok('imagePath: "widgets/xp-startbutton"' in cr, "Startmenü: Knopf aus widgets/xp-startbutton")

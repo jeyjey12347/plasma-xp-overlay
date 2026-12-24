@@ -6,7 +6,7 @@
 // Reihenfolge wie im Plan (6.8): Startmenü → Schnellstart → Fensterliste → Systemabschnitt → Uhr.
 // Eigene Teile (von install.sh installiert), sonst Plasmas eigene:
 //   Leiste    org.xpoverlay.panel     (bündiger Start-Knopf, heller Systemabschnitt) – sonst org.kde.panel
-//   Startmenü org.xpoverlay.startmenu (grüner Start-Knopf; Menü noch wie Kicker)    – sonst Kickoff
+//   Startmenü org.xpoverlay.startmenu (grüner Start-Knopf, zweispaltiges Menü)     – sonst Kickoff
 
 if (typeof replacePanels === "undefined") {
     var replacePanels = false;

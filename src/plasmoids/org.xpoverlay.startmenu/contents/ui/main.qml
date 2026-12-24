@@ -21,103 +21,102 @@ PlasmoidItem {
 
     signal reset
     signal modelRefreshed
+    signal menuFocusChanged   // ein Untermenü hat den Fokus bekommen oder verloren
 
-    readonly property bool isDash: Plasmoid.pluginName === "org.kde.plasma.kickerdash"
+    // XP-Overlay: Das Menü ist ein eigenes Fenster (XpMenuWindow.qml). Wie bei Kickers
+    // Dashboard ist der Knopf deshalb die „volle“ Darstellung, und Plasma öffnet selbst kein
+    // Popup. „expanded“ ist dann immer wahr; ob das Menü offen ist, steht in menuOpen.
+    property bool menuOpen: false
 
     // XP-Overlay: Start-Knopf in voller Leistenhöhe (die Leiste lässt dann keinen Rand)
     Plasmoid.constraintHints: Plasmoid.CanFillArea
+    Plasmoid.icon: Plasmoid.configuration.icon
 
-    switchWidth: isDash || !fullRepresentationItem ? 0 : fullRepresentationItem.Layout.minimumWidth
-    switchHeight: isDash || !fullRepresentationItem ? 0 : fullRepresentationItem.Layout.minimumHeight
+    // Solange das Menü offen ist, bleibt eine automatisch ausgeblendete Leiste sichtbar
+    Plasmoid.status: menuOpen ? PlasmaCore.Types.RequiresAttentionStatus : PlasmaCore.Types.ActiveStatus
 
-    // this is a bit of a hack to prevent Plasma from spawning a dialog on its own when we're Dash
-    preferredRepresentation: isDash ? fullRepresentation : null
-
-    compactRepresentation: isDash ? null : compactRepresentationComponent
-    fullRepresentation: isDash ? compactRepresentationComponent : menuRepresentationComponent
+    switchWidth: 0
+    switchHeight: 0
+    activationTogglesExpanded: false
+    preferredRepresentation: fullRepresentation
+    compactRepresentation: null
+    fullRepresentation: CompactRepresentation {
+        menuWindowComponent: kicker.menuWindowComponent
+        toolTipSubText: kicker.toolTipSubText
+    }
 
     readonly property Component itemListDialogComponent: Component {
         ItemListDialog {}
     }
 
+    readonly property Component menuWindowComponent: Component {
+        XpMenuWindow {
+            kickerModel: kickerModelInstance
+            subMenuComponent: kicker.itemListDialogComponent
+            visible: kicker.menuOpen
+            onCloseRequested: kicker.menuOpen = false
+        }
+    }
+
     property Kicker.KAStatsFavoritesModel globalFavorites: rootModelInstance.favoritesModel as Kicker.KAStatsFavoritesModel
     property Kicker.SimpleFavoritesModel systemFavorites: rootModelInstance.systemFavoritesModel as Kicker.SimpleFavoritesModel
 
-    Plasmoid.icon: Plasmoid.configuration.useCustomButtonImage ? Plasmoid.configuration.customButtonImage : Plasmoid.configuration.icon
-
+    // XP-Overlay: feste Liste statt Einstellung; der Fuß des Menüs sucht sich die Befehle heraus.
+    // Kicker lässt nicht verfügbare weg und legt das Modell bei Änderungen neu an.
     onSystemFavoritesChanged: {
         if (systemFavorites) {
-            systemFavorites.favorites = Plasmoid.configuration.favoriteSystemActions;
+            systemFavorites.favorites = ["logout", "shutdown", "lock-screen", "switch-user", "save-session", "reboot", "suspend", "hibernate"];
         }
     }
 
-    function action_menuedit() {
-        processRunner.runMenuEditor();
-    }
-
-    Component {
-        id: compactRepresentationComponent
-        CompactRepresentation {
-            dashWindowComponent: dashboardRepresentationComponent
-            toolTipSubText: kicker.toolTipSubText
+    onMenuOpenChanged: {
+        if (!menuOpen) {
+            kicker.reset();
         }
     }
 
-    Component {
-        id: menuRepresentationComponent
-        MenuRepresentation {
-            globalFavorites: kicker.globalFavorites
-            systemFavorites: kicker.systemFavorites
-            rootModel: rootModelInstance
-            runnerModel: runnerModelInstance
-            onInteractionConcluded: kicker.expanded = false
+    Connections {
+        target: Plasmoid
+        // Meta-Taste, Tastenkürzel, Eingabe auf dem Knopf
+        function onActivated() {
+            kicker.menuOpen = !kicker.menuOpen;
+        }
+        function onContextualActionsAboutToShow() {
+            kicker.menuOpen = false;
         }
     }
 
-    Component {
-        id: dashboardRepresentationComponent
-        DashboardRepresentation {
-            globalFavorites: kicker.globalFavorites
-            systemFavorites: kicker.systemFavorites
-            rootModel: rootModelInstance
-            runnerModel: runnerModelInstance
-            onInteractionConcluded: toggle()
-        }
+    KickerModel {
+        id: kickerModelInstance
+        visible: false
+        rootModel: rootModelInstance
+        runnerModel: runnerModelInstance
+        appletInterface: kicker
     }
 
+    // „Alle Programme“
     Kicker.RootModel {
         id: rootModelInstance
 
         autoPopulate: false
 
-        appNameFormat: kicker.isDash ? 0 : Plasmoid.configuration.appNameFormat // appNameFormat = 0 -> AppName Only
-        flat: kicker.isDash || Plasmoid.configuration.limitDepth
+        appNameFormat: Plasmoid.configuration.appNameFormat
+        flat: Plasmoid.configuration.limitDepth
         sorted: Plasmoid.configuration.alphaSort
-        showSeparators: !kicker.isDash && !sorted
-        showRootSeparator: !kicker.isDash
+        showSeparators: !sorted
+        showRootSeparator: false
         highlightNewlyInstalledApps: Plasmoid.configuration.highlightNewlyInstalledApps
         // TODO: appletInterface property now can be ported to "applet" and have the real Applet* assigned directly
         appletInterface: kicker
 
-        showAllApps: kicker.isDash
+        // XP-Overlay: zuletzt Benutztes und Sitzungsbefehle stehen im Menü selbst
+        showAllApps: false
         showAllAppsCategorized: true
-        showTopLevelItems: !kicker.isDash
-        showRecentApps: Plasmoid.configuration.showRecentApps
-        showRecentDocs: Plasmoid.configuration.showRecentDocs
-        showRecentFolders: Plasmoid.configuration.showRecentFolders
-        recentOrdering: Plasmoid.configuration.recentOrdering
-
-        onShowRecentAppsChanged: {
-            Plasmoid.configuration.showRecentApps = showRecentApps;
-        }
-
-        onShowRecentDocsChanged: {
-            Plasmoid.configuration.showRecentDocs = showRecentDocs;
-        }
-
-        onRecentOrderingChanged: {
-            Plasmoid.configuration.recentOrdering = recentOrdering;
-        }
+        showTopLevelItems: true
+        showRecentApps: false
+        showRecentDocs: false
+        showRecentFolders: false
+        showPowerSession: false
 
         Component.onCompleted: {
             (favoritesModel as Kicker.KAStatsFavoritesModel).initForClient("org.kde.plasma.kicker.favorites.instance-" + Plasmoid.id)
@@ -131,26 +130,11 @@ PlasmoidItem {
         }
     }
 
-    Connections {
-        target: kicker.systemFavorites
-
-        function onFavoritesChanged() {
-            Plasmoid.configuration.favoriteSystemActions = kicker.systemFavorites.favorites;
-        }
-    }
-
-    Connections {
-        target: Plasmoid.configuration
-
-        function onFavoriteSystemActionsChanged() {
-            kicker.systemFavorites.favorites = Plasmoid.configuration.favoriteSystemActions;
-        }
-    }
-
     Kicker.RunnerModel {
         id: runnerModelInstance
 
         appletInterface: kicker
+        mergeResults: true
 
         favoritesModel: kicker.globalFavorites as Kicker.KAStatsFavoritesModel
 
@@ -180,16 +164,6 @@ PlasmoidItem {
         id: processRunner
     }
 
-    Connections {
-        target: kicker
-
-        function onExpandedChanged(expanded) {
-            if (!expanded) {
-                kicker.reset();
-            }
-        }
-    }
-
     Plasmoid.contextualActions: [
         PlasmaCore.Action {
             text: i18ndc("plasma_applet_org.kde.plasma.kicker", "@action:inmenu launches kmenuedit", "Edit Applications…")
@@ -200,10 +174,7 @@ PlasmoidItem {
     ]
 
     Component.onCompleted: {
-        if (Plasmoid.hasOwnProperty("activationTogglesExpanded")) {
-            Plasmoid.activationTogglesExpanded = !kicker.isDash
-        }
-
         rootModelInstance.refreshed.connect(modelRefreshed);
+        rootModelInstance.refresh();
     }
 }

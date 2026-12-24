@@ -1,156 +1,50 @@
 /*
     SPDX-FileCopyrightText: 2014 Eike Hein <hein@kde.org>
+    SPDX-FileCopyrightText: 2026 plasma-xp-overlay
 
     SPDX-License-Identifier: GPL-2.0-or-later
-*/
 
+    XP-Overlay (Abzweig von plasma-desktop v6.8.4): auf die Einstellungen des XP-Menüs gekürzt.
+*/
 import QtQuick
-import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 
-import org.kde.draganddrop as DragDrop
-import org.kde.iconthemes as KIconThemes
 import org.kde.kcmutils as KCMUtils
 import org.kde.kirigami as Kirigami
-import org.kde.ksvg as KSvg
-import org.kde.plasma.core as PlasmaCore
-import org.kde.plasma.private.kicker as Kicker
-import org.kde.plasma.plasmoid
 
 KCMUtils.SimpleKCM {
     id: configGeneral
 
-    readonly property bool isDash: (Plasmoid.pluginName === "org.kde.plasma.kickerdash")
-
-    property string cfg_icon: Plasmoid.configuration.icon
-    property bool cfg_useCustomButtonImage: Plasmoid.configuration.useCustomButtonImage
-    property string cfg_customButtonImage: Plasmoid.configuration.customButtonImage
-
+    property alias cfg_showInternet: showInternet.checked
+    property alias cfg_showEmail: showEmail.checked
+    property alias cfg_frequentCount: frequentCount.value
     property alias cfg_appNameFormat: appNameFormat.currentIndex
     property alias cfg_limitDepth: limitDepth.checked
     property alias cfg_alphaSort: alphaSort.checked
-    property alias cfg_showIconsRootLevel: showIconsRootLevel.checked
-
-    property alias cfg_recentOrdering: recentOrdering.currentIndex
-    property alias cfg_showRecentApps: showRecentApps.checked
-    property alias cfg_showRecentDocs: showRecentDocs.checked
-    property alias cfg_showRecentFolders: showRecentFolders.checked
-
-    property alias cfg_highlightNewlyInstalledApps: highlightNewlyInstalledAppsCheckbox.checked
+    property alias cfg_highlightNewlyInstalledApps: highlightNewlyInstalledApps.checked
     property alias cfg_useExtraRunners: useExtraRunners.checked
-    property alias cfg_alignResultsToBottom: alignResultsToBottom.checked
-    property alias cfg_forceDarkMode: forceDarkMode.checked
+
+    readonly property bool german: (Qt.locale().uiLanguages[0] ?? Qt.locale().name).startsWith("de")
+    function tr(de: string, en: string): string {
+        return german ? de : en;
+    }
 
     Kirigami.FormLayout {
-        anchors.left: parent.left
-        anchors.right: parent.right
-
-        QQC2.Button {
-            id: iconButton
-
-            Kirigami.FormData.label: i18ndc("plasma_applet_org.kde.plasma.kicker", "@label prefix for icon-only button", "Icon:")
-
-            implicitWidth: previewFrame.width + Kirigami.Units.smallSpacing * 2
-            implicitHeight: previewFrame.height + Kirigami.Units.smallSpacing * 2
-
-            // Just to provide some visual feedback when dragging;
-            // cannot have checked without checkable enabled
-            checkable: true
-            checked: dropArea.containsAcceptableDrag
-
-            onPressed: iconMenu.opened ? iconMenu.close() : iconMenu.open()
-
-            DragDrop.DropArea {
-                id: dropArea
-
-                property bool containsAcceptableDrag: false
-
-                anchors.fill: parent
-
-                onDragEnter: event => {
-                    // Cannot use string operations (e.g. indexOf()) on "url" basic type.
-                    const urlString = event.mimeData.url.toString();
-
-                    // This list is also hardcoded in KIconDialog.
-                    const extensions = [".png", ".xpm", ".svg", ".svgz"];
-                    containsAcceptableDrag = urlString.startsWith("file:///")
-                        && extensions.some(extension => urlString.endsWith(extension));
-
-                    if (!containsAcceptableDrag) {
-                        event.ignore();
-                    }
-                }
-                onDragLeave: event => {
-                    containsAcceptableDrag = false
-                }
-
-                onDrop: event => {
-                    if (containsAcceptableDrag) {
-                        // Strip file:// prefix, we already verified in onDragEnter that we have only local URLs.
-                        iconDialog.setCustomButtonImage(event.mimeData.url.toString().substr("file://".length));
-                    }
-                    containsAcceptableDrag = false;
-                }
-            }
-
-            KIconThemes.IconDialog {
-                id: iconDialog
-
-                function setCustomButtonImage(image) {
-                    configGeneral.cfg_customButtonImage = image || configGeneral.cfg_icon || "start-here-kde-symbolic"
-                    configGeneral.cfg_useCustomButtonImage = true;
-                }
-
-                onAccepted: {
-                    if (iconDialog.iconName != "") {
-                        setCustomButtonImage(iconDialog.iconName)
-                    }
-                }
-            }
-
-            KSvg.FrameSvgItem {
-                id: previewFrame
-                anchors.centerIn: parent
-                imagePath: Plasmoid.location === PlasmaCore.Types.Vertical || Plasmoid.location === PlasmaCore.Types.Horizontal
-                        ? "widgets/panel-background" : "widgets/background"
-                width: Kirigami.Units.iconSizes.large + fixedMargins.left + fixedMargins.right
-                height: Kirigami.Units.iconSizes.large + fixedMargins.top + fixedMargins.bottom
-
-                Kirigami.Icon {
-                    anchors.centerIn: parent
-                    width: Kirigami.Units.iconSizes.large
-                    height: width
-                    source: configGeneral.cfg_useCustomButtonImage ? configGeneral.cfg_customButtonImage : configGeneral.cfg_icon
-
-                    Kirigami.Theme.textColor: Kicker.LauncherTheme.textColor
-                }
-            }
-
-            QQC2.Menu {
-                id: iconMenu
-
-                // Appear below the button
-                y: parent.height
-
-                onClosed: iconButton.checked = false;
-
-                QQC2.MenuItem {
-                    text: i18ndc("plasma_applet_org.kde.plasma.kicker", "@item:inmenu Open icon chooser dialog", "Choose…")
-                    icon.name: "document-open-folder"
-                    onClicked: iconDialog.open()
-                }
-                QQC2.MenuItem {
-                    text: i18ndc("plasma_applet_org.kde.plasma.kicker", "@item:inmenu Reset icon to default", "Reset to default icon")
-                    icon.name: "edit-clear"
-                    onClicked: {
-                        configGeneral.cfg_icon = "start-here-kde-symbolic"
-                        configGeneral.cfg_customButtonImage = ""
-                        configGeneral.cfg_useCustomButtonImage = false
-                    }
-                }
-            }
+        QQC2.CheckBox {
+            id: showInternet
+            Kirigami.FormData.label: configGeneral.tr("Linke Spalte:", "Left column:")
+            text: configGeneral.tr("Internet (Standard-Browser)", "Internet (default browser)")
         }
-
+        QQC2.CheckBox {
+            id: showEmail
+            text: configGeneral.tr("E-Mail (erstes gefundene Mailprogramm)", "E-mail (first mail program found)")
+        }
+        QQC2.SpinBox {
+            id: frequentCount
+            Kirigami.FormData.label: configGeneral.tr("Oft benutzte Programme:", "Frequently used programs:")
+            from: 0
+            to: 15
+        }
 
         Item {
             Kirigami.FormData.isSection: true
@@ -158,46 +52,23 @@ KCMUtils.SimpleKCM {
 
         QQC2.ComboBox {
             id: appNameFormat
-
-            visible: !configGeneral.isDash
-
             Kirigami.FormData.label: i18ndc("plasma_applet_org.kde.plasma.kicker", "@label:listbox", "Show applications as:")
-
-            model: [i18ndc("plasma_applet_org.kde.plasma.kicker", "@item:inlistbox", "Name only"), i18ndc("plasma_applet_org.kde.plasma.kicker", "@item:inlistbox", "Description only"),
-                    i18ndc("plasma_applet_org.kde.plasma.kicker", "@item:inlistbox", "Name (Description)"), i18ndc("plasma_applet_org.kde.plasma.kicker", "@item:inlistbox", "Description (Name)")]
+            model: [i18ndc("plasma_applet_org.kde.plasma.kicker", "@item:inlistbox", "Name only"),
+                    i18ndc("plasma_applet_org.kde.plasma.kicker", "@item:inlistbox", "Description only"),
+                    i18ndc("plasma_applet_org.kde.plasma.kicker", "@item:inlistbox", "Name (Description)"),
+                    i18ndc("plasma_applet_org.kde.plasma.kicker", "@item:inlistbox", "Description (Name)")]
         }
-
-        Item {
-            Kirigami.FormData.isSection: true
-        }
-
         QQC2.CheckBox {
             id: alphaSort
-
-            Kirigami.FormData.label: i18ndc("plasma_applet_org.kde.plasma.kicker", "@title:group prefix for checkbox group", "Behavior:")
-
+            Kirigami.FormData.label: configGeneral.tr("Alle Programme:", "All Programs:")
             text: i18ndc("plasma_applet_org.kde.plasma.kicker", "@option:check", "Sort applications alphabetically")
         }
-
         QQC2.CheckBox {
             id: limitDepth
-
-            visible: !configGeneral.isDash
-
             text: i18ndc("plasma_applet_org.kde.plasma.kicker", "@option:check", "Flatten sub-menus to a single level")
         }
-
         QQC2.CheckBox {
-            id: showIconsRootLevel
-
-            visible: !configGeneral.isDash
-
-            text: i18ndc("plasma_applet_org.kde.plasma.kicker", "@option:check", "Show icons on the root level of the menu")
-        }
-
-        QQC2.CheckBox {
-            id: highlightNewlyInstalledAppsCheckbox
-
+            id: highlightNewlyInstalledApps
             text: i18ndc("plasma_applet_org.kde.plasma.kicker", "@option:check", "Highlight newly-installed applications")
         }
 
@@ -206,71 +77,9 @@ KCMUtils.SimpleKCM {
         }
 
         QQC2.CheckBox {
-            id: showRecentApps
-
-            Kirigami.FormData.label: i18ndc("plasma_applet_org.kde.plasma.kicker", "@title:group prefix for checkbox group", "Show categories:")
-
-            text: recentOrdering.currentIndex == 0
-                    ? i18ndc("plasma_applet_org.kde.plasma.kicker", "@option:check", "Recent applications")
-                    : i18ndc("plasma_applet_org.kde.plasma.kicker", "@option:check", "Often used applications")
-        }
-
-        QQC2.CheckBox {
-            id: showRecentDocs
-
-            text: recentOrdering.currentIndex == 0
-                    ? i18ndc("plasma_applet_org.kde.plasma.kicker", "@option:check", "Recent files")
-                    : i18ndc("plasma_applet_org.kde.plasma.kicker", "@option:check", "Often used files")
-        }
-
-        QQC2.CheckBox {
-            id: showRecentFolders
-
-            text: recentOrdering.currentIndex == 0
-                    ? i18ndc("plasma_applet_org.kde.plasma.kicker", "@option:check", "Recent places")
-                    : i18ndc("plasma_applet_org.kde.plasma.kicker", "@option:check", "Often used places")
-        }
-
-        QQC2.ComboBox {
-            id: recentOrdering
-
-            Kirigami.FormData.label: i18ndc("plasma_applet_org.kde.plasma.kicker", "@label:listbox", "Sort items in categories by:")
-            model: [i18ndc("plasma_applet_org.kde.plasma.kicker", "@item:inlistbox Sort items in categories by [Recently used | Often used]", "Recently used"), i18ndc("plasma_applet_org.kde.plasma.kicker", "@item:inlistbox Sort items in categories by [Recently used | Often used]", "Often used")]
-        }
-
-        Item {
-            Kirigami.FormData.isSection: true
-        }
-
-        QQC2.CheckBox {
             id: useExtraRunners
-
             Kirigami.FormData.label: i18ndc("plasma_applet_org.kde.plasma.kicker", "@title:group prefix for checkbox group", "Search:")
-
             text: i18ndc("plasma_applet_org.kde.plasma.kicker", "@option:check", "Expand search to bookmarks, files and emails")
-        }
-
-        QQC2.CheckBox {
-            id: alignResultsToBottom
-
-            visible: !configGeneral.isDash
-
-            text: i18ndc("plasma_applet_org.kde.plasma.kicker", "@option:check", "Align search results to bottom")
-        }
-
-        RowLayout {
-            visible: configGeneral.isDash
-            Kirigami.FormData.label: i18ndc("plasma_applet_org.kde.plasma.kicker", "@label prefix for a checkbox toggling Dark Mode", "Appearance:")
-            spacing: Kirigami.Units.smallSpacing
-
-            QQC2.CheckBox {
-                id: forceDarkMode
-                text: i18ndc("plasma_applet_org.kde.plasma.kicker", "@option:check", "Prefer Dark Mode when available")
-            }
-
-            Kirigami.ContextualHelpButton {
-                toolTipText: xi18nc("@info:tooltip", "This feature uses the complementary colors from your colorscheme, which usually feature a dark background.")
-            }
         }
     }
 }

@@ -32,6 +32,7 @@ python3 "$ROOT/tools/make-wallpaper.py" --check >/dev/null || die "Wallpaper-SVG
 python3 "$ROOT/tools/make-plasma-style.py" --check >/dev/null || die "Plasma-Style veraltet: python3 tools/make-plasma-style.py"
 python3 "$ROOT/tools/make-aurorae.py" --check >/dev/null || die "Fensterdekoration veraltet: python3 tools/make-aurorae.py"
 python3 "$ROOT/tools/make-kvantum.py" --check >/dev/null || die "Kvantum-Theme veraltet: python3 tools/make-kvantum.py"
+python3 "$ROOT/tools/make-startmenu.py" --check >/dev/null || die "Startmenü-Farben veraltet: python3 tools/make-startmenu.py"
 python3 "$ROOT/tools/make-gtk.py" --check >/dev/null || die "GTK-Theme veraltet: python3 tools/make-gtk.py"
 
 rm -rf "$BUILD"
