@@ -18,6 +18,7 @@
 #   build/kwin/tabbox/luna-switcher/        (Alt-Tab)
 #   build/sounds/luna-sounds/               (eigene Klänge)
 #   build/plasma/look-and-feel/org.xpoverlay.luna/  (globales Design mit Willkommen-Bildschirm)
+#   build/sddm/luna-sddm/                   (Anmeldebildschirm; nur scripts/sddm-theme.sh installiert ihn)
 
 set -euo pipefail
 
@@ -40,6 +41,7 @@ python3 "$ROOT/tools/make-startmenu.py" --check >/dev/null || die "Startmenü-Fa
 python3 "$ROOT/tools/make-icons.py" --check >/dev/null || die "Symbole veraltet: python3 tools/make-icons.py"
 python3 "$ROOT/tools/make-firefox.py" --check >/dev/null || die "Firefox-Stil veraltet: python3 tools/make-firefox.py"
 python3 "$ROOT/tools/make-lookandfeel.py" --check >/dev/null || die "Fensterwechsler/globales Design veraltet: python3 tools/make-lookandfeel.py"
+python3 "$ROOT/tools/make-sddm.py" --check >/dev/null || die "Anmelde-Theme veraltet: python3 tools/make-sddm.py"
 python3 "$ROOT/tools/make-gtk.py" --check >/dev/null || die "GTK-Theme veraltet: python3 tools/make-gtk.py"
 
 rm -rf "$BUILD"
@@ -107,5 +109,18 @@ cp "$ROOT/src/layout/xp-panel.js" "$lnf_out/contents/layouts/org.kde.plasma.desk
 for name in preview splash; do
     rsvg-convert -w 600 -h 337 "$lnf_src/previews-src/$name.svg" -o "$lnf_out/contents/previews/$name.png"
 done
+
+echo "Anmelde-Theme …"
+sddm_src="$ROOT/src/sddm/luna-sddm"
+sddm_out="$BUILD/sddm/luna-sddm"
+mkdir -p "$sddm_out/images" "$sddm_out/fonts" "$sddm_out/faces"
+cp "$sddm_src"/{Main.qml,metadata.desktop,theme.conf} "$sddm_out/"
+cp "$ROOT"/src/fonts/wine-tahoma/*.ttf "$sddm_out/fonts/"
+# PNG statt SVG: Der Anmeldebildschirm soll nicht vom SVG-Modul von Qt abhängen
+for name in go shutdown restart standby user; do
+    rsvg-convert -w 256 -h 256 "$sddm_src/images-src/$name.svg" -o "$sddm_out/images/$name.png"
+done
+cp "$sddm_out/images/user.png" "$sddm_out/faces/.face.icon"      # Standardbild, das SDDM selbst sucht
+rsvg-convert -w 600 -h 337 "$ROOT/src/look-and-feel/org.xpoverlay.luna/previews-src/splash.svg" -o "$sddm_out/preview.png"
 
 echo "Fertig: $BUILD"

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-startmenu.py, nicht von Hand bearbeiten -->
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E9BE8"/><stop offset="1" stop-color="#BFE0FA"/></linearGradient><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDE6F4"/></linearGradient><radialGradient id="c" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#FFE46B"/><stop offset="1" stop-color="#E39A12"/></radialGradient></defs>
+<rect width="48" height="48" fill="url(#s)"/>
+<path d="M0 40Q14 32 27 38T48 35V48H0Z" fill="#58A83A"/>
+<ellipse cx="24" cy="12.5" rx="4.6" ry="9" transform="rotate(0 24 24)" fill="url(#p)"/>
+<ellipse cx="24" cy="12.5" rx="4.6" ry="9" transform="rotate(36 24 24)" fill="url(#p)"/>
+<ellipse cx="24" cy="12.5" rx="4.6" ry="9" transform="rotate(72 24 24)" fill="url(#p)"/>
+<ellipse cx="24" cy="12.5" rx="4.6" ry="9" transform="rotate(108 24 24)" fill="url(#p)"/>
+<ellipse cx="24" cy="12.5" rx="4.6" ry="9" transform="rotate(144 24 24)" fill="url(#p)"/>
+<ellipse cx="24" cy="12.5" rx="4.6" ry="9" transform="rotate(180 24 24)" fill="url(#p)"/>
+<ellipse cx="24" cy="12.5" rx="4.6" ry="9" transform="rotate(216 24 24)" fill="url(#p)"/>
+<ellipse cx="24" cy="12.5" rx="4.6" ry="9" transform="rotate(252 24 24)" fill="url(#p)"/>
+<ellipse cx="24" cy="12.5" rx="4.6" ry="9" transform="rotate(288 24 24)" fill="url(#p)"/>
+<ellipse cx="24" cy="12.5" rx="4.6" ry="9" transform="rotate(324 24 24)" fill="url(#p)"/>
+<circle cx="24" cy="24" r="6.2" fill="url(#c)"/>
+</svg>

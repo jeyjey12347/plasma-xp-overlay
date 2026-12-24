@@ -30,6 +30,7 @@ Jede übernommene Datei oder jeder abgeleitete Code wird hier eingetragen, **bev
 | Icon-Theme „Luna“ (eigene Zeichnungen: Ordner, Geräte, Programme, Aktionen, Dateitypen, Meldungen, Infobereich) | `tools/make-icons.py`, `src/icons/luna-icons/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
 | Firefox-Stil „Luna“ (eigenes CSS, eigene Symbole) | `tools/make-firefox.py`, `src/firefox/`, `scripts/firefox-theme.py` | CC-BY-SA-4.0 (CSS und Grafik), Skripte GPL-2.0-or-later |
 | Fensterwechsler, Willkommen-Bildschirm und globales Design (eigenes QML, eigene Vorschaubilder) | `tools/make-lookandfeel.py`, `src/kwin/tabbox/luna-switcher/`, `src/look-and-feel/org.xpoverlay.luna/` | GPL-2.0-or-later, Vorschaubilder CC-BY-SA-4.0 |
+| Anmelde-Theme „Luna (XP)“ für SDDM (eigenes QML, eigene Zeichnungen und Texte; enthält den Tahoma-Nachbau aus Wine, LGPL-2.1-or-later) | `tools/make-sddm.py`, `src/sddm/luna-sddm/` | GPL-2.0-or-later, Grafik CC-BY-SA-4.0 |
 | Klang-Theme „Luna“ (synthetisiert, eigene Tonfolgen, keine Microsoft-Klänge) | `tools/make-sounds.py` | Klänge CC-BY-SA-4.0, Generator GPL-2.0-or-later |
 | Nachbildungen der Plasma-Module für Tests | `tests/plasma_mocks.py`, `tests/mocks/` | GPL-2.0-or-later |
 

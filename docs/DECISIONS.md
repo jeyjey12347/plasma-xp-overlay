@@ -2,7 +2,25 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Phase 8 – Anmeldebildschirm für SDDM – 2026-12-24
+
+Nachgelesen in SDDM 0.21.0 (Greeter, Konfiguration, Theme-Dateien).
+
+- **Eigenes Skript** `scripts/sddm-theme.sh` statt eines Schritts in `install.sh`: Es ist der einzige Teil, der root braucht und für alle Benutzer gilt. Ohne Option ist es ein Probelauf. Das Skript ruft `sudo` nie selbst auf.
+- **Zwei eigene Pfade, nichts Fremdes geändert:** der Theme-Ordner und `/etc/sddm.conf.d/zz-plasma-xp-overlay.conf`. SDDM liest `/usr/lib/sddm/sddm.conf.d`, dann `/etc/sddm.conf.d` (alphabetisch), zuletzt `/etc/sddm.conf`; der Wert der letzten Datei gilt. `zz-` steht deshalb hinter `kde_settings.conf` der Systemeinstellungen. Setzt eine spätere Datei das Theme, bricht das Skript mit Hinweis ab.
+  - **Folge:** Solange die Datei liegt, wirkt eine Theme-Auswahl in den Systemeinstellungen nicht.
+- **SDDM wird nicht neu gestartet,** das würde die laufende Sitzung beenden.
+- **Alles liegt im Theme-Ordner** (Schrift, Bilder als PNG): Der Benutzer `sddm` sieht `~/.local/share` nicht. Der XP-Mauszeiger fehlt deshalb hier, er bräuchte eine weitere Änderung unter `/usr`.
+- **Sicherheitsnetz:** Kann SDDM das QML nicht laden, zeigt es seine eingebaute Oberfläche. Fehler, die erst beim Bedienen auftreten, fängt es nicht ab; dafür die Bedientests.
+- **Auf jedem Bildschirm** steht die Anmeldung (XP: nur auf dem ersten). SDDM meldet den Hauptbildschirm nur beim Start, ein leerer Bildschirm wäre das größere Übel.
+- **Mehr als XP:** Sitzungsauswahl, Tastaturbelegung und „Anderer Benutzer“ unten rechts, weil man sich sonst aussperren könnte.
+
+**Geprüft** im echten `sddm-greeter-qt6` 0.21.0, hier mit Qt 6.4 gebaut, unter X11 mit einem nachgebildeten Dienst: Anmelden, Fehlversuch, Benutzerwechsel, Ausschalten. Dabei fiel ein Fokusfehler auf, den die Attrappen nicht zeigten.
+**Ungeprüft:** Qt 6.12 im echten Greeter, Wayland-Greeter, echte PAM-Anmeldung. Farben und Maße sind Näherungen aus dem Gedächtnis.
+
 ## Phase 7 – Alt-Tab, Klänge, Willkommen-Bildschirm, globales Design – 2026-12-24
+
+**Abgenommen** vom Nutzer („Phase 7 passt, weiter“).
 
 Schnittstellen nachgelesen in KWin, plasma-workspace (6.8.4), knotifications, frameworkintegration (6.33) und libcanberra 0.30.
 

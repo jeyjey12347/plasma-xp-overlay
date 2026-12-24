@@ -4,7 +4,9 @@ Ein rein benutzerseitiges Theme-Paket, das KDE Plasma 6 (CachyOS) wie Windows XP
 
 „Overlay“ heißt: Nichts am System wird überschrieben. Alles liegt unter `~/.local/share` bzw. `~/.config` und lässt sich zurücknehmen.
 
-> **Stand: Phase 7** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips), grüner Start-Knopf, heller Systemabschnitt, Schrift Tahoma (freier Nachbau aus Wine), Taskleisten-Layout, Fensterrahmen „Luna Blau“ (blaue Titelleiste mit runden Ecken, XP-Knöpfe, Titel in Fira Sans Fett) und **Qt-Bedienelemente im XP-Stil** (Kvantum-Theme „Luna“: Schaltflächen, Kontrollkästchen, Felder, Reiter, Bildlaufleisten, Menüs) sowie das passende **GTK-Theme** für GTK-3- und GTK-4-Programme (ohne libadwaita). Farben und Maße von Leiste, Start-Knopf und Systemabschnitt sind an Bildschirmfotos eines echten XP gemessen (`docs/DECISIONS.md`). Dazu das **zweispaltige Startmenü** wie in XP und neu ein eigenes **Icon-Theme** im XP-Stil (Ordner, Laufwerke, Papierkorb, Werkzeugleiste, Dateitypen, Infobereich; der Rest kommt aus Breeze). Für **Firefox** gibt es einen eigenen, freiwilligen Schritt (siehe Installation). Neu: **Alt-Tab** wie in XP, eigene **Klänge** (auch beim An- und Abmelden), ein **Willkommen-Bildschirm** und das globale Design „Luna (XP)“, das alles bündelt.
+> **Stand: Phase 8** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips), grüner Start-Knopf, heller Systemabschnitt, Schrift Tahoma (freier Nachbau aus Wine), Taskleisten-Layout, Fensterrahmen „Luna Blau“ (blaue Titelleiste mit runden Ecken, XP-Knöpfe, Titel in Fira Sans Fett) und **Qt-Bedienelemente im XP-Stil** (Kvantum-Theme „Luna“: Schaltflächen, Kontrollkästchen, Felder, Reiter, Bildlaufleisten, Menüs) sowie das passende **GTK-Theme** für GTK-3- und GTK-4-Programme (ohne libadwaita). Farben und Maße von Leiste, Start-Knopf und Systemabschnitt sind an Bildschirmfotos eines echten XP gemessen (`docs/DECISIONS.md`). Dazu das **zweispaltige Startmenü** wie in XP und neu ein eigenes **Icon-Theme** im XP-Stil (Ordner, Laufwerke, Papierkorb, Werkzeugleiste, Dateitypen, Infobereich; der Rest kommt aus Breeze). Für **Firefox** gibt es einen eigenen, freiwilligen Schritt (siehe Installation). Neu: **Alt-Tab** wie in XP, eigene **Klänge** (auch beim An- und Abmelden), ein **Willkommen-Bildschirm** und das globale Design „Luna (XP)“, das alles bündelt.
+
+![Anmeldebildschirm (echtes QML mit nachgebildeten SDDM-Daten gezeichnet; freiwillig, braucht root)](tests/screenshots/phase8/anmeldung.png)
 
 ![Fensterwechsler (Alt-Tab; echtes QML mit nachgebildeten KWin-Modulen gezeichnet, kein Plasma-Screenshot)](tests/screenshots/phase7/fensterwechsler.png)
 
@@ -76,10 +78,26 @@ python3 tests/test-plasmoids.py       # prüft XP-Taskleiste und XP-Startmenü (
 python3 tests/test-firefox.py         # prüft Firefox-Stil und -Skript in künstlichen Profilen
 python3 tests/test-icons.py           # prüft das Icon-Theme (mit PySide6/PyGObject auch mit Qt und GTK)
 python3 tests/test-lookandfeel.py     # prüft Alt-Tab, Willkommen-Bildschirm, Klänge und globales Design
+python3 tests/test-sddm.py            # prüft Anmeldebildschirm und sddm-theme.sh (vorher ./tools/build.sh)
 python3 tests/test-startmenu.py       # bedient das Startmenü mit nachgebildeten Plasma-Modulen (braucht PySide6)
 ```
 
 Sicherungen liegen in `~/.local/share/plasma-xp-overlay/backup-<datum>/`.
+
+## Anmeldebildschirm (freiwillig, braucht root)
+
+Als einziger Teil liegt er außerhalb deines Benutzerordners, deshalb macht `install.sh` ihn nicht mit. Voraussetzung ist SDDM.
+
+```bash
+./tools/build.sh
+./scripts/sddm-theme.sh                 # Probelauf: zeigt genau, was angelegt würde
+./scripts/sddm-theme.sh --preview       # ansehen, ohne etwas zu ändern
+sudo ./scripts/sddm-theme.sh --apply    # einrichten
+sudo ./scripts/sddm-theme.sh --remove   # wieder entfernen
+```
+
+Angelegt werden nur `/usr/share/sddm/themes/luna-sddm/` und `/etc/sddm.conf.d/zz-plasma-xp-overlay.conf`; vorhandene Dateien bleiben, wie sie sind.
+Klappt die Anmeldung nicht: `Strg+Alt+F3`, anmelden, `sudo rm /etc/sddm.conf.d/zz-plasma-xp-overlay.conf`, neu starten.
 
 ## Not-Aus
 

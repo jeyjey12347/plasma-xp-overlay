@@ -24,6 +24,7 @@ Nie zuerst im echten Profil. Erst im zweiten Benutzerkonto oder in einer VM, dan
 | GTK-Theme | `python3 tests/test-gtk.py` | aktuell gegenüber den Tokens, alle Bilder da und benutzt, jede Regel mit Vorrang, Kontraste; mit PyGObject liest zusätzlich echtes GTK 3/4 die Dateien, mit Xvfb auch Pixelprüfung (Knopfhöhe, Rand, Hover, Häkchen, Fortschrittsblöcke) |
 | Symbole | `python3 tests/test-icons.py` | aktuell, `index.theme`, Aliase, alle Namen aus Plan, Startmenü, Dolphin-Seitenleiste und Infobereich, keine ungewollte Übernahme fremder Namen, nur Qt-sichere SVG-Mittel; mit PySide6 (`QT_PYTHON=…`) zeichnet und sucht zusätzlich Qt, mit PyGObject (`GI_PYTHON=…`) GTK 4 |
 | Alt-Tab, Klänge, Willkommen, globales Design | `python3 tests/test-lookandfeel.py` | Pakete aktuell; `defaults` und `install.sh` stellen dasselbe ein; alle Klangnamen von Plasma, WAV-Format, Lautstärke, kein Knacken; mit PySide6 laufen Fensterwechsler (Tasten, Maus, 0–30 Fenster) und Willkommen-Bildschirm in vier Größen. `--preview ORDNER` zeichnet beide |
+| Anmeldebildschirm | `python3 tests/test-sddm.py` | Paket; `sddm-theme.sh` in einem künstlichen Wurzelverzeichnis (ändert nichts Fremdes, Rücknahme, Vorrang anderer Dateien); mit PySide6 wird die echte Oberfläche bedient: Kennwort, Fehler, Benutzerwechsel, Sitzung, Ausschalten, sechs Bildschirmgrößen. `--preview ORDNER` zeichnet drei Bilder |
 | Vorschau Symbole | `python3 tools/preview-icons.py` | zeichnet eine Übersicht aller Symbole mit Qt (PySide6) |
 | Firefox | `python3 tests/test-firefox.py` | Stil aktuell, nur normale Fenster, Kontraste; `firefox-theme.py` in künstlichen Profilen: Probelauf, Einrichten, Upgrade, Zurücknehmen (Profil danach wie vorher), fremde Dateien, laufendes Firefox, mehrere Profile. Prüft **nicht**, ob Firefox jede Regel anwendet |
 | Vorschau Firefox | `node tools/preview-firefox.js` | nachgebautes Browserfenster in Chromium (braucht playwright), kein Firefox-Screenshot |
@@ -191,6 +192,16 @@ Gezeichnete Vorschau dazu: `tests/screenshots/phase6/`.
 6. Zurück: `./scripts/restore-config.sh <Sicherung>`.
 
 Klänge stören? Nur das An- und Abmelden: Systemeinstellungen → Benachrichtigungen → Plasma-Arbeitsbereich. Alle: Systemeinstellungen → Klänge.
+
+## Phase 8 – Abnahme (Anmeldebildschirm, braucht root)
+
+Gilt für den ganzen Rechner, nicht nur für `xptest`. Vorher prüfen, dass `Strg+Alt+F3` eine Textanmeldung zeigt (zurück mit `Strg+Alt+F1` oder `F2`).
+
+1. `./tools/build.sh`, dann `./scripts/sddm-theme.sh` (Probelauf) und `./scripts/sddm-theme.sh --preview`.
+2. `sudo ./scripts/sddm-theme.sh --apply`, dann abmelden.
+3. Prüfen: eigener Name und `xptest` in der Liste, Kennwortfeld sofort bereit, falsches Kennwort → gelbe Sprechblase, richtiges Kennwort → Anmeldung, Pfeiltasten wechseln den Benutzer, Sitzung unten rechts, Ausschalten-Dialog öffnen und abbrechen, Umlaute und Sonderzeichen im Kennwort.
+4. Einmal neu starten und wieder anmelden.
+5. Zurück: `sudo ./scripts/sddm-theme.sh --remove`.
 
 ## Testmatrix (ab Phase 1)
 

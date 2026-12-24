@@ -1,0 +1,16 @@
+# erzeugt von tools/make-sddm.py, nicht von Hand bearbeiten
+[SddmGreeterTheme]
+Name=Luna (XP)
+Description=Anmeldebildschirm im Stil von Windows XP
+Author=plasma-xp-overlay
+Copyright=2026 plasma-xp-overlay
+License=GPL-2.0-or-later
+Type=sddm-theme
+Version=0.8
+Website=https://github.com/jeyjey12347/plasma-xp-overlay
+Screenshot=preview.png
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=luna-sddm
+Theme-API=2.0
+QtVersion=6

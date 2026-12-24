@@ -98,6 +98,10 @@ if [[ $quiet -eq 0 ]] && grep -qs '^plugin=org\.xpoverlay\.' "$HOME/.config/plas
     echo
 fi
 
+if [[ $quiet -eq 0 && -f /usr/share/sddm/themes/luna-sddm/.plasma-xp-overlay ]]; then
+    echo "Hinweis: Der Anmeldebildschirm bleibt eingerichtet. Entfernen:  sudo $SCRIPT_DIR/sddm-theme.sh --remove"
+    echo
+fi
 if [[ $quiet -eq 0 && -f "$STATE/firefox-manifest.json" ]]; then
     echo "Hinweis: Der Firefox-Stil bleibt eingerichtet. Zurücknehmen:  $SCRIPT_DIR/firefox-theme.py --remove"
     echo
