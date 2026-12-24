@@ -32,6 +32,7 @@ Jede übernommene Datei oder jeder abgeleitete Code wird hier eingetragen, **bev
 | Fensterwechsler, Willkommen-Bildschirm und globales Design (eigenes QML, eigene Vorschaubilder) | `tools/make-lookandfeel.py`, `src/kwin/tabbox/luna-switcher/`, `src/look-and-feel/org.xpoverlay.luna/` | GPL-2.0-or-later, Vorschaubilder CC-BY-SA-4.0 |
 | Anmelde-Theme „Luna (XP)“ für SDDM (eigenes QML, eigene Zeichnungen und Texte; enthält den Tahoma-Nachbau aus Wine, LGPL-2.1-or-later) | `tools/make-sddm.py`, `src/sddm/luna-sddm/` | GPL-2.0-or-later, Grafik CC-BY-SA-4.0 |
 | Klang-Theme „Luna“ (synthetisiert, eigene Tonfolgen, keine Microsoft-Klänge) | `tools/make-sounds.py` | Klänge CC-BY-SA-4.0, Generator GPL-2.0-or-later |
+| Paket und Startbefehl | `packaging/` | GPL-2.0-or-later |
 | Nachbildungen der Plasma-Module für Tests | `tests/plasma_mocks.py`, `tests/mocks/` | GPL-2.0-or-later |
 
 Die Vorschaubilder `tests/screenshots/phase5/*.png` und `tests/screenshots/phase6/startmenue-blue.png` zeigen Programmsymbole aus KDEs breeze-icons (LGPL-3.0-or-later); die Dateien selbst sind nicht im Repo.

@@ -1,0 +1,18 @@
+post_install() {
+    echo ':: Noch ist nichts aktiviert. Als normaler Benutzer (ohne sudo):'
+    echo '     plasma-xp-overlay install --apply'
+    echo '   Alle Befehle: plasma-xp-overlay --help'
+}
+
+post_upgrade() {
+    echo ':: Neue Fassung übernehmen (jeder Benutzer, ohne sudo): plasma-xp-overlay install --apply'
+}
+
+post_remove() {
+    echo ':: Was Benutzer aktiviert haben, bleibt in ihren Ordnern. Zum Entfernen das Paket noch einmal'
+    echo '   installieren und „plasma-xp-overlay uninstall --restore“ ausführen.'
+    if [ -f /etc/sddm.conf.d/zz-plasma-xp-overlay.conf ]; then
+        echo '   Der XP-Anmeldebildschirm ist noch eingerichtet. Abschalten:'
+        echo '     sudo rm /etc/sddm.conf.d/zz-plasma-xp-overlay.conf'
+    fi
+}

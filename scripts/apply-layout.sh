@@ -44,7 +44,7 @@ if [[ $apply -eq 0 ]]; then
     else
         echo "Mit --apply würde unten diese Leiste angelegt (nur wenn dort noch keine ist):"
     fi
-    echo "  Startmenü (vorläufig Kickoff) → Schnellstart → Fensterliste → Systemabschnitt → Uhr"
+    echo "  XP-Startmenü → Schnellstart → Fensterliste → Systemabschnitt → Uhr"
     echo "  30 px hoch, deckend, nicht schwebend."
     echo "Vorher wird automatisch gesichert."
     exit 0

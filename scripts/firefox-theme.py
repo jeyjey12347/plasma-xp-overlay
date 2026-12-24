@@ -212,7 +212,7 @@ def apply(profile, manifest, args):
     for name, content in files.items():
         (profile / name).parent.mkdir(parents=True, exist_ok=True)
         (profile / name).write_bytes(content)
-    print("Fertig. Firefox starten. Zurücknehmen: ./scripts/firefox-theme.py --remove")
+    print(f"Fertig. Firefox starten. Zurücknehmen: {sys.argv[0]} --remove")
 
 
 def remove(manifest, args):

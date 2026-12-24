@@ -25,6 +25,7 @@ Nie zuerst im echten Profil. Erst im zweiten Benutzerkonto oder in einer VM, dan
 | Symbole | `python3 tests/test-icons.py` | aktuell, `index.theme`, Aliase, alle Namen aus Plan, Startmenü, Dolphin-Seitenleiste und Infobereich, keine ungewollte Übernahme fremder Namen, nur Qt-sichere SVG-Mittel; mit PySide6 (`QT_PYTHON=…`) zeichnet und sucht zusätzlich Qt, mit PyGObject (`GI_PYTHON=…`) GTK 4 |
 | Alt-Tab, Klänge, Willkommen, globales Design | `python3 tests/test-lookandfeel.py` | Pakete aktuell; `defaults` und `install.sh` stellen dasselbe ein; alle Klangnamen von Plasma, WAV-Format, Lautstärke, kein Knacken; mit PySide6 laufen Fensterwechsler (Tasten, Maus, 0–30 Fenster) und Willkommen-Bildschirm in vier Größen. `--preview ORDNER` zeichnet beide |
 | Anmeldebildschirm | `python3 tests/test-sddm.py` | Paket; `sddm-theme.sh` in einem künstlichen Wurzelverzeichnis (ändert nichts Fremdes, Rücknahme, Vorrang anderer Dateien); mit PySide6 wird die echte Oberfläche bedient: Kennwort, Fehler, Benutzerwechsel, Sitzung, Ausschalten, sechs Bildschirmgrößen. `--preview ORDNER` zeichnet drei Bilder |
+| Frische Installation und Deinstallation | `python3 tests/test-package.py` | Paketinhalt; einrichten, aktivieren, Variante wechseln, entfernen – einmal mit leerem Home, einmal mit vorhandener Konfiguration. Danach ist jede Datei wie vorher |
 | Vorschau Symbole | `python3 tools/preview-icons.py` | zeichnet eine Übersicht aller Symbole mit Qt (PySide6) |
 | Firefox | `python3 tests/test-firefox.py` | Stil aktuell, nur normale Fenster, Kontraste; `firefox-theme.py` in künstlichen Profilen: Probelauf, Einrichten, Upgrade, Zurücknehmen (Profil danach wie vorher), fremde Dateien, laufendes Firefox, mehrere Profile. Prüft **nicht**, ob Firefox jede Regel anwendet |
 | Vorschau Firefox | `node tools/preview-firefox.js` | nachgebautes Browserfenster in Chromium (braucht playwright), kein Firefox-Screenshot |
@@ -202,6 +203,15 @@ Gilt für den ganzen Rechner, nicht nur für `xptest`. Vorher prüfen, dass `Str
 3. Prüfen: eigener Name und `xptest` in der Liste, Kennwortfeld sofort bereit, falsches Kennwort → gelbe Sprechblase, richtiges Kennwort → Anmeldung, Pfeiltasten wechseln den Benutzer, Sitzung unten rechts, Ausschalten-Dialog öffnen und abbrechen, Umlaute und Sonderzeichen im Kennwort.
 4. Einmal neu starten und wieder anmelden.
 5. Zurück: `sudo ./scripts/sddm-theme.sh --remove`.
+
+## Phase 9 – Abnahme (Paket, sauberer Testbenutzer)
+
+Den Testbenutzer neu anlegen (root) oder `xptest` vorher mit `./scripts/uninstall.sh --restore` aufräumen.
+
+1. Im eigenen Konto: `cd packaging && makepkg -si`.
+2. Als Testbenutzer in Plasma: `plasma-xp-overlay install --apply`, dann `plasma-xp-overlay layout --apply --replace`, ab- und anmelden, umsehen.
+3. `plasma-xp-overlay uninstall --restore`, ab- und anmelden: Plasma sieht aus wie vorher, auch die Taskleiste.
+4. Im eigenen Konto: `sudo pacman -R plasma-xp-overlay-git`.
 
 ## Testmatrix (ab Phase 1)
 

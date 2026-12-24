@@ -99,7 +99,7 @@ check_system() {
   Ich ändere keine fremden Dateien. Dort die Zeile Current=… unter [Theme] mit # auskommentieren, dann erneut starten."
 }
 need_root() {
-    [[ -n "$PREFIX" || $EUID -eq 0 ]] || die "Dafür sind root-Rechte nötig: sudo ./scripts/sddm-theme.sh --$mode"
+    [[ -n "$PREFIX" || $EUID -eq 0 ]] || die "Dafür sind root-Rechte nötig: sudo $0 --$mode"
 }
 # Entfernt die Dateien aus unserer Liste; Fremdes im Ordner bleibt liegen
 remove_theme() {
@@ -133,8 +133,8 @@ dry)
     while IFS= read -r line; do echo "      $line"; done <<< "$CONF_TEXT"
     echo
     echo "Vorhandene Dateien werden nicht geändert, SDDM wird nicht neu gestartet."
-    echo "Ansehen (ohne root):  ./scripts/sddm-theme.sh --preview"
-    echo "Einrichten:           sudo ./scripts/sddm-theme.sh --apply"
+    echo "Ansehen (ohne root):  $0 --preview"
+    echo "Einrichten:           sudo $0 --apply"
     ;;
 apply)
     need_root; check_source; check_target; check_system
@@ -148,7 +148,7 @@ apply)
     printf '%s\n' "$CONF_TEXT" > "$CONF"         # zuletzt: erst jetzt benutzt SDDM das Theme
     echo "Eingerichtet. Aktuelles Theme: $(show_effective)"
     echo "Es erscheint beim nächsten Abmelden oder Neustart."
-    echo "Zurück:  sudo ./scripts/sddm-theme.sh --remove"
+    echo "Zurück:  sudo $0 --remove"
     echo "Not-Aus: Strg+Alt+F3, anmelden, dann: sudo rm ${CONF#"$PREFIX"}"
     ;;
 remove)

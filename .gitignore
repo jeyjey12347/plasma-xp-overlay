@@ -6,6 +6,7 @@ build/
 packaging/*.pkg.tar.*
 packaging/pkg/
 packaging/src/
+packaging/plasma-xp-overlay-git/
 
 # Python
 __pycache__/

@@ -7,7 +7,7 @@
 #   ./scripts/install.sh --apply --variant olive # Farbvariante: blue (Standard), olive, silver
 #   ./scripts/install.sh --no-build              # vorhandenes build/ verwenden
 #
-# Installiert (Stand Phase 1):
+# Installiert:
 #   ~/.local/share/color-schemes/Luna{Blue,Olive,Silver}.colors
 #   ~/.local/share/wallpapers/XP-Meadow/
 #   ~/.icons/luna-cursors/
@@ -113,6 +113,8 @@ esac
 rel() { printf '%s' "${1#"$HOME"/}"; }
 
 # --- bauen ---------------------------------------------------------------------
+# Im installierten Paket liegt das Theme fertig gebaut bei, ohne tools/
+[[ -x "$ROOT/tools/build.sh" ]] || build=0
 if [[ $build -eq 1 ]]; then
     "$ROOT/tools/build.sh"
 fi
@@ -175,7 +177,7 @@ tmp_manifest="$(mktemp "$STATE/install-manifest.XXXXXX")"
 trap 'rm -f "$tmp_manifest"' EXIT
 {
     echo "# plasma-xp-overlay – installierte Dateien (f) und angelegte Ordner (d), relativ zu \$HOME"
-    echo "# installiert: $(date -Iseconds), Commit: $(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo unbekannt)"
+    echo "# installiert: $(date -Iseconds), Commit: $(cat "$ROOT/VERSION" 2>/dev/null || git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo unbekannt)"
 } > "$tmp_manifest"
 
 # legt fehlende Elternordner an und vermerkt sie

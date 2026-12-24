@@ -1,0 +1,41 @@
+# plasma-xp-overlay für Arch/CachyOS
+#
+# Bauen und installieren (im Ordner packaging/):   makepkg -si
+# Das Paket legt nur /usr/share/plasma-xp-overlay und den Befehl plasma-xp-overlay an. Aktiviert wird
+# nichts; das macht jeder Benutzer selbst mit „plasma-xp-overlay install --apply“.
+
+pkgname=plasma-xp-overlay-git
+pkgver=0.9.r0.g0000000
+pkgrel=1
+pkgdesc='KDE Plasma 6 im Stil von Windows XP „Luna“ (eigene Grafiken und Klänge, pro Benutzer aktivierbar)'
+arch=('any')
+url='https://github.com/jeyjey12347/plasma-xp-overlay'
+license=('GPL-2.0-or-later' 'LGPL-2.0-or-later' 'LGPL-2.1-or-later' 'CC-BY-SA-4.0' 'Bitstream-Vera')
+depends=('bash' 'plasma-workspace' 'plasma-desktop' 'kwin' 'aurorae' 'breeze-icons' 'fontconfig')
+makedepends=('git' 'python' 'librsvg' 'xorg-xcursorgen')
+optdepends=('kvantum: XP-Bedienelemente in Qt-Programmen'
+            'ttf-fira-sans: Schrift der Titelleisten'
+            'kde-gtk-config: GTK-Programme'
+            'qt6-tools: Taskleiste im XP-Aufbau (qdbus6)'
+            'sddm: Anmeldebildschirm'
+            'python: Firefox-Stil einrichten')
+provides=('plasma-xp-overlay')
+conflicts=('plasma-xp-overlay')
+install=plasma-xp-overlay.install
+source=("$pkgname::git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd "$pkgname"
+    printf '0.9.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+build() {
+    cd "$pkgname"
+    ./tools/build.sh
+}
+
+package() {
+    cd "$pkgname"
+    ./packaging/stage.sh "$pkgdir" "$pkgver"
+}
