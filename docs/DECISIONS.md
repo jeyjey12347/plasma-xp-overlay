@@ -2,6 +2,11 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Version 1.0 – 2026-12-24
+
+- **Tag `v1.0`:** alle Phasen und alle drei Farben sind vom Nutzer abgenommen.
+- **Paketversion** kommt jetzt aus dem letzten Tag (`1.0.r<Commits danach>.g<Commit>`) statt aus einer festen Zahl. Sie ist höher als die bisherigen `0.9.r…`, ein Upgrade läuft also normal. Der Paketname `plasma-xp-overlay-git` bleibt.
+
 ## Olivgrün und Silber vollständig – 2026-12-24
 
 **Wunsch des Nutzers:** „Oliv und Silber bauen“. **Abgenommen** vom Nutzer („Oliv und Silber passen“).
@@ -20,7 +25,7 @@ Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
 - **Das Paket legt nur bereit** (`/usr/share/plasma-xp-overlay`, Befehl `plasma-xp-overlay`) und installiert die Themes nicht systemweit. So bleibt es ein Overlay: Jeder Benutzer aktiviert selbst, Sicherung und Rücknahme laufen über dieselben Skripte wie aus dem Projektordner.
   - **Folge:** `pacman -R` nimmt nichts zurück, was Benutzer aktiviert haben; das Paket weist darauf hin.
-- **`plasma-xp-overlay-git`** statt fester Version: Es gibt noch keinen Versions-Tag.
+- **`plasma-xp-overlay-git`** statt fester Version: Damals gab es noch keinen Versions-Tag (seitdem `v1.0`).
 - **Deinstallationstest** vergleicht das ganze Home vorher und nachher. Übrig bleiben die Sicherungen und leere Standardordner (z. B. `~/.config/gtk-4.0`), die auch Plasma anlegt.
 - **Geprüft:** mit `makepkg` gebaut (Ubuntu-Container, `-d`, weil die Arch-Pakete dort fehlen), mit `pacman` in einen Testordner installiert und entfernt; der Test läuft auch mit dem Inhalt dieses Pakets.
 - **Ungeprüft:** Bauen mit Abhängigkeiten auf CachyOS und die Abnahme in einem frischen Plasma-Konto. Plasma-Befehle waren im Test Attrappen.
