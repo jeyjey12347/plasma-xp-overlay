@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.34"/><stop offset="0.6" stop-color="#000000" stop-opacity="0.16"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6FBFF"/><stop offset="0.35" stop-color="#C9DDEE"/><stop offset="0.7" stop-color="#E9F3FB"/><stop offset="1" stop-color="#9DB6CC"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6F7"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6E88C"/><stop offset="0.5" stop-color="#46B53A"/><stop offset="1" stop-color="#1F7D1C"/></linearGradient></defs>
+<ellipse cx="25" cy="43" rx="17" ry="3.4" fill="url(#g1)"/>
+<path d="M9,11 L13.4,41 Q24,45.6 34.6,41 L39,11 Z" fill="url(#g2)" stroke="#5C7690" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M11,15 L13.6,7.5 L21,4 L26.5,8 L33,4.6 L37,10.4 L36.6,16 Z" fill="url(#g3)" stroke="#7488A4" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M13.6,7.5 L20,11.4 L21,4 M26.5,8 L24.6,13 L33,4.6 M24.6,13 L36,11" fill="none" stroke="#A6B7CF" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M14,20 L22,17 L26,24 L18,28 Z M26,19 L34,17 L33.4,27 L27,28.6 Z" fill="#F4F8FD" stroke="#9FB3CC" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/>
+<path d="M9,11 Q9,15.8 24,15.8 T39,11" fill="none" stroke="#5C7690" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M9.6,12.6 Q12,17 24,17.1 T38.4,12.6" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<path d="M15.4,18.5 L18,39.6 M32.6,18.5 L30,39.6" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.65"/>
+<g transform="translate(24,29.6) rotate(0)">
+<path d="M-5.6,-2.2 L-2.4,-7.4 Q-1.8,-8.4 -0.6,-8.4 L2.2,-8.4 L3.8,-5.7 L5.6,-6.7 L4.3,-1.9 L-0.5,-3.2 L1.2,-4.2 L0.2,-5.8 L-2.8,-0.6 Z" fill="url(#g4)" stroke="#1C6A1A" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(24,29.6) rotate(120)">
+<path d="M-5.6,-2.2 L-2.4,-7.4 Q-1.8,-8.4 -0.6,-8.4 L2.2,-8.4 L3.8,-5.7 L5.6,-6.7 L4.3,-1.9 L-0.5,-3.2 L1.2,-4.2 L0.2,-5.8 L-2.8,-0.6 Z" fill="url(#g4)" stroke="#1C6A1A" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(24,29.6) rotate(240)">
+<path d="M-5.6,-2.2 L-2.4,-7.4 Q-1.8,-8.4 -0.6,-8.4 L2.2,-8.4 L3.8,-5.7 L5.6,-6.7 L4.3,-1.9 L-0.5,-3.2 L1.2,-4.2 L0.2,-5.8 L-2.8,-0.6 Z" fill="url(#g4)" stroke="#1C6A1A" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

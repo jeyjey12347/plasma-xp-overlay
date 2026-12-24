@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<g transform="translate(6,6)">
+<path d="M1.5,1.5 L34.5,34.5 M34.5,1.5 L1.5,34.5" fill="none" stroke="#7E1204" stroke-width="8.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1.5,1.5 L34.5,34.5 M34.5,1.5 L1.5,34.5" fill="none" stroke="#F0452A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

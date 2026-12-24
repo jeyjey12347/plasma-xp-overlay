@@ -18,7 +18,7 @@
         "License": "GPL-2.0+",
         "Name": "XP Start Menu",
         "Name[de]": "XP-Startmenü",
-        "Version": "0.4",
+        "Version": "0.5",
         "Website": "https://github.com/jeyjey12347/plasma-xp-overlay"
     },
     "X-Plasma-API-Minimum-Version": "6.0",

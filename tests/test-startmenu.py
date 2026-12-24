@@ -8,7 +8,7 @@ Abnahme auf dem Zielrechner (docs/TESTING.md, Phase 5).
 
 Aufruf: python3 tests/test-startmenu.py              (QT_PYTHON=… für ein Python mit PySide6)
         … --preview DATEI.png [--search|--programs]  zeichnet das Menü, statt zu prüfen
-          Symbole aus XP_TEST_ICONS=<Ordner mit SVGs>, weitere Schriften aus XP_TEST_FONTS=<Ordner>,
+          Symbole aus XP_TEST_ICONS=<Icon-Theme>[:<Ersatz-Theme>], weitere Schriften aus XP_TEST_FONTS=<Ordner>,
           Größe über QT_SCALE_FACTOR
 """
 import os

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.34"/><stop offset="0.6" stop-color="#000000" stop-opacity="0.16"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6F7"/></linearGradient><radialGradient id="g3" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CBDDF5"/></radialGradient></defs>
+<ellipse cx="24" cy="42.5" rx="18" ry="3.2" fill="url(#g1)"/>
+<g transform="translate(12,4)">
+<path d="M0,0 H17 L24,7 V31 H0 Z" fill="url(#g2)" stroke="#33415E" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M17,0 V7 H24 Z" fill="#B9CBEB" stroke="#33415E" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M3,9.5 H21" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,12.9 H21" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,16.3 H17" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,19.7 H21" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,23.1 H21" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,26.5 H17" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+</g>
+<g transform="translate(6,10)">
+<path d="M0,0 H17 L24,7 V31 H0 Z" fill="url(#g2)" stroke="#33415E" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M17,0 V7 H24 Z" fill="#B9CBEB" stroke="#33415E" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M3,9.5 H21" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,12.9 H21" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,16.3 H17" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,19.7 H21" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,23.1 H21" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,26.5 H17" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+</g>
+<ellipse cx="34" cy="32.4" rx="10.6" ry="10.6" fill="url(#g3)" stroke="#2B4C8F" stroke-width="2.2"/>
+<path d="M41.63,32.40 L42.48,32.40" fill="none" stroke="#5B7FBE" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M40.61,36.22 L41.34,36.64" fill="none" stroke="#5B7FBE" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M37.82,39.01 L38.24,39.74" fill="none" stroke="#5B7FBE" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M34.00,40.03 L34.00,40.88" fill="none" stroke="#5B7FBE" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M30.18,39.01 L29.76,39.74" fill="none" stroke="#5B7FBE" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M27.39,36.22 L26.66,36.64" fill="none" stroke="#5B7FBE" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M26.37,32.40 L25.52,32.40" fill="none" stroke="#5B7FBE" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M27.39,28.58 L26.66,28.16" fill="none" stroke="#5B7FBE" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M30.18,25.79 L29.76,25.06" fill="none" stroke="#5B7FBE" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M34.00,24.77 L34.00,23.92" fill="none" stroke="#5B7FBE" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M37.82,25.79 L38.24,25.06" fill="none" stroke="#5B7FBE" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M40.61,28.58 L41.34,28.16" fill="none" stroke="#5B7FBE" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M34,32.4 V26.04 M34,32.4 L38.452,34.732" fill="none" stroke="#B5250C" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

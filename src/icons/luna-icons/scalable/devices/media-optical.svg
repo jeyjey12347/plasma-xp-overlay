@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.34"/><stop offset="0.6" stop-color="#000000" stop-opacity="0.16"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDFEFF"/><stop offset="0.3" stop-color="#C9D3E4"/><stop offset="0.5" stop-color="#F5F8FC"/><stop offset="0.7" stop-color="#B5C2D8"/><stop offset="1" stop-color="#EEF2F8"/></linearGradient></defs>
+<g transform="scale(0.3333)">
+<ellipse cx="24" cy="43.5" rx="15" ry="2.8" fill="url(#g1)"/>
+<ellipse cx="24" cy="24" rx="18" ry="18.0" fill="url(#g2)" stroke="#5B6880" stroke-width="1.2"/>
+<path d="M24,24 L41.1,20.4 L38.04,13.56 Z" fill="#8FE0B8" opacity="0.55"/>
+<path d="M24,24 L38.04,13.56 L33,8.88 Z" fill="#9FC4FF" opacity="0.65"/>
+<path d="M24,24 L6.9,27.6 L9.96,34.44 Z" fill="#FFC79A" opacity="0.55"/>
+<path d="M24,24 L9.96,34.44 L15,39.12 Z" fill="#E3A6EE" opacity="0.55"/>
+<ellipse cx="24" cy="24" rx="6.12" ry="6.12" fill="#E3E9F2" stroke="#8592AA" stroke-width="0.9"/>
+<ellipse cx="24" cy="24" rx="2.6999999999999997" ry="2.6999999999999997" fill="#FFFFFF" stroke="#5B6880" stroke-width="1"/>
+</g>
+</svg>

@@ -371,17 +371,22 @@ class Plasmoid(QObject):
 
 
 class IconProvider(QQuickImageProvider):
-    """Symbole aus $XP_TEST_ICONS (Ordner mit Breeze-SVGs, nur für die Vorschau), sonst leer."""
+    """Symbole aus $XP_TEST_ICONS (Icon-Theme-Ordner, mit „:“ getrennt, der erste gewinnt; nur für
+    die Vorschau), sonst leer."""
 
     def __init__(self, folder):
         super().__init__(QQuickImageProvider.ImageType.Pixmap)
-        self.folder = Path(folder) if folder else None
+        self.folders = [Path(f) for f in (folder or "").split(":") if f]
 
     def requestPixmap(self, name, size, requested):
         want = max(requested.width(), 16)
-        found = sorted(self.folder.rglob(name + ".svg"), key=lambda p: abs(int(p.parent.name) - want)) if self.folder else []
+
+        def distance(path):
+            size = next((int(p) for p in path.parts[-3:-1] if p.isdigit()), want)     # scalable passt immer
+            return size < want, abs(size - want)
+        found = next((min(hits, key=distance) for f in self.folders if (hits := list(f.rglob(name + ".svg")))), None)
         if found:
-            reader = QImageReader(str(found[0]))
+            reader = QImageReader(str(found))
             reader.setScaledSize(QSize(want, want))
             return QPixmap.fromImage(reader.read())
         pixmap = QPixmap(want, want)

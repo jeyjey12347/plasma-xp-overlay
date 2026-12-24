@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.34"/><stop offset="0.6" stop-color="#000000" stop-opacity="0.16"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEB9E"/><stop offset="1" stop-color="#DDA22C"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#FFFAD8"/><stop offset="0.18" stop-color="#FFEB9E"/><stop offset="1" stop-color="#F4C44C"/></linearGradient><radialGradient id="g4" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="0.55" stop-color="#CBE4FF" stop-opacity="0.85"/><stop offset="1" stop-color="#7FB2F0" stop-opacity="0.85"/></radialGradient></defs>
+<g transform="matrix(0.985,-0.055,0.02,0.985,0,1.6)">
+<ellipse cx="25" cy="42" rx="21" ry="3.6" fill="url(#g1)"/>
+<path d="M4.5,37.5 V11.5 Q4.5,9.5 6.5,9.5 H16.2 Q17.6,9.5 18.4,10.8 L20,13.5 H39.5 Q41.5,13.5 41.5,15.5 V37.5 Z" fill="url(#g2)" stroke="#9A6A16" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M6,13 V12 Q6,11 7,11 H16 L18.6,15 H39 Q40,15 40,16" fill="none" stroke="#FFFAD8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<path d="M4.5,20.5 Q4.5,18.5 6.5,18.5 H41.5 Q43.5,18.5 43.5,20.5 V38.5 Q43.5,40.5 41.5,40.5 H6.5 Q4.5,40.5 4.5,38.5 Z" fill="url(#g3)" stroke="#9A6A16" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M5.9,37.5 V21 Q5.9,19.9 7,19.9 H41" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<path d="M8,39.1 H41 Q42.1,39.1 42.1,38 V23" fill="none" stroke="#DDA22C" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+</g>
+<g transform="translate(20,18) scale(1.02)">
+<path d="M16.2,16.2 L24,24" fill="none" stroke="#6B3B12" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16.8,16.8 L23.8,23.8" fill="none" stroke="#D9923F" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M13.8,13.8 L16.4,16.4" fill="none" stroke="#5B6478" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="9.4" cy="9.4" rx="8" ry="8" fill="url(#g4)" stroke="#4B5670" stroke-width="2.6"/>
+<ellipse cx="9.4" cy="9.4" rx="8" ry="8" fill="none" stroke="#C6CEDC" stroke-width="1.0"/>
+<path d="M4.6,8.6 Q5.4,5 9,4.4" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

@@ -109,13 +109,19 @@ add_gsetting() {
 if command -v gsettings >/dev/null 2>&1; then
     if [[ -f "$target/GSETTINGS.tsv" ]]; then
         while IFS=$'\t' read -r key value; do
-            [[ "$key" == gtk-theme || "$key" == overlay-scrolling ]] || die "Unzulässiger gsettings-Schlüssel in der Sicherung: $key"
+            [[ "$key" == gtk-theme || "$key" == icon-theme || "$key" == overlay-scrolling ]] || die "Unzulässiger gsettings-Schlüssel in der Sicherung: $key"
             add_gsetting "$key" "$value"
         done < "$target/GSETTINGS.tsv"
     elif [[ "$(gsettings get "$G_SCHEMA" gtk-theme 2>/dev/null)" == "'Luna'" ]]; then
         old_theme="$(sed -n 's/^gtk-theme-name=//p' "$target/files/.config/gtk-3.0/settings.ini" 2>/dev/null | head -n1 | tr -cd 'A-Za-z0-9 ._-')" || true
         add_gsetting gtk-theme "'${old_theme:-Breeze}'"
         add_gsetting overlay-scrolling true
+    fi
+    # Sicherungen von vor Phase 6 kennen das GTK-Symbolthema nicht: dann gilt das von Plasma
+    if ! grep -qs $'^icon-theme\t' "$target/GSETTINGS.tsv" \
+       && [[ "$(gsettings get "$G_SCHEMA" icon-theme 2>/dev/null)" == "'luna-icons'" ]]; then
+        old_icons="$(sed -n '/^\[Icons\]/,/^\[/s/^Theme=//p' "$target/files/.config/kdeglobals" 2>/dev/null | head -n1 | tr -cd 'A-Za-z0-9 ._-')" || true
+        add_gsetting icon-theme "'${old_icons:-breeze}'"
     fi
 fi
 
@@ -221,6 +227,13 @@ done
 
 restart_plasma
 trap - EXIT
+
+if command -v dbus-send >/dev/null 2>&1; then
+    # laufende Programme laden ihre Symbole neu (Gruppen 0–5 wie KIconLoader::emitChange)
+    for group in 0 1 2 3 4 5; do
+        dbus-send --session --type=signal /KIconLoader org.kde.KIconLoader.iconChanged "int32:$group" >/dev/null 2>&1 || true
+    done
+fi
 
 if command -v qdbus6 >/dev/null 2>&1 && [[ $restart -eq 1 ]]; then
     qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true

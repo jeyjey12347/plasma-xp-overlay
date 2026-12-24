@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEB9E"/><stop offset="1" stop-color="#DDA22C"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFAD8"/><stop offset="0.25" stop-color="#FFEB9E"/><stop offset="1" stop-color="#F4C44C"/></linearGradient></defs>
+<path d="M1.5,13 V3.5 Q1.5,2.5 2.5,2.5 H6 L7.5,4.5 H13.5 Q14.5,4.5 14.5,5.5 V13 Z" fill="url(#g1)" stroke="#9A6A16" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1.5,6.5 H14.5 V12.5 Q14.5,13.5 13.5,13.5 H2.5 Q1.5,13.5 1.5,12.5 Z" fill="url(#g2)" stroke="#9A6A16" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2.5,12.5 V7.5 H13.5" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt" opacity="0.75"/>
+<path d="M12,0.4 L12.69,2.74 L14.83,1.57 L13.66,3.71 L16,4.4 L13.66,5.09 L14.83,7.23 L12.69,6.06 L12,8.4 L11.31,6.06 L9.17,7.23 L10.34,5.09 L8,4.4 L10.34,3.71 L9.17,1.57 L11.31,2.74 Z" fill="#FFE45C" stroke="#B97608" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

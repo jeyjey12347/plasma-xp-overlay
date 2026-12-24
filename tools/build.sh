@@ -8,6 +8,7 @@
 #   build/color-schemes/Luna{Blue,Olive,Silver}.colors
 #   build/wallpapers/XP-Meadow/            (Plasma-Wallpaper-Paket)
 #   build/icons/luna-cursors/              (Xcursor- und SVG-Zeiger)
+#   build/icons/luna-icons/                (Symbole)
 #   build/plasma/desktoptheme/luna-blue/   (Plasma-Style)
 #   build/plasma/plasmoids/org.xpoverlay.*/ (XP-Taskleiste und XP-Startmenü)
 #   build/fonts/plasma-xp-overlay/          (Tahoma-Nachbau aus Wine, LGPL-2.1-or-later)
@@ -33,6 +34,7 @@ python3 "$ROOT/tools/make-plasma-style.py" --check >/dev/null || die "Plasma-Sty
 python3 "$ROOT/tools/make-aurorae.py" --check >/dev/null || die "Fensterdekoration veraltet: python3 tools/make-aurorae.py"
 python3 "$ROOT/tools/make-kvantum.py" --check >/dev/null || die "Kvantum-Theme veraltet: python3 tools/make-kvantum.py"
 python3 "$ROOT/tools/make-startmenu.py" --check >/dev/null || die "Startmenü-Farben veraltet: python3 tools/make-startmenu.py"
+python3 "$ROOT/tools/make-icons.py" --check >/dev/null || die "Symbole veraltet: python3 tools/make-icons.py"
 python3 "$ROOT/tools/make-gtk.py" --check >/dev/null || die "GTK-Theme veraltet: python3 tools/make-gtk.py"
 
 rm -rf "$BUILD"
@@ -54,6 +56,9 @@ rsvg-convert -w 400 -h 225 "$wp_src/meadow.svg" -o "$wp_out/contents/screenshot.
 
 echo "Mauszeiger …"
 python3 "$ROOT/tools/make-cursors.py" --out "$BUILD/icons/luna-cursors"
+
+echo "Symbole …"
+cp -a "$ROOT"/src/icons/luna-icons "$BUILD/icons/"
 
 echo "Plasma-Style …"
 mkdir -p "$BUILD/plasma/desktoptheme"

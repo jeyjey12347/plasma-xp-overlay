@@ -29,7 +29,7 @@ case "$1" in
 esac
 EOS
 chmod +x "$TMP/bin/gsettings"
-echo "'Breeze'" > "$GSET/gtk-theme"; echo true > "$GSET/overlay-scrolling"
+echo "'Breeze'" > "$GSET/gtk-theme"; echo "'breeze-dark'" > "$GSET/icon-theme"; echo true > "$GSET/overlay-scrolling"
 export PATH="$TMP/bin:$PATH"
 
 pass=0
@@ -54,6 +54,7 @@ check "Ordner kdedefaults gesichert" test -f "$dir/files/.config/kdedefaults/kde
 check "Symlink als Inhalt gesichert" test ! -L "$dir/files/.config/plasmarc"
 check "fehlende Datei als absent vermerkt" grep -q $'^absent\tfile\t.config/Kvantum/kvantum.kvconfig' "$dir/MANIFEST.tsv"
 check "GTK-Werte aus gsettings gesichert" grep -qx $'gtk-theme\t\'Breeze\'' "$dir/GSETTINGS.tsv"
+check "  … auch das Symbolthema" grep -qx $'icon-theme\t\'breeze-dark\'' "$dir/GSETTINGS.tsv"
 check "Label wird abgelehnt, wenn ungültig" bash -c "! '$BACKUP' --label 'a b' --quiet 2>/dev/null"
 
 echo "2) Theme \"anwenden\" (simuliert)"
@@ -67,7 +68,7 @@ mkdir -p "$HOME/.config/Kvantum"
 echo "theme=Luna" > "$HOME/.config/Kvantum/kvantum.kvconfig"
 echo "* {}" > "$HOME/.config/gtk-3.0/gtk.css"
 
-echo "'Luna'" > "$GSET/gtk-theme"; echo false > "$GSET/overlay-scrolling"
+echo "'Luna'" > "$GSET/gtk-theme"; echo "'luna-icons'" > "$GSET/icon-theme"; echo false > "$GSET/overlay-scrolling"
 
 echo "3) Probelauf ändert nichts"
 before="$(sha256sum "$HOME/.config/kdeglobals")"
@@ -85,7 +86,7 @@ check "Symlink bleibt Symlink" test -L "$HOME/.config/plasmarc"
 check "Symlink-Ziel wiederhergestellt" grep -qx "theme=KvFlat" "$TMP/dotfiles/plasmarc"
 check "nachträglich angelegte Datei entfernt" test ! -e "$HOME/.config/Kvantum/kvantum.kvconfig"
 check "gtk.css entfernt" test ! -e "$HOME/.config/gtk-3.0/gtk.css"
-check "GTK-Werte zurückgesetzt" bash -c "grep -q Breeze '$GSET/gtk-theme' && grep -qx true '$GSET/overlay-scrolling'"
+check "GTK-Werte zurückgesetzt" bash -c "grep -q Breeze '$GSET/gtk-theme' && grep -q breeze-dark '$GSET/icon-theme' && grep -qx true '$GSET/overlay-scrolling'"
 pre="$(find "$HOME/.local/share/plasma-xp-overlay" -maxdepth 1 -name '*-pre-restore*' | head -n1)"
 check "pre-restore-Sicherung angelegt" test -n "$pre"
 check "pre-restore enthält die entfernte Datei" grep -q Luna "$pre/files/.config/Kvantum/kvantum.kvconfig"
@@ -107,6 +108,12 @@ rm "$dir/GSETTINGS.tsv"
 mkdir -p "$dir/files/.config/gtk-3.0"; printf '[Settings]\ngtk-theme-name=Adwaita\n' > "$dir/files/.config/gtk-3.0/settings.ini"
 "$RESTORE" "${RESTORE_OPTS[@]}" "$(basename "$dir")" >/dev/null
 check "Theme-Name aus der gesicherten settings.ini" grep -qx "'Adwaita'" "$GSET/gtk-theme"
+
+echo "'luna-icons'" > "$GSET/icon-theme"
+printf "gtk-theme\t'Breeze'\n" > "$dir/GSETTINGS.tsv"
+printf '[Icons]\nTheme=breeze-dark\n' > "$dir/files/.config/kdeglobals"
+"$RESTORE" "${RESTORE_OPTS[@]}" "$(basename "$dir")" >/dev/null 2>&1 || true     # Prüfsumme passt absichtlich nicht
+check "Sicherung ohne Symbolthema: Name aus der gesicherten kdeglobals" grep -qx "'breeze-dark'" "$GSET/icon-theme"
 
 echo "7) Fehlerfälle"
 check "unbekannte Sicherung wird abgelehnt" bash -c "! '$RESTORE' --yes --no-restart gibtsnicht 2>/dev/null"

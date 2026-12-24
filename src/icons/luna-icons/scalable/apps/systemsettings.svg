@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.34"/><stop offset="0.6" stop-color="#000000" stop-opacity="0.16"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF3FF"/><stop offset="1" stop-color="#8FB6EE"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E9BFA"/><stop offset="1" stop-color="#1F52B8"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFBFC"/><stop offset="0.5" stop-color="#CFD3DC"/><stop offset="1" stop-color="#8F96A6"/></linearGradient><radialGradient id="g5" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFF3B8"/><stop offset="0.6" stop-color="#F3B832"/><stop offset="1" stop-color="#C77F0C"/></radialGradient></defs>
+<ellipse cx="24" cy="42.5" rx="20" ry="3.4" fill="url(#g1)"/>
+<path d="M5,10 Q5,8 7,8 H37 Q39,8 39,10 V34 Q39,36 37,36 H7 Q5,36 5,34 Z" fill="url(#g2)" stroke="#2B4C8F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="5" y="8" width="34" height="5.6" fill="url(#g3)" stroke="#2B4C8F" stroke-width="1.2" rx="1" ry="1"/>
+<path d="M9.5,18 H30" fill="none" stroke="#5B7FBE" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14" y="15.8" width="3.8" height="4.4" fill="url(#g4)" stroke="#33415E" stroke-width="0.9" rx="0.6" ry="0.6"/>
+<path d="M9.5,23.4 H30" fill="none" stroke="#5B7FBE" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24" y="21.2" width="3.8" height="4.4" fill="url(#g4)" stroke="#33415E" stroke-width="0.9" rx="0.6" ry="0.6"/>
+<path d="M9.5,28.8 H30" fill="none" stroke="#5B7FBE" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="18" y="26.6" width="3.8" height="4.4" fill="url(#g4)" stroke="#33415E" stroke-width="0.9" rx="0.6" ry="0.6"/>
+<path d="M42.6,30.42 L45.36,30.78 L45.36,34.22 L42.6,34.58 L41.7,36.76 L43.4,38.97 L40.97,41.4 L38.76,39.7 L36.58,40.6 L36.22,43.36 L32.78,43.36 L32.42,40.6 L30.24,39.7 L28.03,41.4 L25.6,38.97 L27.3,36.76 L26.4,34.58 L23.64,34.22 L23.64,30.78 L26.4,30.42 L27.3,28.24 L25.6,26.03 L28.03,23.6 L30.24,25.3 L32.42,24.4 L32.78,21.64 L36.22,21.64 L36.58,24.4 L38.76,25.3 L40.97,23.6 L43.4,26.03 L41.7,28.24 Z" fill="url(#g5)" stroke="#7A4C05" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="34.5" cy="32.5" rx="4" ry="4" fill="#DDE9FB" stroke="#7A4C05" stroke-width="1.1"/>
+</svg>

@@ -2,6 +2,49 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Phase 6 – Symbole – 2026-12-24
+
+Freigegeben vom Nutzer („Startmenü passt weiter“).
+
+### Aufbau
+
+- **Eigenes Theme `luna-icons`, alles Fehlende aus Breeze.** `tools/make-icons.py` zeichnet alle Symbole selbst (leicht schräg von oben, weiche Verläufe, dunkle Kontur). Keine Microsoft-Grafik, nichts nachgezeichnet. Alle sechs Stufen aus dem Plan sind abgedeckt, dazu Werkzeugleiste (Zurück, Vorwärts, Kopieren …) und Meldungen.
+- **Zwei Zeichnungen**, wo klein und groß nötig sind: 16er-Raster bis 22 px, 48er-Raster ab 23 px. Einfache Zeichen haben eine Zeichnung für alle Größen.
+- **Aliase** sind Symlinks, wie bei Breeze.
+- `FollowsColorScheme=true` steht im Theme, obwohl unsere Symbole feste Farben haben: KDE färbt sonst auch die geerbten einfarbigen Breeze-Symbole nicht mehr um (`KIconLoaderPrivate::createIconImage` fragt nur das aktive Theme). Auf der blauen Taskleiste wären sie dunkel.
+- Ort: `~/.local/share/icons/luna-icons`. Anders als bei den Zeigern findet Plasma Symbole dort.
+
+### Regel für neue Namen
+
+KDE und Qt kürzen einen Namen Stück für Stück am „-“ und suchen jede Kürzung zuerst **in unserem** Theme, erst danach in Breeze (`KIconLoaderPrivate::findMatchingIcon`, kiconthemes 6.33). Ein Name nimmt also alle längeren mit:
+
+- **`preferences-system` gibt es deshalb bewusst nicht**: Es hätte Dutzenden Seiten der Systemeinstellungen dasselbe Bild gegeben. Die Systemsteuerung im Startmenü nutzt `systemsettings`.
+- Ebenso fehlen `network-wireless` (hätte Bluetooth übernommen) und `battery`.
+- Wo ein übernommener Name etwas anderes bedeutet, gibt es ein eigenes Bild: Schloss (`…-locked`), Warnung (`…-limited`), „Standby gesperrt“, Ruhezustand, neuer Ordner, farbige Ordner.
+- Hingenommen: Sonderordner (Git, Docker, Spiele …) sehen wie normale Ordner aus; das Akkusymbol zeigt das Energieprofil nicht mehr an (steht im Tooltip); Quelltexte zeigen das Textsymbol.
+
+`tests/test-icons.py` bildet diese Regel nach und prüft beide Richtungen.
+
+### Infobereich
+
+Plasma fragt dort `…-symbolic`. Fehlt das in unserem Theme, nimmt KDE dort dieselbe Datei ohne diesen Zusatz. Lautstärke, Netzwerk und Akku sind deshalb farbig wie in XP. Übrige Symbole im Infobereich (Zwischenablage, Bluetooth …) bleiben die weißen von Breeze.
+
+### Programme
+
+Dolphin, Konsole, KCalc und KWrite bekommen XP-artige Symbole (Explorer, Eingabeaufforderung, Rechner, Editor). Andere Programme (Firefox, Thunderbird, Kate …) behalten ihr eigenes Zeichen.
+
+### Aktivieren und Zurücknehmen
+
+- `install.sh --apply` nutzt `plasma-changeicons`, das Hilfsprogramm der Systemeinstellungen, und prüft das Ergebnis. Fehlt es, schreibt das Skript `kdeglobals` direkt mit `--notify`. Danach laden laufende Programme ihre Symbole neu.
+- GTK-Programme übernehmen das Theme über Plasmas Dienst kde-gtk-config.
+- Sichern und Zurückspielen umfassen jetzt auch das GTK-Symbolthema (`icon-theme`). Bei älteren Sicherungen gilt der Name aus der gesicherten `kdeglobals`.
+- **Kein Symbol-Cache:** `gtk-update-icon-cache` läuft nur im Test. Ein Cache im Benutzerordner stünde nicht im Manifest und würde nach einem Update neue Symbole verstecken.
+- Dabei gefunden und behoben: `uninstall.sh --dry-run` brach bei vielen Dateien ab (`printf | head` mit `pipefail`).
+
+### Geprüft und offen
+
+Mit Qt 6.12.1 und GTK 4 gezeichnet und gesucht, dazu nach dem Umschreiben, das KDE für Farbschemas macht. Kein Plasma verfügbar, daher am echten System zu prüfen: Wechsel in laufenden Programmen, Infobereich, Dolphin bei 120 %.
+
 ## Phase 5 – Zweispaltiges Startmenü – 2026-12-24
 
 Freigegeben vom Nutzer („ja ok dann mach weiter“), vorgezogen vor Firefox (4b) und Symbole (6).

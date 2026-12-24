@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#F58A6C"/><stop offset="0.5" stop-color="#DD3B1E"/><stop offset="1" stop-color="#A91D08"/></linearGradient></defs>
+<rect x="3.5" y="3.5" width="41" height="41" fill="url(#g1)" stroke="#7E1204" stroke-width="1.4" rx="6" ry="6"/>
+<rect x="5.4" y="5.4" width="37.2" height="37.2" fill="none" stroke="#FFFFFF" stroke-width="1.4" rx="4.6" ry="4.6" opacity="0.6"/>
+<path d="M7,20 V11 Q7,7 11,7 H37 Q41,7 41,11 V16 Q24,14 7,20 Z" fill="#FFFFFF" opacity="0.22"/>
+<path d="M17,15.6 A12,12 0 1 0 31,15.6" fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M24,10.4 V23" fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

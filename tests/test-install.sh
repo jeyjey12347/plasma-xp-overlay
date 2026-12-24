@@ -12,7 +12,7 @@ INSTALL="$ROOT/scripts/install.sh"
 UNINSTALL="$ROOT/scripts/uninstall.sh"
 
 need_build=0
-for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors plasma/desktoptheme/luna-blue \
+for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors icons/luna-icons plasma/desktoptheme/luna-blue \
             plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu \
             fonts/plasma-xp-overlay aurorae/themes/LunaBlue kvantum/Luna themes/Luna; do
     [[ -e "$ROOT/build/$part" ]] || need_build=1
@@ -58,8 +58,17 @@ unset XCURSOR_PATH
 # shellcheck disable=SC2016  # $FAKE_FIRA soll erst im Platzhalter-Skript ausgewertet werden
 printf '#!/bin/sh\n[ "$FAKE_FIRA" = 1 ] && echo "Fira Sans"\nexit 0\n' > "$TMP/bin/fc-list"; chmod +x "$TMP/bin/fc-list"
 export FAKE_FIRA=1
-# kreadconfig6 meldet "nichts aktiv"
-printf '#!/bin/sh\nexit 0\n' > "$TMP/bin/kreadconfig6"; chmod +x "$TMP/bin/kreadconfig6"
+# plasma-changeicons wie in Plasma 6.8.4: schreibt kdeglobals [Icons] Theme, Rückgabewert immer 0.
+# kreadconfig6 liest hier nur diesen einen Wert, sonst meldet es „nichts aktiv“.
+export XPO_LIBEXEC_DIRS="$TMP/libexec" ICONTHEME="$TMP/icontheme"
+mkdir -p "$TMP/libexec"
+printf '#!/bin/sh\necho "plasma-changeicons $*" >> "%s"\necho "$1" > "%s"\n' "$LOG" "$ICONTHEME" > "$TMP/libexec/plasma-changeicons"
+chmod +x "$TMP/libexec/plasma-changeicons"
+cat > "$TMP/bin/kreadconfig6" <<'EOS'
+#!/bin/sh
+[ "$*" = "--file kdeglobals --group Icons --key Theme" ] && cat "$ICONTHEME" 2>/dev/null
+exit 0
+EOS
 # gsettings mit eigenem Speicher, damit der Test nie die echten GTK-Einstellungen ändert
 export GSET="$TMP/gsettings"; mkdir -p "$GSET"
 cat > "$TMP/bin/gsettings" <<'EOS'
@@ -71,7 +80,8 @@ case "$1" in
 esac
 EOS
 chmod +x "$TMP/bin/gsettings"
-echo "'Breeze'" > "$GSET/gtk-theme"; echo true > "$GSET/overlay-scrolling"
+chmod +x "$TMP/bin/kreadconfig6"
+echo "'Breeze'" > "$GSET/gtk-theme"; echo "'breeze-dark'" > "$GSET/icon-theme"; echo true > "$GSET/overlay-scrolling"
 export PATH="$TMP/bin:$PATH"
 # Kvantum-Modul für Qt 6: nur vorhanden, wenn styles/libkvantum.so in diesem Ordner liegt
 export XPO_QT_PLUGIN_DIRS="$TMP/qtplugins"
@@ -98,7 +108,10 @@ check "Wallpaper-Paket installiert" test -f "$DATA/wallpapers/XP-Meadow/contents
 check "Zeiger installiert" test -f "$ICONS/luna-cursors/cursors/default"
 check "Zeiger-Alias als Symlink" test -L "$ICONS/luna-cursors/cursors/left_ptr"
 check "SVG-Zeiger für Plasma 6 installiert" test -f "$ICONS/luna-cursors/cursors_scalable/default/metadata.json"
-check "nichts unter ~/.local/share/icons" test ! -e "$DATA/icons"
+check "keine Zeiger unter ~/.local/share/icons" test ! -e "$DATA/icons/luna-cursors"
+check "Symbole installiert" test -f "$DATA/icons/luna-icons/index.theme" -a -f "$DATA/icons/luna-icons/48/places/folder.svg"
+check "  … Alias als Symlink, zeigt auf eine Datei" test -L "$DATA/icons/luna-icons/48/places/inode-directory.svg" -a -f "$DATA/icons/luna-icons/48/places/inode-directory.svg"
+check "  … und im Manifest" grep -qx "f .local/share/icons/luna-icons/48/places/inode-directory.svg" "$M"
 check "Plasma-Style installiert" test -f "$DATA/plasma/desktoptheme/luna-blue/widgets/tasks.svg"
 check "Plasma-Style: solid-Varianten installiert" test -f "$DATA/plasma/desktoptheme/luna-blue/solid/widgets/panel-background.svg"
 check "XP-Taskleiste installiert" test -f "$DATA/plasma/plasmoids/org.xpoverlay.panel/contents/ui/main.qml"
@@ -136,6 +149,8 @@ check "Plasma-Style für olive noch nicht da → nicht aktiviert" bash -c "! gre
 : > "$LOG"
 "$INSTALL" --no-build --apply >/dev/null
 check "Plasma-Style luna-blue aktiviert" grep -qx "plasma-apply-desktoptheme luna-blue" "$LOG"
+check "Symbole über plasma-changeicons aktiviert" bash -c "grep -qx 'plasma-changeicons luna-icons' '$LOG' && ! grep -q 'group Icons' '$LOG'"
+check "  … laufende Programme laden neu" test "$(grep -c 'org.kde.KIconLoader.iconChanged int32:' "$LOG")" -eq 6
 check "Schrift Tahoma 8 pt gesetzt" grep -qx "kwriteconfig6 --file kdeglobals --group General --key font Tahoma,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" "$LOG"
 check "  … Festbreitenschrift unverändert" bash -c "! grep -q 'key fixed' '$LOG'"
 check "Fensterdekoration: Bibliothek Aurorae v2" grep -qx "kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae.v2" "$LOG"
@@ -152,8 +167,12 @@ check "  … feste Bildlaufleisten" bash -c "grep -qx false '$GSET/overlay-scrol
 : > "$LOG"
 mv "$TMP/bin/dbus-send" "$TMP/dbus-send.bak"
 printf '#!/bin/sh\nexit 1\n' > "$TMP/bin/dbus-send"; chmod +x "$TMP/bin/dbus-send"
+mv "$TMP/libexec/plasma-changeicons" "$TMP/changeicons.bak"; rm -f "$ICONTHEME"
 check "ohne den Dienst: Aktivieren trotzdem erfolgreich" bash -c "'$INSTALL' --no-build --apply >/dev/null 2>&1"
 check "  … Theme direkt gesetzt" bash -c "grep -qx \"'Luna'\" '$GSET/gtk-theme' && grep -qx 'kwriteconfig6 --file $HOME/.config/gtk-4.0/settings.ini --group Settings --key gtk-theme-name Luna' '$LOG'"
+check "  … Symbole für GTK direkt gesetzt" bash -c "grep -qx \"'luna-icons'\" '$GSET/icon-theme' && grep -qx 'kwriteconfig6 --file $HOME/.config/gtk-3.0/settings.ini --group Settings --key gtk-icon-theme-name luna-icons' '$LOG'"
+check "ohne plasma-changeicons: Symbole direkt in kdeglobals" grep -qx "kwriteconfig6 --notify --file kdeglobals --group Icons --key Theme luna-icons" "$LOG"
+mv "$TMP/changeicons.bak" "$TMP/libexec/plasma-changeicons"
 mv "$TMP/dbus-send.bak" "$TMP/bin/dbus-send"
 : > "$LOG"
 mv "$XPO_QT_PLUGIN_DIRS/styles/libkvantum.so" "$TMP/libkvantum.so"
@@ -185,11 +204,12 @@ printf '[Containments][2]\nplugin=org.xpoverlay.panel\n' > "$APPLETSRC"
 check "Hinweis, wenn die Taskleiste noch eigene Widgets nutzt" \
     bash -c "'$UNINSTALL' --dry-run 2>&1 | grep -q 'XP-Taskleiste/XP-Startmenü'"
 if [[ -e "$TMP/appletsrc.bak" ]]; then mv "$TMP/appletsrc.bak" "$APPLETSRC"; else rm -f "$APPLETSRC"; fi
-"$UNINSTALL" --dry-run >/dev/null
+check "dry-run läuft auch bei vielen Dateien durch" bash -c "'$UNINSTALL' --dry-run | grep -c . >/dev/null && test \${PIPESTATUS[0]} -eq 0"
 check "dry-run lässt Dateien stehen" test -f "$ICONS/luna-cursors/cursors/default"
 check "ohne Terminal und ohne --yes: Abbruch" bash -c "! '$UNINSTALL' </dev/null >/dev/null 2>&1"
 "$UNINSTALL" --yes >/dev/null
 check "Zeiger entfernt" test ! -e "$ICONS/luna-cursors"
+check "Symbole entfernt, leerer Ordner icons weg" test ! -e "$DATA/icons"
 check "Wallpaper entfernt" test ! -e "$DATA/wallpapers/XP-Meadow"
 check "Plasma-Style entfernt, leerer Ordner plasma weg" test ! -e "$DATA/plasma"
 check "Schriften entfernt" test ! -e "$DATA/fonts/plasma-xp-overlay"
@@ -213,9 +233,9 @@ cp -a "$ROOT/build/icons/luna-cursors" "$DATA/icons/luna-cursors"
     (cd "$HOME" && find .local/share/icons/luna-cursors \( -type f -o -type l \) | sort | sed 's/^/f /')
 } > "$M"
 "$INSTALL" --no-build >/dev/null
-check "alte Zeiger unter ~/.local/share/icons entfernt" test ! -e "$DATA/icons"
+check "alte Zeiger unter ~/.local/share/icons entfernt" test ! -e "$DATA/icons/luna-cursors"
 check "neue Zeiger unter ~/.icons" test -f "$ICONS/luna-cursors/index.theme"
-check "Manifest nennt nur noch ~/.icons" bash -c "! grep -q 'local/share/icons' '$M'"
+check "Manifest nennt Zeiger nur noch unter ~/.icons" bash -c "! grep -q 'local/share/icons/luna-cursors' '$M'"
 printf 'f .bashrc\n' >> "$M"
 check "Manifest-Eintrag außerhalb erlaubter Ordner abgelehnt" bash -c "! '$UNINSTALL' --yes >/dev/null 2>&1"
 printf 'f .icons/fremd/index.theme\n' > "$TMP/x"; sed -i '$d' "$M"; cat "$TMP/x" >> "$M"
@@ -224,16 +244,17 @@ sed -i '$d' "$M"
 "$UNINSTALL" --yes >/dev/null
 
 echo "6) Deinstallieren mit --restore spielt den Zustand vor der Aktivierung zurück"
-printf '[General]\nColorScheme=BreezeDark\n' > "$HOME/.config/kdeglobals"
-echo "'Breeze'" > "$GSET/gtk-theme"; echo true > "$GSET/overlay-scrolling"
+printf '[General]\nColorScheme=BreezeDark\n\n[Icons]\nTheme=breeze-dark\n' > "$HOME/.config/kdeglobals"
+echo "'Breeze'" > "$GSET/gtk-theme"; echo "'breeze-dark'" > "$GSET/icon-theme"; echo true > "$GSET/overlay-scrolling"
 sleep 1   # eindeutiger Zeitstempel für die Sicherung
 "$INSTALL" --no-build --apply >/dev/null
 printf '[General]\nColorScheme=LunaBlue\n' > "$HOME/.config/kdeglobals"   # was Plasma beim Aktivieren schreiben würde
-echo "'Luna'" > "$GSET/gtk-theme"
+echo "'Luna'" > "$GSET/gtk-theme"; echo "'luna-icons'" > "$GSET/icon-theme"
 sleep 1
 "$INSTALL" --no-build --apply >/dev/null   # zweites --apply: diese Sicherung enthält schon Luna
 "$UNINSTALL" --yes --restore >/dev/null
 check "GTK-Einstellungen zurück auf Breeze" bash -c "grep -qx \"'Breeze'\" '$GSET/gtk-theme' && grep -qx true '$GSET/overlay-scrolling'"
+check "Symbole zurück auf breeze-dark (Plasma und GTK)" bash -c "grep -qx 'Theme=breeze-dark' '$HOME/.config/kdeglobals' && grep -qx \"'breeze-dark'\" '$GSET/icon-theme'"
 check "Farbschema-Einstellung zurück auf BreezeDark (auch nach zweimal --apply)" grep -q "ColorScheme=BreezeDark" "$HOME/.config/kdeglobals"
 check "Theme-Dateien entfernt" test ! -e "$ICONS/luna-cursors"
 

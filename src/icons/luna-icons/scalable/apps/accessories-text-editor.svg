@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.34"/><stop offset="0.6" stop-color="#000000" stop-opacity="0.16"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA6F0"/><stop offset="1" stop-color="#2558BC"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6F7"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFBFC"/><stop offset="0.5" stop-color="#CFD3DC"/><stop offset="1" stop-color="#8F96A6"/></linearGradient></defs>
+<ellipse cx="24" cy="43" rx="17" ry="3.2" fill="url(#g1)"/>
+<path d="M9,8 H37 L39,41 H7 Z" fill="url(#g2)" stroke="#33415E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M11,10 H35.4 L36.8,38 H9.4 Z" fill="url(#g3)" stroke="#7488A4" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M13.4,17 H33.6 M13.2,21 H34 M13,25 H34.4 M12.8,29 H27 M12.6,33 H34.6" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="12" y="5.4" width="2.4" height="7" fill="url(#g4)" stroke="#4E5870" stroke-width="0.8" rx="1.1" ry="1.1"/>
+<rect x="16.8" y="5.4" width="2.4" height="7" fill="url(#g4)" stroke="#4E5870" stroke-width="0.8" rx="1.1" ry="1.1"/>
+<rect x="21.6" y="5.4" width="2.4" height="7" fill="url(#g4)" stroke="#4E5870" stroke-width="0.8" rx="1.1" ry="1.1"/>
+<rect x="26.4" y="5.4" width="2.4" height="7" fill="url(#g4)" stroke="#4E5870" stroke-width="0.8" rx="1.1" ry="1.1"/>
+<rect x="31.2" y="5.4" width="2.4" height="7" fill="url(#g4)" stroke="#4E5870" stroke-width="0.8" rx="1.1" ry="1.1"/>
+</svg>

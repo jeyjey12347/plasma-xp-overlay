@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="g1" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFE9A0"/><stop offset="1" stop-color="#E08A12"/></radialGradient></defs>
+<path d="M8,7 L5,14.5 M8,7 L11,14.5 M6.2,11.6 H9.8" fill="none" stroke="#33415E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="8" cy="5.4" rx="1.7" ry="1.7" fill="url(#g1)" stroke="#7A4C05" stroke-width="0.8"/>
+<path d="M4.8,2.4 Q3.2,5.4 4.8,8.4" fill="none" stroke="#33415E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M4.8,2.4 Q3.2,5.4 4.8,8.4" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M11.2,2.4 Q12.8,5.4 11.2,8.4" fill="none" stroke="#33415E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M11.2,2.4 Q12.8,5.4 11.2,8.4" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2.4,0.9 Q-0.2,5.4 2.4,9.9" fill="none" stroke="#33415E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2.4,0.9 Q-0.2,5.4 2.4,9.9" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M13.6,0.9 Q16.2,5.4 13.6,9.9" fill="none" stroke="#33415E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M13.6,0.9 Q16.2,5.4 13.6,9.9" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

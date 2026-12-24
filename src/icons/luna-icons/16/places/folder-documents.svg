@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEB9E"/><stop offset="1" stop-color="#DDA22C"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFAD8"/><stop offset="0.25" stop-color="#FFEB9E"/><stop offset="1" stop-color="#F4C44C"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6F7"/></linearGradient></defs>
+<path d="M1.5,13 V3.5 Q1.5,2.5 2.5,2.5 H6 L7.5,4.5 H13.5 Q14.5,4.5 14.5,5.5 V13 Z" fill="url(#g1)" stroke="#9A6A16" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1.5,6.5 H14.5 V12.5 Q14.5,13.5 13.5,13.5 H2.5 Q1.5,13.5 1.5,12.5 Z" fill="url(#g2)" stroke="#9A6A16" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2.5,12.5 V7.5 H13.5" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="butt" opacity="0.75"/>
+<g transform="translate(7.2,4.6) scale(0.42)">
+<path d="M0,0 H14 L20,6 V26 H0 Z" fill="url(#g3)" stroke="#33415E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M14,0 V6 H20 Z" fill="#B9CBEB" stroke="#33415E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M3,8.5 H17" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,11.9 H17" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,15.3 H13" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,18.7 H17" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+</g>
+</svg>

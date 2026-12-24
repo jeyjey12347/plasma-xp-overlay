@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.34"/><stop offset="0.6" stop-color="#000000" stop-opacity="0.16"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E9BFA"/><stop offset="0.4" stop-color="#2A63DA"/><stop offset="1" stop-color="#1A47B0"/></linearGradient></defs>
+<ellipse cx="24" cy="41" rx="20" ry="3.2" fill="url(#g1)"/>
+<rect x="4" y="7.5" width="40" height="31" fill="#0B0D12" stroke="#33415E" stroke-width="1.2" rx="1.8" ry="1.8"/>
+<path d="M4,14 V9.3 Q4,7.5 5.8,7.5 H42.2 Q44,7.5 44,9.3 V14 Z" fill="url(#g2)" stroke="#33415E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="38.4" y="9" width="3.6" height="3.4" fill="#E1492C" stroke="#FFFFFF" stroke-width="0.7" rx="0.6" ry="0.6"/>
+<path d="M9,19.4 L13.4,23 L9,26.6 M15.6,27.4 H22" fill="none" stroke="#E8ECF4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M9,32.6 H28" fill="none" stroke="#7C8698" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="butt"/>
+</svg>

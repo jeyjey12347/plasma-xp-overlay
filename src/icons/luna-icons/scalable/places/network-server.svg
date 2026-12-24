@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.34"/><stop offset="0.6" stop-color="#000000" stop-opacity="0.16"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#E4E2D6"/><stop offset="1" stop-color="#B3AF9C"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#E4E2D6"/><stop offset="1" stop-color="#B3AF9C"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFBFC"/><stop offset="0.5" stop-color="#CFD3DC"/><stop offset="1" stop-color="#8F96A6"/></linearGradient></defs>
+<ellipse cx="24" cy="43" rx="17" ry="3" fill="url(#g1)"/>
+<path d="M12,8 L17,4.5 H37 V38.5 L32,42 H12 Z" fill="url(#g2)" stroke="#33415E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M12,8 H32 V42 H12 Z" fill="url(#g3)" stroke="#33415E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M32,8 L37,4.5" fill="none" stroke="#33415E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14.5" y="11.5" width="15" height="4.6" fill="url(#g4)" stroke="#6B7386" stroke-width="0.9" rx="0.5" ry="0.5"/>
+<path d="M16.5,13.8 H24" fill="none" stroke="#5B6478" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="27.4" cy="13.8" rx="0.9" ry="0.9" fill="#4CC53B"/>
+<rect x="14.5" y="18" width="15" height="4.6" fill="url(#g4)" stroke="#6B7386" stroke-width="0.9" rx="0.5" ry="0.5"/>
+<path d="M16.5,20.3 H24" fill="none" stroke="#5B6478" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="27.4" cy="20.3" rx="0.9" ry="0.9" fill="#4CC53B"/>
+<path d="M15,28 H29 M15,31 H29 M15,34 H29 M15,37 H29" fill="none" stroke="#8F8B78" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="butt"/>
+</svg>

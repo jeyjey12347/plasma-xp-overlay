@@ -22,6 +22,8 @@ Nie zuerst im echten Profil. Erst im zweiten Benutzerkonto oder in einer VM, dan
 | Vorschau Plasma-Style | `python3 tools/preview-plasma-style.py` | zeichnet Taskleiste, Popup, Tooltips und alle vier Ränder nach KSvg-Regeln mit Qt (PySide6) – gezeichnete Vorschau, kein Plasma-Screenshot |
 | Qt-SVG | `python3 tools/qt-svg-check.py <ordner>` | rendert SVGs mit Qt (wie Plasma/KWin) und meldet Warnungen |
 | GTK-Theme | `python3 tests/test-gtk.py` | aktuell gegenüber den Tokens, alle Bilder da und benutzt, jede Regel mit Vorrang, Kontraste; mit PyGObject liest zusätzlich echtes GTK 3/4 die Dateien, mit Xvfb auch Pixelprüfung (Knopfhöhe, Rand, Hover, Häkchen, Fortschrittsblöcke) |
+| Symbole | `python3 tests/test-icons.py` | aktuell, `index.theme`, Aliase, alle Namen aus Plan, Startmenü, Dolphin-Seitenleiste und Infobereich, keine ungewollte Übernahme fremder Namen, nur Qt-sichere SVG-Mittel; mit PySide6 (`QT_PYTHON=…`) zeichnet und sucht zusätzlich Qt, mit PyGObject (`GI_PYTHON=…`) GTK 4 |
+| Vorschau Symbole | `python3 tools/preview-icons.py` | zeichnet eine Übersicht aller Symbole mit Qt (PySide6) |
 | Installieren/Entfernen | `./tests/test-install.sh` | Manifest, Upgrade, Aktivieren (mit Platzhaltern statt Plasma-Befehlen; der Zeiger-Platzhalter sucht wie Plasma 6.8.4), Upgrade vom alten Zeiger-Ort, Kvantum-Theme und Qt-Stil (mit und ohne installiertes Kvantum), GTK-Theme (mit und ohne Plasmas Dienst), fremde Dateien bleiben, `--restore` |
 | Sichern/Zurückspielen | `./tests/test-backup-restore.sh` | Sicherung, Probelauf, Zurückspielen, Entfernen neu angelegter Dateien, Symlinks, `pre-restore`, Rückgängigmachen, abgelehnte Pfade mit `..` – alles in einem temporären Home, das echte Home bleibt unberührt |
 
@@ -138,6 +140,22 @@ Nicht betroffen: libadwaita-Programme (siehe `docs/DECISIONS.md`).
 6. Zurück: `./scripts/restore-config.sh <Sicherung>`.
 
 Gezeichnete Vorschau dazu: `tests/screenshots/phase5/`.
+
+## Phase 6 – Abnahme im Testbenutzer `xptest` (Symbole)
+
+1. `git pull`, dann `./tests/test-install.sh` → „0 fehlgeschlagen“.
+2. `./scripts/install.sh --apply`, danach ab- und wieder anmelden.
+3. Prüfen:
+   - Startmenü: rechts eigene Symbole in jeder Zeile.
+   - Dolphin: Seitenleiste (Persönlicher Ordner, Dokumente, Musik, Bilder, Papierkorb, Festplatte) und Werkzeugleiste (grüne Pfeile).
+   - Papierkorb leer und voll; Ordner, Text-, Bild-, Ton-, Video- und Zip-Dateien.
+   - Infobereich: Lautstärke, Netzwerk und Akku farbig, die übrigen Symbole weiß und lesbar.
+   - Systemeinstellungen: Seiten haben weiterhin **verschiedene** Symbole.
+   - Ein GTK-Programm (falls vorhanden) zeigt dieselben Ordner.
+4. Screenshot: `spectacle -a -b -n -d 4000 -o tests/screenshots/phase6/plasma-dolphin.png`.
+5. Zurück: `./scripts/restore-config.sh <Sicherung>`.
+
+Gezeichnete Vorschau dazu: `tests/screenshots/phase6/`.
 
 ## Testmatrix (ab Phase 1)
 

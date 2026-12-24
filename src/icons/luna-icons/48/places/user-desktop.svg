@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.34"/><stop offset="0.6" stop-color="#000000" stop-opacity="0.16"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FA8F5"/><stop offset="0.62" stop-color="#CFE8FF"/><stop offset="1" stop-color="#CFE8FF"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8AD250"/><stop offset="1" stop-color="#3C9A2C"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E9BFA"/><stop offset="0.4" stop-color="#2A63DA"/><stop offset="1" stop-color="#1A47B0"/></linearGradient><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CCB62"/><stop offset="1" stop-color="#2F8A25"/></linearGradient></defs>
+<ellipse cx="24" cy="42.5" rx="20" ry="3.4" fill="url(#g1)"/>
+<rect x="4" y="8" width="40" height="30" fill="url(#g2)" stroke="#33415E" stroke-width="1.3" rx="1.6" ry="1.6"/>
+<path d="M4.7,29 Q16,19.6 28,25 T43.4,24 V33.4 H4.7 Z" fill="url(#g3)"/>
+<path d="M10,14.4 Q13,11.2 16,13.4 Q20,11.8 21,15 Q15,17.4 10,14.4 Z" fill="#FFFFFF" opacity="0.9"/>
+<rect x="4.6" y="33" width="38.8" height="4.4" fill="url(#g4)"/>
+<path d="M4.6,33 H13 Q15.4,35 14,37.4 H4.6 Z" fill="url(#g5)"/>
+<rect x="8.6" y="20" width="9" height="7" fill="#FFFFFF" stroke="#33415E" stroke-width="0.9"/>
+<rect x="8.6" y="20" width="9" height="2.2" fill="#2A63DA" stroke="#33415E" stroke-width="0.9"/>
+</svg>

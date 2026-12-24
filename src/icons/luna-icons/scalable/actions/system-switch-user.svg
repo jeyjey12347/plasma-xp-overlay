@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDDFF"/><stop offset="0.5" stop-color="#5B95EC"/><stop offset="1" stop-color="#1F52B8"/></linearGradient><radialGradient id="g2" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFEFD9"/><stop offset="1" stop-color="#E8B27A"/></radialGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9713C"/><stop offset="1" stop-color="#5E3512"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6E88C"/><stop offset="0.5" stop-color="#46B53A"/><stop offset="1" stop-color="#1F7D1C"/></linearGradient></defs>
+<g transform="translate(15,7) scale(0.94)">
+<path d="M2,33 Q2,19 15,19 T28,33 Q15,37 2,33 Z" fill="url(#g1)" stroke="#1B3C86" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="15" cy="10.6" rx="8" ry="8.8" fill="url(#g2)" stroke="#8A5527" stroke-width="1.2"/>
+<path d="M7,10 Q6.6,1.4 15,1.4 T23,10 Q19,5.6 15,6.4 T7,10 Z" fill="url(#g3)" stroke="#472808" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(1.5,11) scale(0.94)">
+<path d="M2,33 Q2,19 15,19 T28,33 Q15,37 2,33 Z" fill="url(#g4)" stroke="#14590F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="15" cy="10.6" rx="8" ry="8.8" fill="url(#g2)" stroke="#8A5527" stroke-width="1.2"/>
+<path d="M7,10 Q6.6,1.4 15,1.4 T23,10 Q19,5.6 15,6.4 T7,10 Z" fill="url(#g3)" stroke="#472808" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

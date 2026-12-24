@@ -27,9 +27,12 @@ Jede übernommene Datei oder jeder abgeleitete Code wird hier eingetragen, **bev
 | Kvantum-Theme „Luna“ (eigene Zeichnungen aller Qt-Bedienelemente) | `tools/make-kvantum.py`, `src/kvantum/Luna/` | CC-BY-SA-4.0 (Grafik und Konfiguration), Generator GPL-2.0-or-later |
 | GTK-Theme „Luna“ (eigene Zeichnungen, eigenes CSS) | `tools/make-gtk.py`, `src/gtk/Luna/` | CC-BY-SA-4.0 (Grafik und CSS), Generator GPL-2.0-or-later |
 | Startmenü-Symbole und Farben (eigene Zeichnungen: Schlüssel, Ein/Aus-Zeichen, Pfeile, Margerite als Benutzerbild) | `tools/make-startmenu.py`, `src/plasmoids/org.xpoverlay.startmenu/contents/images/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
+| Icon-Theme „Luna“ (eigene Zeichnungen: Ordner, Geräte, Programme, Aktionen, Dateitypen, Meldungen, Infobereich) | `tools/make-icons.py`, `src/icons/luna-icons/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
 | Nachbildungen der Plasma-Module für Tests | `tests/plasma_mocks.py`, `tests/mocks/` | GPL-2.0-or-later |
 
-Die Vorschaubilder `tests/screenshots/phase5/*.png` zeigen Programmsymbole aus KDEs breeze-icons (LGPL-3.0-or-later); die Dateien selbst sind nicht im Repo.
+Die Vorschaubilder `tests/screenshots/phase5/*.png` und `tests/screenshots/phase6/startmenue-blue.png` zeigen Programmsymbole aus KDEs breeze-icons (LGPL-3.0-or-later); die Dateien selbst sind nicht im Repo.
+
+Symbolnamen und Suchregeln des Icon-Themes wurden in kiconthemes 6.33, breeze-icons, plasma-workspace, plasma-nm, plasma-pa, powerdevil (6.8.4), kio und Dolphin nachgelesen; übernommen wurden nur Namen und Regeln. Nicht mitgeliefert, nur zur Laufzeit geerbt: alle übrigen Symbole aus dem installierten Breeze.
 
 Element-Namen und Verhalten des Plasma-Stils und der Skript-API wurden im Quelltext von KDE Plasma 6.8.4 nachgelesen (libplasma, ksvg, plasma-desktop, plasma-workspace, kdeplasma-addons; GPL/LGPL). Außer den beiden oben genannten Abzweigen wurden daraus nur Namen und Regeln übernommen, kein Code und keine Grafik.
 

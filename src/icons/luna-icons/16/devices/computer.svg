@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#E4E2D6"/><stop offset="1" stop-color="#B3AF9C"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#A9D4FF"/><stop offset="0.5" stop-color="#3F86E6"/><stop offset="1" stop-color="#1747A6"/></linearGradient></defs>
+<rect x="1.5" y="1.5" width="11" height="8.4" fill="url(#g1)" stroke="#33415E" stroke-width="1" rx="1" ry="1"/>
+<rect x="3" y="3" width="8" height="5" fill="url(#g2)" stroke="#274C8F" stroke-width="0.6"/>
+<path d="M5,10 H9 V11.6 H5 Z" fill="#D8D5C6" stroke="#33415E" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1,14.5 L2.4,11.6 H11.6 L13,14.5 Z" fill="url(#g1)" stroke="#33415E" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="12.5" y="4.5" width="2.6" height="9.4" fill="url(#g1)" stroke="#33415E" stroke-width="0.9"/>
+</svg>

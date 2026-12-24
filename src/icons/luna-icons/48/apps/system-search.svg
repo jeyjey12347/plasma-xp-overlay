@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.34"/><stop offset="0.6" stop-color="#000000" stop-opacity="0.16"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6F7"/></linearGradient><radialGradient id="g3" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="0.55" stop-color="#CBE4FF" stop-opacity="0.85"/><stop offset="1" stop-color="#7FB2F0" stop-opacity="0.85"/></radialGradient></defs>
+<ellipse cx="25" cy="42.5" rx="18" ry="3.2" fill="url(#g1)"/>
+<g transform="translate(6,5)">
+<path d="M0,0 H18 L25,7 V33 H0 Z" fill="url(#g2)" stroke="#33415E" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M18,0 V7 H25 Z" fill="#B9CBEB" stroke="#33415E" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M3,9.5 H22" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,12.9 H22" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,16.3 H18" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,19.7 H22" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,23.1 H22" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,26.5 H18" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M3,29.9 H22" fill="none" stroke="#8FA6D0" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+</g>
+<g transform="translate(15,13) scale(1.14)">
+<path d="M16.2,16.2 L24,24" fill="none" stroke="#6B3B12" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16.8,16.8 L23.8,23.8" fill="none" stroke="#D9923F" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M13.8,13.8 L16.4,16.4" fill="none" stroke="#5B6478" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="9.4" cy="9.4" rx="8" ry="8" fill="url(#g3)" stroke="#4B5670" stroke-width="2.6"/>
+<ellipse cx="9.4" cy="9.4" rx="8" ry="8" fill="none" stroke="#C6CEDC" stroke-width="1.0"/>
+<path d="M4.6,8.6 Q5.4,5 9,4.4" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

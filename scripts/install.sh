@@ -11,6 +11,7 @@
 #   ~/.local/share/color-schemes/Luna{Blue,Olive,Silver}.colors
 #   ~/.local/share/wallpapers/XP-Meadow/
 #   ~/.icons/luna-cursors/
+#   ~/.local/share/icons/luna-icons/   (Symbole; alles Fehlende kommt aus Breeze)
 #   ~/.local/share/plasma/desktoptheme/luna-blue/   (Plasma-Style: Taskleiste, Popups)
 #   ~/.local/share/plasma/plasmoids/org.xpoverlay.panel/      (XP-Taskleiste)
 #   ~/.local/share/plasma/plasmoids/org.xpoverlay.startmenu/  (XP-Startmenü mit Start-Knopf)
@@ -65,6 +66,17 @@ kvantum_present() {
     return 1
 }
 
+# plasma-changeicons ist das Hilfsprogramm der Systemeinstellungen (Paket plasma-workspace),
+# bei Arch/CachyOS in /usr/lib; XPO_LIBEXEC_DIRS ersetzt die Liste (für tests/test-install.sh)
+changeicons_path() {
+    local dirs d
+    IFS=: read -ra dirs <<< "${XPO_LIBEXEC_DIRS:-/usr/lib:/usr/libexec:/usr/lib64/libexec}"
+    for d in "${dirs[@]}"; do
+        [[ -n "$d" && -x "$d/plasma-changeicons" ]] && { printf '%s' "$d/plasma-changeicons"; return 0; }
+    done
+    return 1
+}
+
 apply=0
 build=1
 variant="blue"
@@ -100,7 +112,7 @@ rel() { printf '%s' "${1#"$HOME"/}"; }
 if [[ $build -eq 1 ]]; then
     "$ROOT/tools/build.sh"
 fi
-for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors plasma/desktoptheme/luna-blue \
+for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors icons/luna-icons plasma/desktoptheme/luna-blue \
             plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu \
             fonts/plasma-xp-overlay aurorae/themes/LunaBlue kvantum/Luna themes/Luna; do
     [[ -e "$BUILD/$part" ]] || die "Build fehlt: build/$part – ohne --no-build aufrufen."
@@ -121,6 +133,7 @@ for f in "$BUILD"/color-schemes/*.colors; do
 done
 SOURCES+=("$BUILD/wallpapers/XP-Meadow"); TARGETS+=("$DATA/wallpapers/XP-Meadow")
 SOURCES+=("$BUILD/icons/luna-cursors");   TARGETS+=("$CURSOR_BASE/luna-cursors")
+SOURCES+=("$BUILD/icons/luna-icons");     TARGETS+=("$DATA/icons/luna-icons")
 for d in "$BUILD"/plasma/desktoptheme/*/; do
     d="${d%/}"
     SOURCES+=("$d"); TARGETS+=("$DATA/plasma/desktoptheme/$(basename "$d")")
@@ -226,6 +239,22 @@ if [[ -d "$DATA/plasma/desktoptheme/luna-$variant" ]]; then
 else
     echo "Plasma-Style für $variant gibt es noch nicht (bisher nur blue) – Plasma-Style bleibt unverändert."
 fi
+echo "Aktiviere Symbole luna-icons …"
+icons_set=0
+if changeicons="$(changeicons_path)" && "$changeicons" luna-icons >/dev/null 2>&1 \
+   && [[ "$(kreadconfig6 --file kdeglobals --group Icons --key Theme 2>/dev/null)" == luna-icons ]]; then
+    icons_set=1
+fi
+if [[ $icons_set -eq 0 ]]; then
+    # --notify: Plasma und kde-gtk-config (GTK-Programme) übernehmen den Wert sofort
+    kwriteconfig6 --notify --file kdeglobals --group Icons --key Theme "luna-icons" || failed=1
+fi
+if command -v dbus-send >/dev/null 2>&1; then
+    # laufende Programme laden ihre Symbole neu (Gruppen 0–5 wie KIconLoader::emitChange)
+    for group in 0 1 2 3 4 5; do
+        dbus-send --session --type=signal /KIconLoader org.kde.KIconLoader.iconChanged "int32:$group" >/dev/null 2>&1 || true
+    done
+fi
 echo "Setze Schrift Tahoma 8 pt (wie XP; Festbreitenschrift bleibt) …"
 # Qt-6-Schriftbeschreibung wie die Systemeinstellungen sie schreiben (Familie, Punktgröße, …)
 for key in font menuFont toolBarFont; do
@@ -277,8 +306,10 @@ if ! { command -v dbus-send >/dev/null 2>&1 && dbus-send --session --print-reply
     echo "  Hinweis: Dienst kde-gtk-config nicht erreichbar – schreibe die Einstellungen direkt."
     for v in 3.0 4.0; do
         kwriteconfig6 --file "$CONFIG/gtk-$v/settings.ini" --group Settings --key gtk-theme-name "Luna" || failed=1
+        kwriteconfig6 --file "$CONFIG/gtk-$v/settings.ini" --group Settings --key gtk-icon-theme-name "luna-icons" || failed=1
     done
     [[ $have_gsettings -eq 0 ]] || gsettings set org.gnome.desktop.interface gtk-theme "Luna" || failed=1
+    [[ $have_gsettings -eq 0 ]] || gsettings set org.gnome.desktop.interface icon-theme "luna-icons" || failed=1
 fi
 # XP hat feste Bildlaufleisten; GTK blendet sie sonst nur beim Darüberfahren ein
 for v in 3.0 4.0; do

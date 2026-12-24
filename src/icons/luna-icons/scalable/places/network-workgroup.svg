@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.34"/><stop offset="0.6" stop-color="#000000" stop-opacity="0.16"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#E4E2D6"/><stop offset="1" stop-color="#B3AF9C"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#E4E2D6"/><stop offset="1" stop-color="#B3AF9C"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#A9D4FF"/><stop offset="0.5" stop-color="#3F86E6"/><stop offset="1" stop-color="#1747A6"/></linearGradient><radialGradient id="g5" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#D8EEFF"/><stop offset="0.45" stop-color="#5BA2F2"/><stop offset="1" stop-color="#1645A0"/></radialGradient><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B6EA82"/><stop offset="1" stop-color="#3C9A2C"/></linearGradient></defs>
+<ellipse cx="24" cy="42.5" rx="20" ry="3.2" fill="url(#g1)"/>
+<g transform="translate(20,4) scale(0.8)">
+<path d="M10.8,23 L9,26.6 H21 L19.2,23 Z" fill="url(#g2)" stroke="#33415E" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="15.0" cy="27" rx="9.9" ry="1.9" fill="url(#g2)" stroke="#33415E" stroke-width="1"/>
+<rect x="0" y="0" width="30" height="23" fill="url(#g3)" stroke="#33415E" stroke-width="1.2" rx="2" ry="2"/>
+<rect x="2.6999999999999997" y="2.6999999999999997" width="24.6" height="16.25" fill="url(#g4)" stroke="#274C8F" stroke-width="0.9" rx="0.8" ry="0.8"/>
+<path d="M3.5,3.5 H26.5 L15,9.66 H3.5 Z" fill="#FFFFFF" opacity="0.28"/>
+<ellipse cx="25.900000000000002" cy="21.056" rx="0.9" ry="0.9" fill="#4CC53B"/>
+</g>
+<g transform="translate(4,16.5) scale(0.86)">
+<path d="M10.8,23 L9,26.6 H21 L19.2,23 Z" fill="url(#g2)" stroke="#33415E" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="15.0" cy="27" rx="9.9" ry="1.9" fill="url(#g2)" stroke="#33415E" stroke-width="1"/>
+<rect x="0" y="0" width="30" height="23" fill="url(#g3)" stroke="#33415E" stroke-width="1.2" rx="2" ry="2"/>
+<rect x="2.6999999999999997" y="2.6999999999999997" width="24.6" height="16.25" fill="url(#g4)" stroke="#274C8F" stroke-width="0.9" rx="0.8" ry="0.8"/>
+<path d="M3.5,3.5 H26.5 L15,9.66 H3.5 Z" fill="#FFFFFF" opacity="0.28"/>
+<ellipse cx="25.900000000000002" cy="21.056" rx="0.9" ry="0.9" fill="#4CC53B"/>
+</g>
+<g transform="translate(27,25) scale(0.9)">
+<ellipse cx="11" cy="11" rx="11" ry="11" fill="url(#g5)" stroke="#173A84" stroke-width="1.1"/>
+<path d="M 4,4.5 Q 7,1.8 10.5,2.4 Q 12,4.2 9.6,5.6 Q 9.4,8 7,8.6 Q 7.6,10.6 5,10.2 Q 2.2,9 2,8 Q 2.6,6 4,4.5 Z" fill="url(#g6)"/>
+<path d="M 13.5,8 Q 17,6.4 19.8,8.4 Q 20.8,12 18.6,14.4 Q 16.6,18.6 14.6,17.6 Q 14.4,14.4 12.6,13.2 Q 11.4,10 13.5,8 Z" fill="url(#g6)"/>
+<path d="M 5.6,13 Q 8.6,13 9.6,15 Q 8.8,18.6 7.4,19 Q 5,16.4 5.6,13 Z" fill="url(#g6)"/>
+<ellipse cx="7.92" cy="5.5" rx="5.5" ry="3.3" fill="#FFFFFF" opacity="0.4"/>
+</g>
+</svg>

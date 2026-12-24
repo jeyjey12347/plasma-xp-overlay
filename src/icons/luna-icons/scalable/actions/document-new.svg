@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.34"/><stop offset="0.6" stop-color="#000000" stop-opacity="0.16"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE6F7"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9C4"/><stop offset="1" stop-color="#FFC32B"/></linearGradient></defs>
+<ellipse cx="24" cy="43.5" rx="16" ry="2.8" fill="url(#g1)"/>
+<g transform="translate(9,4)">
+<path d="M0,0 H19 L28,9 V38 H0 Z" fill="url(#g2)" stroke="#33415E" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M19,0 V9 H28 Z" fill="#B9CBEB" stroke="#33415E" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(27,4)">
+<path d="M9,0 L10.72,4.84 L15.36,2.64 L13.16,7.28 L18,9 L13.16,10.72 L15.36,15.36 L10.72,13.16 L9,18 L7.28,13.16 L2.64,15.36 L4.84,10.72 L0,9 L4.84,7.28 L2.64,2.64 L7.28,4.84 Z" fill="url(#g3)" stroke="#B97608" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

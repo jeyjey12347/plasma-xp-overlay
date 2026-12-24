@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-icons.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="g1" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="0.55" stop-color="#CBE4FF" stop-opacity="0.85"/><stop offset="1" stop-color="#7FB2F0" stop-opacity="0.85"/></radialGradient></defs>
+<g transform="translate(0.4,0.4) scale(0.6)">
+<path d="M16.2,16.2 L24,24" fill="none" stroke="#6B3B12" stroke-width="5.940000000000001" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16.8,16.8 L23.8,23.8" fill="none" stroke="#D9923F" stroke-width="3.3000000000000003" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M13.8,13.8 L16.4,16.4" fill="none" stroke="#5B6478" stroke-width="3.74" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="9.4" cy="9.4" rx="8" ry="8" fill="url(#g1)" stroke="#4B5670" stroke-width="2.8600000000000003"/>
+<ellipse cx="9.4" cy="9.4" rx="8" ry="8" fill="none" stroke="#C6CEDC" stroke-width="1.1"/>
+<path d="M4.6,8.6 Q5.4,5 9,4.4" fill="none" stroke="#FFFFFF" stroke-width="1.87" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

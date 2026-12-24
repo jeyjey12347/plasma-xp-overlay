@@ -4,7 +4,11 @@ Ein rein benutzerseitiges Theme-Paket, das KDE Plasma 6 (CachyOS) wie Windows XP
 
 „Overlay“ heißt: Nichts am System wird überschrieben. Alles liegt unter `~/.local/share` bzw. `~/.config` und lässt sich zurücknehmen.
 
-> **Stand: Phase 5** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips), grüner Start-Knopf, heller Systemabschnitt, Schrift Tahoma (freier Nachbau aus Wine), Taskleisten-Layout, Fensterrahmen „Luna Blau“ (blaue Titelleiste mit runden Ecken, XP-Knöpfe, Titel in Fira Sans Fett) und **Qt-Bedienelemente im XP-Stil** (Kvantum-Theme „Luna“: Schaltflächen, Kontrollkästchen, Felder, Reiter, Bildlaufleisten, Menüs) sowie das passende **GTK-Theme** für GTK-3- und GTK-4-Programme (ohne libadwaita). Farben und Maße von Leiste, Start-Knopf und Systemabschnitt sind an Bildschirmfotos eines echten XP gemessen (`docs/DECISIONS.md`). Neu ist das **zweispaltige Startmenü** wie in XP. Als Nächstes: Symbole im XP-Stil, dann Firefox.
+> **Stand: Phase 6** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips), grüner Start-Knopf, heller Systemabschnitt, Schrift Tahoma (freier Nachbau aus Wine), Taskleisten-Layout, Fensterrahmen „Luna Blau“ (blaue Titelleiste mit runden Ecken, XP-Knöpfe, Titel in Fira Sans Fett) und **Qt-Bedienelemente im XP-Stil** (Kvantum-Theme „Luna“: Schaltflächen, Kontrollkästchen, Felder, Reiter, Bildlaufleisten, Menüs) sowie das passende **GTK-Theme** für GTK-3- und GTK-4-Programme (ohne libadwaita). Farben und Maße von Leiste, Start-Knopf und Systemabschnitt sind an Bildschirmfotos eines echten XP gemessen (`docs/DECISIONS.md`). Dazu das **zweispaltige Startmenü** wie in XP und neu ein eigenes **Icon-Theme** im XP-Stil (Ordner, Laufwerke, Papierkorb, Werkzeugleiste, Dateitypen, Infobereich; der Rest kommt aus Breeze). Als Nächstes: Firefox.
+
+![Startmenü mit den eigenen Symbolen (echtes QML, mit nachgebildeten Plasma-Modulen gezeichnet, kein Plasma-Screenshot; Kate, Discover, Gwenview, Okular: Breeze)](tests/screenshots/phase6/startmenue-blue.png)
+
+![Übersicht der eigenen Symbole (gezeichnete Vorschau)](tests/screenshots/phase6/symbole.png)
 
 ![Zweispaltiges Startmenü mit „Alle Programme“ (echtes QML, mit nachgebildeten Plasma-Modulen gezeichnet, kein Plasma-Screenshot; Symbole: Breeze)](tests/screenshots/phase5/alle-programme-blue.png)
 
@@ -55,6 +59,7 @@ python3 tests/test-kvantum.py         # prüft das Kvantum-Theme (Qt)
 python3 tests/test-gtk.py             # prüft das GTK-Theme (mit PyGObject/Xvfb auch echte Pixel)
 ./tests/test-layout.sh                # testet Taskleisten-Layout und apply-layout.sh
 python3 tests/test-plasmoids.py       # prüft XP-Taskleiste und XP-Startmenü (mit qmllint auch QML-Syntax)
+python3 tests/test-icons.py           # prüft das Icon-Theme (mit PySide6/PyGObject auch mit Qt und GTK)
 python3 tests/test-startmenu.py       # bedient das Startmenü mit nachgebildeten Plasma-Modulen (braucht PySide6)
 ```
 

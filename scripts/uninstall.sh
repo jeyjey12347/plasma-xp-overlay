@@ -70,6 +70,7 @@ if [[ $keep_active -eq 0 && $quiet -eq 0 ]] && command -v kreadconfig6 >/dev/nul
     active=()
     [[ "$(kreadconfig6 --file kdeglobals --group General --key ColorScheme 2>/dev/null)" == Luna* ]] && active+=("Farbschema")
     [[ "$(kreadconfig6 --file kcminputrc --group Mouse --key cursorTheme 2>/dev/null)" == luna-cursors ]] && active+=("Mauszeiger")
+    [[ "$(kreadconfig6 --file kdeglobals --group Icons --key Theme 2>/dev/null)" == luna-icons ]] && active+=("Symbole")
     [[ "$(kreadconfig6 --file plasmarc --group Theme --key name 2>/dev/null)" == luna-* ]] && active+=("Plasma-Stil")
     [[ "$(kreadconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme 2>/dev/null)" == __aurorae__svg__Luna* ]] && active+=("Fensterdekoration")
     if [[ "$(kreadconfig6 --file kdeglobals --group KDE --key widgetStyle 2>/dev/null)" == kvantum* ]] \
@@ -96,7 +97,8 @@ fi
 
 say "Zu entfernen: ${#FILES[@]} Dateien, ${#DIRS[@]} Ordner (nur wenn leer)."
 if [[ $dry_run -eq 1 ]]; then
-    printf '  %s\n' "${FILES[@]}" | head -n 20
+    # kein „| head“: bricht head bei vielen Dateien früh ab, beendet pipefail das ganze Skript
+    printf '  %s\n' "${FILES[@]:0:20}"
     [[ ${#FILES[@]} -le 20 ]] || echo "  … und $(( ${#FILES[@]} - 20 )) weitere"
     echo "Probelauf (--dry-run): nichts geändert."
     exit 0

@@ -173,7 +173,7 @@ Item {
             { title: tr("Eigene Musik", "My Music"), icon: "folder-music", bold: true, run: openFolder(StandardPaths.MusicLocation) },
             { title: tr("Arbeitsplatz", "My Computer"), icon: "computer", bold: true, run: () => Qt.openUrlExternally("file:///") },
             null,
-            named(settings, tr("Systemsteuerung", "Control Panel"), "preferences-system"),
+            named(settings, tr("Systemsteuerung", "Control Panel"), "systemsettings"),
             named(printer, tr("Drucker und Faxgeräte", "Printers and Faxes"), "printer"),
             null,
             named(help, tr("Hilfe und Support", "Help and Support"), "help-browser"),
