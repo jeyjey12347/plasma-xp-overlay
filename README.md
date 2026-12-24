@@ -4,7 +4,11 @@ Ein rein benutzerseitiges Theme-Paket, das KDE Plasma 6 (CachyOS) wie Windows XP
 
 „Overlay“ heißt: Nichts am System wird überschrieben. Alles liegt unter `~/.local/share` bzw. `~/.config` und lässt sich zurücknehmen.
 
-> **Stand: Phase 6 und 4b** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips), grüner Start-Knopf, heller Systemabschnitt, Schrift Tahoma (freier Nachbau aus Wine), Taskleisten-Layout, Fensterrahmen „Luna Blau“ (blaue Titelleiste mit runden Ecken, XP-Knöpfe, Titel in Fira Sans Fett) und **Qt-Bedienelemente im XP-Stil** (Kvantum-Theme „Luna“: Schaltflächen, Kontrollkästchen, Felder, Reiter, Bildlaufleisten, Menüs) sowie das passende **GTK-Theme** für GTK-3- und GTK-4-Programme (ohne libadwaita). Farben und Maße von Leiste, Start-Knopf und Systemabschnitt sind an Bildschirmfotos eines echten XP gemessen (`docs/DECISIONS.md`). Dazu das **zweispaltige Startmenü** wie in XP und neu ein eigenes **Icon-Theme** im XP-Stil (Ordner, Laufwerke, Papierkorb, Werkzeugleiste, Dateitypen, Infobereich; der Rest kommt aus Breeze). Für **Firefox** gibt es einen eigenen, freiwilligen Schritt (siehe Installation); er ist noch nicht in einem echten Firefox geprüft.
+> **Stand: Phase 7** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips), grüner Start-Knopf, heller Systemabschnitt, Schrift Tahoma (freier Nachbau aus Wine), Taskleisten-Layout, Fensterrahmen „Luna Blau“ (blaue Titelleiste mit runden Ecken, XP-Knöpfe, Titel in Fira Sans Fett) und **Qt-Bedienelemente im XP-Stil** (Kvantum-Theme „Luna“: Schaltflächen, Kontrollkästchen, Felder, Reiter, Bildlaufleisten, Menüs) sowie das passende **GTK-Theme** für GTK-3- und GTK-4-Programme (ohne libadwaita). Farben und Maße von Leiste, Start-Knopf und Systemabschnitt sind an Bildschirmfotos eines echten XP gemessen (`docs/DECISIONS.md`). Dazu das **zweispaltige Startmenü** wie in XP und neu ein eigenes **Icon-Theme** im XP-Stil (Ordner, Laufwerke, Papierkorb, Werkzeugleiste, Dateitypen, Infobereich; der Rest kommt aus Breeze). Für **Firefox** gibt es einen eigenen, freiwilligen Schritt (siehe Installation). Neu: **Alt-Tab** wie in XP, eigene **Klänge** (auch beim An- und Abmelden), ein **Willkommen-Bildschirm** und das globale Design „Luna (XP)“, das alles bündelt.
+
+![Fensterwechsler (Alt-Tab; echtes QML mit nachgebildeten KWin-Modulen gezeichnet, kein Plasma-Screenshot)](tests/screenshots/phase7/fensterwechsler.png)
+
+![Willkommen-Bildschirm nach dem Anmelden (echtes QML, kein Plasma-Screenshot)](tests/screenshots/phase7/willkommen.png)
 
 ![Startmenü mit den eigenen Symbolen (echtes QML, mit nachgebildeten Plasma-Modulen gezeichnet, kein Plasma-Screenshot; Kate, Discover, Gwenview, Okular: Breeze)](tests/screenshots/phase6/startmenue-blue.png)
 
@@ -71,6 +75,7 @@ python3 tests/test-gtk.py             # prüft das GTK-Theme (mit PyGObject/Xvfb
 python3 tests/test-plasmoids.py       # prüft XP-Taskleiste und XP-Startmenü (mit qmllint auch QML-Syntax)
 python3 tests/test-firefox.py         # prüft Firefox-Stil und -Skript in künstlichen Profilen
 python3 tests/test-icons.py           # prüft das Icon-Theme (mit PySide6/PyGObject auch mit Qt und GTK)
+python3 tests/test-lookandfeel.py     # prüft Alt-Tab, Willkommen-Bildschirm, Klänge und globales Design
 python3 tests/test-startmenu.py       # bedient das Startmenü mit nachgebildeten Plasma-Modulen (braucht PySide6)
 ```
 

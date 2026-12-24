@@ -15,6 +15,9 @@
 #   build/aurorae/themes/LunaBlue/          (Fensterdekoration für KWin/Aurorae)
 #   build/kvantum/Luna/                     (Qt-Bedienelemente für Kvantum)
 #   build/themes/Luna/                      (GTK 3 und GTK 4)
+#   build/kwin/tabbox/luna-switcher/        (Alt-Tab)
+#   build/sounds/luna-sounds/               (eigene Klänge)
+#   build/plasma/look-and-feel/org.xpoverlay.luna/  (globales Design mit Willkommen-Bildschirm)
 
 set -euo pipefail
 
@@ -36,6 +39,7 @@ python3 "$ROOT/tools/make-kvantum.py" --check >/dev/null || die "Kvantum-Theme v
 python3 "$ROOT/tools/make-startmenu.py" --check >/dev/null || die "Startmenü-Farben veraltet: python3 tools/make-startmenu.py"
 python3 "$ROOT/tools/make-icons.py" --check >/dev/null || die "Symbole veraltet: python3 tools/make-icons.py"
 python3 "$ROOT/tools/make-firefox.py" --check >/dev/null || die "Firefox-Stil veraltet: python3 tools/make-firefox.py"
+python3 "$ROOT/tools/make-lookandfeel.py" --check >/dev/null || die "Fensterwechsler/globales Design veraltet: python3 tools/make-lookandfeel.py"
 python3 "$ROOT/tools/make-gtk.py" --check >/dev/null || die "GTK-Theme veraltet: python3 tools/make-gtk.py"
 
 rm -rf "$BUILD"
@@ -84,5 +88,24 @@ cp -a "$ROOT"/src/kvantum/Luna "$BUILD/kvantum/"
 echo "GTK-Theme …"
 mkdir -p "$BUILD/themes"
 cp -a "$ROOT"/src/gtk/Luna "$BUILD/themes/"
+
+echo "Fensterwechsler …"
+mkdir -p "$BUILD/kwin/tabbox"
+cp -a "$ROOT"/src/kwin/tabbox/luna-switcher "$BUILD/kwin/tabbox/"
+
+echo "Klänge …"
+python3 "$ROOT/tools/make-sounds.py" --out "$BUILD/sounds/luna-sounds"
+
+echo "Globales Design …"
+lnf_src="$ROOT/src/look-and-feel/org.xpoverlay.luna"
+lnf_out="$BUILD/plasma/look-and-feel/org.xpoverlay.luna"
+mkdir -p "$lnf_out/contents/previews"
+cp "$lnf_src/metadata.json" "$lnf_out/"
+cp -a "$lnf_src"/contents/. "$lnf_out/contents/"
+# läuft nur, wenn jemand beim Anwenden ausdrücklich „Arbeitsflächen-Layout“ wählt bzw. --resetLayout angibt
+cp "$ROOT/src/layout/xp-panel.js" "$lnf_out/contents/layouts/org.kde.plasma.desktop-layout.js"
+for name in preview splash; do
+    rsvg-convert -w 600 -h 337 "$lnf_src/previews-src/$name.svg" -o "$lnf_out/contents/previews/$name.png"
+done
 
 echo "Fertig: $BUILD"

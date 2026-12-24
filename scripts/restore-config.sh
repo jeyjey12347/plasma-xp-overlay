@@ -97,6 +97,22 @@ while IFS=$'\t' read -r status type rel sum; do
     M_STATUS+=("$status"); M_TYPE+=("$type"); M_PATH+=("$rel"); M_SUM+=("$sum")
 done < "$manifest"
 
+# Sicherungen von vor Phase 7 kennen plasma_workspace.notifyrc (An- und Abmeldeklang) nicht.
+# Gab es die Datei laut der ältesten Sicherung, die sie kennt, noch nicht, stammt sie von
+# install.sh und verschwindet wieder; andernfalls bleibt sie, mit einem Hinweis.
+late_file=".config/plasma_workspace.notifyrc"
+if [[ -f "$HOME/$late_file" ]] && ! grep -q $'\t'"$late_file"$'\t' "$manifest"; then
+    first="$(list_backups | sort | while IFS= read -r d; do
+        s="$(awk -F'\t' -v f="$late_file" '$3==f {print $1}' "$d/MANIFEST.tsv" 2>/dev/null)"
+        [[ -z "$s" ]] || { printf '%s' "$s"; break; }
+    done || true)"
+    if [[ "$first" == absent ]]; then
+        M_STATUS+=(absent); M_TYPE+=(file); M_PATH+=("$late_file"); M_SUM+=(-)
+    else
+        echo "Hinweis: $late_file (An- und Abmeldeklang) kennt diese Sicherung nicht; die Datei bleibt, wie sie ist."
+    fi
+fi
+
 # gsettings-Werte (GTK). Sicherungen von vor Phase 4a (GTK) haben die Liste nicht: ist dann
 # gerade unser Theme aktiv, gilt der Name aus der gesicherten settings.ini, sonst Breeze.
 G_SCHEMA="org.gnome.desktop.interface"

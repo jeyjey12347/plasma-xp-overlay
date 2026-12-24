@@ -2,7 +2,25 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Phase 7 – Alt-Tab, Klänge, Willkommen-Bildschirm, globales Design – 2026-12-24
+
+Schnittstellen nachgelesen in KWin, plasma-workspace (6.8.4), knotifications, frameworkintegration (6.33) und libcanberra 0.30.
+
+- **Alt-Tab** (`src/kwin/tabbox/luna-switcher`): KWin sucht unter `kwin/tabbox/<Name>` und liest `kwinrc [TabBox] LayoutName`. Sieben Symbole je Zeile, höchstens drei Zeilen, dann wird gerollt. `HighlightWindows=false`, weil XP die übrigen Fenster nicht ausblendet. Fehlt das Paket, nimmt KWin seinen Standard.
+- **Klänge** (`tools/make-sounds.py`): 18 eigene, beim Bauen synthetisierte Töne; keine Windows-Melodien nachgespielt.
+  - **WAV statt OGA** (Abweichung vom Plan): libcanberra liest beides, WAV braucht kein ffmpeg.
+  - **Kein `Inherits`:** libcanberra 0.30 verwirft das ganze Theme, wenn ein geerbtes fehlt. Dafür sind alle Namen abgedeckt, die Plasma benutzt.
+  - **An- und Abmeldeklang:** Plasma hat beide ab Werk stumm. `install.sh --apply` schaltet sie in `plasma_workspace.notifyrc` ein; die Datei wird jetzt mitgesichert. „Systemklänge an/aus“ bleibt unangetastet.
+- **Willkommen-Bildschirm** (`Splash.qml`): blaue Fläche, dunkle Streifen, Schriftzug, laufender Balken; kein Windows-Logo. Nur QtQuick, damit er früh in der Anmeldung lädt.
+- **Globales Design** `org.xpoverlay.luna`: `install.sh --apply` ruft zuerst `plasma-apply-lookandfeel --apply` auf und setzt danach jeden Teil einzeln, weil das globale Design GTK, Klänge, Hintergrundbild vorhandener Arbeitsflächen und die Farbvarianten nicht abdeckt. Allein angewendet fehlen genau diese Teile.
+  - **Leisten-Layout:** liegt bei, läuft aber nur mit `--resetLayout` bzw. dem Häkchen in den Systemeinstellungen. Dann löscht Plasma **alle** Leisten und Widgets. `install.sh` tut das nie.
+  - **„Entfernen“ in den Systemeinstellungen** würde auch Dateien anderer Teile löschen; zum Entfernen `scripts/uninstall.sh` benutzen.
+
+**Ungeprüft:** Farben des Willkommen-Bildschirms und Maße des Fensterwechslers sind Näherungen aus dem Gedächtnis, nicht an XP gemessen. Getestet ist beides mit nachgebildeten Modulen, nicht in echtem KWin/KSplash; die Klänge wurden rechnerisch geprüft, nicht angehört.
+
 ## Phase 4b – Firefox – 2026-12-24
+
+**Abgenommen** vom Nutzer („Firefox passt, weiter“); Browser und Version sind nicht notiert.
 
 Freigegeben vom Nutzer („Symbole passen, weiter“). Das betrifft das Bauen des Stils. In ein Profil kommt er erst, wenn der Nutzer `scripts/firefox-theme.py --apply` selbst startet; `install.sh` fasst Firefox nicht an.
 

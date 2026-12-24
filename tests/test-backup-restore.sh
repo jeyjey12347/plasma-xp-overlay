@@ -115,6 +115,21 @@ printf '[Icons]\nTheme=breeze-dark\n' > "$dir/files/.config/kdeglobals"
 "$RESTORE" "${RESTORE_OPTS[@]}" "$(basename "$dir")" >/dev/null 2>&1 || true     # Prüfsumme passt absichtlich nicht
 check "Sicherung ohne Symbolthema: Name aus der gesicherten kdeglobals" grep -qx "'breeze-dark'" "$GSET/icon-theme"
 
+echo "6c) Sicherungen von vor Phase 7 kennen den An- und Abmeldeklang nicht"
+STORE="$HOME/.local/share/plasma-xp-overlay"
+NRC=".config/plasma_workspace.notifyrc"
+sed -i "\\#$NRC#d" "$dir/MANIFEST.tsv"
+for d in "$STORE"/backup-*; do [[ "$d" == "$dir" ]] || rm -r "$d"; done        # künstliches Home
+new="$("$BACKUP" --label vor-install --quiet | tail -n1)"
+check "neue Sicherung vermerkt: Datei fehlte" grep -q "^absent.*$NRC" "$new/MANIFEST.tsv"
+printf '[Event/startkde]\nAction=Sound\n' > "$HOME/$NRC"
+"$RESTORE" "${RESTORE_OPTS[@]}" "$(basename "$dir")" >/dev/null 2>&1 || true
+check "von install.sh angelegte Datei verschwindet" test ! -e "$HOME/$NRC"
+echo "# eigene" > "$HOME/$NRC"
+sed -i "s#^absent\(.*$NRC\)#present\1#" "$new/MANIFEST.tsv"
+out="$("$RESTORE" "${RESTORE_OPTS[@]}" "$(basename "$dir")" 2>&1 || true)"
+check "Datei des Nutzers bleibt, mit Hinweis" bash -c "grep -q eigene '$HOME/$NRC' && grep -q 'An- und Abmeldeklang' <<<'$out'"
+
 echo "7) Fehlerfälle"
 check "unbekannte Sicherung wird abgelehnt" bash -c "! '$RESTORE' --yes --no-restart gibtsnicht 2>/dev/null"
 mkdir -p "$HOME/.local/share/plasma-xp-overlay/backup-evil"

@@ -24,6 +24,10 @@
 #     installiert ist – sonst nur ein Hinweis, der Qt-Stil bleibt dann unverändert)
 #   ~/.local/share/themes/Luna/   (GTK-3- und GTK-4-Programme; mit --apply aktiv, dazu feste
 #     statt eingeblendeter Bildlaufleisten; libadwaita-Programme behalten ihr eigenes Aussehen)
+#   ~/.local/share/kwin/tabbox/luna-switcher/   (Alt-Tab wie XP)
+#   ~/.local/share/sounds/luna-sounds/   (eigene Klänge; mit --apply auch beim An- und Abmelden)
+#   ~/.local/share/plasma/look-and-feel/org.xpoverlay.luna/   (globales Design mit
+#     Willkommen-Bildschirm nach dem Anmelden)
 #
 # Die Mauszeiger liegen bewusst in ~/.icons und nicht in ~/.local/share/icons:
 # plasma-apply-cursortheme und die Systemeinstellungen (Plasma 6.8.4) suchen ohne
@@ -114,7 +118,8 @@ if [[ $build -eq 1 ]]; then
 fi
 for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors icons/luna-icons plasma/desktoptheme/luna-blue \
             plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu \
-            fonts/plasma-xp-overlay aurorae/themes/LunaBlue kvantum/Luna themes/Luna; do
+            fonts/plasma-xp-overlay aurorae/themes/LunaBlue kvantum/Luna themes/Luna \
+            kwin/tabbox/luna-switcher sounds/luna-sounds plasma/look-and-feel/org.xpoverlay.luna; do
     [[ -e "$BUILD/$part" ]] || die "Build fehlt: build/$part – ohne --no-build aufrufen."
 done
 
@@ -146,6 +151,10 @@ SOURCES+=("$BUILD/fonts/plasma-xp-overlay"); TARGETS+=("$DATA/fonts/plasma-xp-ov
 SOURCES+=("$BUILD/aurorae/themes/LunaBlue");  TARGETS+=("$DATA/aurorae/themes/LunaBlue")
 SOURCES+=("$BUILD/kvantum/Luna");             TARGETS+=("$KVANTUM_DIR/Luna")
 SOURCES+=("$BUILD/themes/Luna");              TARGETS+=("$DATA/themes/Luna")
+
+SOURCES+=("$BUILD/kwin/tabbox/luna-switcher"); TARGETS+=("$DATA/kwin/tabbox/luna-switcher")
+SOURCES+=("$BUILD/sounds/luna-sounds");       TARGETS+=("$DATA/sounds/luna-sounds")
+SOURCES+=("$BUILD/plasma/look-and-feel/org.xpoverlay.luna"); TARGETS+=("$DATA/plasma/look-and-feel/org.xpoverlay.luna")
 
 # Konflikte: Ziel existiert, gehört aber nicht uns
 for target in "${TARGETS[@]}"; do
@@ -226,6 +235,15 @@ backup="$("$SCRIPT_DIR/backup-config.sh" --label vor-install --quiet | tail -n1)
 echo "  Sicherung: $(basename "$backup")"
 
 failed=0
+# Globales Design zuerst: Plasma merkt sich „Luna (XP)“ als Grundlage und legt dessen Werte in
+# ~/.config/kdedefaults ab. Ohne --resetLayout bleibt die Taskleiste unberührt. Die Schritte
+# danach setzen jeden Teil einzeln (Variante, GTK, Hintergrundbild kennt das globale Design nicht).
+if command -v plasma-apply-lookandfeel >/dev/null 2>&1; then
+    echo "Aktiviere globales Design org.xpoverlay.luna …"
+    plasma-apply-lookandfeel --apply org.xpoverlay.luna || failed=1
+else
+    echo "Hinweis: plasma-apply-lookandfeel fehlt – die Teile werden nur einzeln aktiviert."
+fi
 echo "Aktiviere Farbschema $scheme …"
 plasma-apply-colorscheme "$scheme" || failed=1
 echo "Aktiviere Mauszeiger luna-cursors …"
@@ -279,9 +297,23 @@ if command -v fc-list >/dev/null 2>&1 && [[ -z "$(fc-list "Fira Sans:style=Bold"
     title_family="Tahoma"
 fi
 kwriteconfig6 --file kdeglobals --group WM --key activeFont "$title_family,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1" || failed=1
+echo "Aktiviere Fensterwechsler (Alt-Tab) luna-switcher …"
+kwriteconfig6 --file kwinrc --group TabBox --key LayoutName "luna-switcher" || failed=1
+# XP blendet die übrigen Fenster beim Umschalten nicht aus
+kwriteconfig6 --file kwinrc --group TabBox --key HighlightWindows "false" || failed=1
 if command -v dbus-send >/dev/null 2>&1; then
     dbus-send --session --type=signal /KWin org.kde.KWin.reloadConfig >/dev/null 2>&1 || true
 fi
+echo "Aktiviere Willkommen-Bildschirm …"
+kwriteconfig6 --file ksplashrc --group KSplash --key Theme "org.xpoverlay.luna" || failed=1
+kwriteconfig6 --file ksplashrc --group KSplash --key Engine "KSplashQML" || failed=1
+echo "Aktiviere Klänge luna-sounds …"
+# „Systemklänge an/aus“ (Sounds/Enable) bleibt, wie es ist
+kwriteconfig6 --notify --file kdeglobals --group Sounds --key Theme "luna-sounds" || failed=1
+# Plasma spielt beim An- und Abmelden von sich aus nichts ab; XP schon
+for event in startkde exitkde; do
+    kwriteconfig6 --file plasma_workspace.notifyrc --group "Event/$event" --key Action "Sound" || failed=1
+done
 echo "Aktiviere Qt-Stil Kvantum mit Theme Luna …"
 if kvantum_present; then
     # Nur der Schlüssel theme wird gesetzt; andere Einträge in kvantum.kvconfig bleiben.

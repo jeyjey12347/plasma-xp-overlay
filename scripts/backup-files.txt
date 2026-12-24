@@ -11,6 +11,7 @@
 .config/plasma-org.kde.plasma.desktop-appletsrc
 .config/kcminputrc
 .config/ksplashrc
+.config/plasma_workspace.notifyrc
 .config/kscreenlockerrc
 .config/breezerc
 .config/auroraerc

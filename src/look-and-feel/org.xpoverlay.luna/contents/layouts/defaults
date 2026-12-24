@@ -1,0 +1,5 @@
+# erzeugt von tools/make-lookandfeel.py, nicht von Hand bearbeiten
+
+[kwinrc][org.kde.kdecoration2]
+ButtonsOnLeft=M
+ButtonsOnRight=IAX

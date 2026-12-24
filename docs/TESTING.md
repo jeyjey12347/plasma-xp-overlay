@@ -23,6 +23,7 @@ Nie zuerst im echten Profil. Erst im zweiten Benutzerkonto oder in einer VM, dan
 | Qt-SVG | `python3 tools/qt-svg-check.py <ordner>` | rendert SVGs mit Qt (wie Plasma/KWin) und meldet Warnungen |
 | GTK-Theme | `python3 tests/test-gtk.py` | aktuell gegenüber den Tokens, alle Bilder da und benutzt, jede Regel mit Vorrang, Kontraste; mit PyGObject liest zusätzlich echtes GTK 3/4 die Dateien, mit Xvfb auch Pixelprüfung (Knopfhöhe, Rand, Hover, Häkchen, Fortschrittsblöcke) |
 | Symbole | `python3 tests/test-icons.py` | aktuell, `index.theme`, Aliase, alle Namen aus Plan, Startmenü, Dolphin-Seitenleiste und Infobereich, keine ungewollte Übernahme fremder Namen, nur Qt-sichere SVG-Mittel; mit PySide6 (`QT_PYTHON=…`) zeichnet und sucht zusätzlich Qt, mit PyGObject (`GI_PYTHON=…`) GTK 4 |
+| Alt-Tab, Klänge, Willkommen, globales Design | `python3 tests/test-lookandfeel.py` | Pakete aktuell; `defaults` und `install.sh` stellen dasselbe ein; alle Klangnamen von Plasma, WAV-Format, Lautstärke, kein Knacken; mit PySide6 laufen Fensterwechsler (Tasten, Maus, 0–30 Fenster) und Willkommen-Bildschirm in vier Größen. `--preview ORDNER` zeichnet beide |
 | Vorschau Symbole | `python3 tools/preview-icons.py` | zeichnet eine Übersicht aller Symbole mit Qt (PySide6) |
 | Firefox | `python3 tests/test-firefox.py` | Stil aktuell, nur normale Fenster, Kontraste; `firefox-theme.py` in künstlichen Profilen: Probelauf, Einrichten, Upgrade, Zurücknehmen (Profil danach wie vorher), fremde Dateien, laufendes Firefox, mehrere Profile. Prüft **nicht**, ob Firefox jede Regel anwendet |
 | Vorschau Firefox | `node tools/preview-firefox.js` | nachgebautes Browserfenster in Chromium (braucht playwright), kein Firefox-Screenshot |
@@ -173,6 +174,23 @@ Sieht Firefox kaputt aus: schließen und `./scripts/firefox-theme.py --remove`.
 5. Zurück: `./scripts/restore-config.sh <Sicherung>`.
 
 Gezeichnete Vorschau dazu: `tests/screenshots/phase6/`.
+
+## Phase 7 – Abnahme im Testbenutzer `xptest` (Alt-Tab, Klänge, Willkommen)
+
+1. `git pull`, dann `./tests/test-install.sh` → „0 fehlgeschlagen“.
+2. `./scripts/install.sh --apply`, danach ab- und wieder anmelden.
+3. Prüfen:
+   - Anmelden: blauer Willkommen-Bildschirm mit laufendem Balken, dazu der Anmeldeklang. Abmelden: Abmeldeklang.
+   - Alt+Tab halten: beiger Kasten, blauer Rahmen um das gewählte Symbol, Titel darunter. Loslassen wechselt. Auch rückwärts (Alt+Umschalt+Tab), mit Pfeiltasten und Maus.
+   - Alt+Tab ohne offenes Fenster und mit mehr als 21 Fenstern.
+   - Systemeinstellungen → Klänge: „Luna (XP)“ gewählt, Hörproben spielen.
+   - Systemeinstellungen → Globales Design: „Luna (XP)“ mit Vorschaubild.
+   - Taskleiste ist unverändert.
+4. Willkommen-Bildschirm ohne Abmelden ansehen: `ksplashqml --test org.xpoverlay.luna` (Esc oder Klick beendet).
+5. Screenshot: Alt+Tab halten, `spectacle -f -b -n -d 4000 -o tests/screenshots/phase7/plasma-alttab.png` vorher starten.
+6. Zurück: `./scripts/restore-config.sh <Sicherung>`.
+
+Klänge stören? Nur das An- und Abmelden: Systemeinstellungen → Benachrichtigungen → Plasma-Arbeitsbereich. Alle: Systemeinstellungen → Klänge.
 
 ## Testmatrix (ab Phase 1)
 

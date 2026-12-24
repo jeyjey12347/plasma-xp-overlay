@@ -73,6 +73,9 @@ if [[ $keep_active -eq 0 && $quiet -eq 0 ]] && command -v kreadconfig6 >/dev/nul
     [[ "$(kreadconfig6 --file kdeglobals --group Icons --key Theme 2>/dev/null)" == luna-icons ]] && active+=("Symbole")
     [[ "$(kreadconfig6 --file plasmarc --group Theme --key name 2>/dev/null)" == luna-* ]] && active+=("Plasma-Stil")
     [[ "$(kreadconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme 2>/dev/null)" == __aurorae__svg__Luna* ]] && active+=("Fensterdekoration")
+    [[ "$(kreadconfig6 --file kwinrc --group TabBox --key LayoutName 2>/dev/null)" == luna-switcher ]] && active+=("Fensterwechsler")
+    [[ "$(kreadconfig6 --file ksplashrc --group KSplash --key Theme 2>/dev/null)" == org.xpoverlay.luna ]] && active+=("Willkommen-Bildschirm")
+    [[ "$(kreadconfig6 --file kdeglobals --group Sounds --key Theme 2>/dev/null)" == luna-sounds ]] && active+=("Klänge")
     if [[ "$(kreadconfig6 --file kdeglobals --group KDE --key widgetStyle 2>/dev/null)" == kvantum* ]] \
        && [[ "$(kreadconfig6 --file "${XDG_CONFIG_HOME:-$HOME/.config}/Kvantum/kvantum.kvconfig" --group General --key theme 2>/dev/null)" == Luna ]]; then
         active+=("Qt-Stil")

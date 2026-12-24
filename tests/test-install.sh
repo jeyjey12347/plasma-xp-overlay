@@ -14,7 +14,8 @@ UNINSTALL="$ROOT/scripts/uninstall.sh"
 need_build=0
 for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors icons/luna-icons plasma/desktoptheme/luna-blue \
             plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu \
-            fonts/plasma-xp-overlay aurorae/themes/LunaBlue kvantum/Luna themes/Luna; do
+            fonts/plasma-xp-overlay aurorae/themes/LunaBlue kvantum/Luna themes/Luna \
+            kwin/tabbox/luna-switcher sounds/luna-sounds plasma/look-and-feel/org.xpoverlay.luna; do
     [[ -e "$ROOT/build/$part" ]] || need_build=1
 done
 if [[ $need_build -eq 1 ]]; then
@@ -33,7 +34,7 @@ ICONS="$HOME/.icons"
 LOG="$TMP/calls.log"
 
 # Platzhalter für Plasma-Befehle
-for cmd in plasma-apply-colorscheme plasma-apply-wallpaperimage plasma-apply-desktoptheme kbuildsycoca6 kwriteconfig6 dbus-send; do
+for cmd in plasma-apply-lookandfeel plasma-apply-colorscheme plasma-apply-wallpaperimage plasma-apply-desktoptheme kbuildsycoca6 kwriteconfig6 dbus-send; do
     printf '#!/bin/sh\necho "%s $*" >> "%s"\n' "$cmd" "$LOG" > "$TMP/bin/$cmd"
     chmod +x "$TMP/bin/$cmd"
 done
@@ -127,6 +128,11 @@ check "  … Ordner Kvantum als angelegt vermerkt" grep -qx "d .config/Kvantum" 
 check "GTK-Theme installiert (GTK 3, GTK 4, Bilder)" test -f "$DATA/themes/Luna/gtk-3.0/gtk.css" -a -f "$DATA/themes/Luna/gtk-4.0/gtk.css" -a -f "$DATA/themes/Luna/assets/check-checked-normal.svg"
 check "  … und im Manifest" grep -qx "f .local/share/themes/Luna/index.theme" "$M"
 check "  … GTK-Einstellung unverändert" grep -qx "'Breeze'" "$GSET/gtk-theme"
+check "Fensterwechsler installiert" test -f "$DATA/kwin/tabbox/luna-switcher/contents/ui/main.qml" -a -f "$DATA/kwin/tabbox/luna-switcher/metadata.json"
+check "Klänge installiert (auch Zweitnamen)" test -f "$DATA/sounds/luna-sounds/index.theme" -a -f "$DATA/sounds/luna-sounds/stereo/desktop-login.wav" -a -f "$DATA/sounds/luna-sounds/stereo/dialog-error-serious.wav"
+LNF="$DATA/plasma/look-and-feel/org.xpoverlay.luna"
+check "globales Design installiert" test -f "$LNF/metadata.json" -a -f "$LNF/contents/defaults" -a -f "$LNF/contents/splash/Splash.qml"
+check "  … mit Vorschaubildern und Leisten-Skript" test -s "$LNF/contents/previews/preview.png" -a -s "$LNF/contents/previews/splash.png" -a -f "$LNF/contents/layouts/org.kde.plasma.desktop-layout.js"
 check "kein Plasma-Befehl aufgerufen" bash -c "! grep -q plasma-apply '$LOG' 2>/dev/null"
 check "fremde Datei steht nicht im Manifest" bash -c "! grep -q Fremd.colors '$M'"
 check "vorhandener Ordner color-schemes nicht als 'angelegt' vermerkt" bash -c "! grep -qx 'd .local/share/color-schemes' '$M'"
@@ -161,6 +167,12 @@ check "  … Titelschrift Fira Sans Fett 10 pt" grep -qx "kwriteconfig6 --file k
 check "  … KWin lädt neu" grep -q "dbus-send --session --type=signal /KWin org.kde.KWin.reloadConfig" "$LOG"
 check "Qt-Stil: Kvantum-Theme Luna gewählt" grep -qx "kwriteconfig6 --file $KV/kvantum.kvconfig --group General --key theme Luna" "$LOG"
 check "  … Qt-Stil kvantum gesetzt" grep -qx "kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle kvantum" "$LOG"
+check "globales Design angewendet, ohne die Taskleiste zurückzusetzen" bash -c "grep -qx 'plasma-apply-lookandfeel --apply org.xpoverlay.luna' '$LOG' && ! grep -q resetLayout '$LOG'"
+check "  … vor den Einzelschritten" bash -c "[[ \$(grep -n 'plasma-apply-lookandfeel' '$LOG' | tail -n1 | cut -d: -f1) -lt \$(grep -n 'plasma-apply-colorscheme LunaBlue' '$LOG' | tail -n1 | cut -d: -f1) ]]"
+check "Fensterwechsler gesetzt" bash -c "grep -qx 'kwriteconfig6 --file kwinrc --group TabBox --key LayoutName luna-switcher' '$LOG' && grep -qx 'kwriteconfig6 --file kwinrc --group TabBox --key HighlightWindows false' '$LOG'"
+check "Willkommen-Bildschirm gesetzt" grep -qx "kwriteconfig6 --file ksplashrc --group KSplash --key Theme org.xpoverlay.luna" "$LOG"
+check "Klänge gesetzt, Systemklänge an/aus unverändert" bash -c "grep -qx 'kwriteconfig6 --notify --file kdeglobals --group Sounds --key Theme luna-sounds' '$LOG' && ! grep -q 'key Enable' '$LOG'"
+check "  … An- und Abmeldeklang an" test "$(grep -c '^kwriteconfig6 --file plasma_workspace.notifyrc --group Event/\(startkde\|exitkde\) --key Action Sound$' "$LOG")" -ge 2
 check "GTK-Theme über Plasmas Dienst gesetzt" grep -qx "dbus-send --session --print-reply --dest=org.kde.GtkConfig /GtkConfig org.kde.GtkConfig.setGtkTheme string:Luna" "$LOG"
 check "  … Dateien von Plasma (gtk.css, colors.css) nicht angefasst" bash -c "! grep -q 'gtk.css\|colors.css' '$LOG'"
 check "  … feste Bildlaufleisten" bash -c "grep -qx false '$GSET/overlay-scrolling' && grep -qx 'kwriteconfig6 --file $HOME/.config/gtk-3.0/settings.ini --group Settings --key gtk-overlay-scrolling false' '$LOG'"

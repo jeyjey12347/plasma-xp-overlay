@@ -832,6 +832,51 @@
       "value": "#F5F4EA",
       "use": "Fläche deaktivierter Schaltflächen (geschätzt)",
       "status": "ungeprueft"
+    },
+    "frame.light": {
+      "value": "#F1EFE2",
+      "use": "XP-Systemfarbe 3D-Licht: äußere helle Kante erhabener Flächen",
+      "status": "ungeprueft"
+    },
+    "frame.dark": {
+      "value": "#716F64",
+      "use": "XP-Systemfarbe 3D-Dunkelschatten: äußere dunkle Kante erhabener Flächen",
+      "status": "ungeprueft"
+    },
+    "welcome.background": {
+      "value": "#5A7EDC",
+      "use": "Willkommen-Bildschirm: Fläche",
+      "status": "ungeprueft"
+    },
+    "welcome.glow": {
+      "value": "#A6C4F7",
+      "use": "Willkommen-Bildschirm: heller Schein oben links",
+      "status": "ungeprueft"
+    },
+    "welcome.band": {
+      "value": "#00309C",
+      "use": "Willkommen-Bildschirm: Streifen oben und unten",
+      "status": "ungeprueft"
+    },
+    "welcome.line.light": {
+      "value": "#C7DDFF",
+      "use": "Willkommen-Bildschirm: helle Linie unter dem oberen Streifen",
+      "status": "ungeprueft"
+    },
+    "welcome.line.accent": {
+      "value": "#F99736",
+      "use": "Willkommen-Bildschirm: orange Linie über dem unteren Streifen",
+      "status": "ungeprueft"
+    },
+    "welcome.text": {
+      "value": "#FFFFFF",
+      "use": "Willkommen-Bildschirm: Schrift",
+      "status": "ungeprueft"
+    },
+    "welcome.text.shadow": {
+      "value": "#2B4AA0",
+      "use": "Willkommen-Bildschirm: Schatten der Schrift",
+      "status": "ungeprueft"
     }
   },
   "gradients": {
@@ -1636,6 +1681,25 @@
         }
       ],
       "quelle": "XP.css 0.2.6 (MIT), themes/XP/_tabs.scss --tab-bg"
+    },
+    "welcome.chunk": {
+      "direction": "vertical",
+      "status": "geschaetzt",
+      "use": "Willkommen-Bildschirm: Klötzchen des laufenden Balkens",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#8FB4F5"
+        },
+        {
+          "offset": 0.35,
+          "color": "#F2F8FF"
+        },
+        {
+          "offset": 1.0,
+          "color": "#3C6AD6"
+        }
+      ]
     }
   },
   "metrics": {
@@ -1723,6 +1787,26 @@
       "use": "Abstand zwischen den Knöpfen",
       "status": "abgeglichen",
       "quelle": "XP.css 0.2.6 (MIT), themes/XP/_window.scss"
+    },
+    "switcher.columns": {
+      "value": 7,
+      "use": "Fensterwechsler: Symbole je Zeile",
+      "status": "ungeprueft"
+    },
+    "switcher.rows": {
+      "value": 3,
+      "use": "Fensterwechsler: sichtbare Zeilen",
+      "status": "ungeprueft"
+    },
+    "switcher.cell": {
+      "value": 43,
+      "use": "Fensterwechsler: Feld je Symbol",
+      "status": "ungeprueft"
+    },
+    "switcher.icon": {
+      "value": 32,
+      "use": "Fensterwechsler: Symbolgröße",
+      "status": "ungeprueft"
     }
   },
   "fonts": {

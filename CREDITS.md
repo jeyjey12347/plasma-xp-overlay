@@ -29,6 +29,8 @@ Jede übernommene Datei oder jeder abgeleitete Code wird hier eingetragen, **bev
 | Startmenü-Symbole und Farben (eigene Zeichnungen: Schlüssel, Ein/Aus-Zeichen, Pfeile, Margerite als Benutzerbild) | `tools/make-startmenu.py`, `src/plasmoids/org.xpoverlay.startmenu/contents/images/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
 | Icon-Theme „Luna“ (eigene Zeichnungen: Ordner, Geräte, Programme, Aktionen, Dateitypen, Meldungen, Infobereich) | `tools/make-icons.py`, `src/icons/luna-icons/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
 | Firefox-Stil „Luna“ (eigenes CSS, eigene Symbole) | `tools/make-firefox.py`, `src/firefox/`, `scripts/firefox-theme.py` | CC-BY-SA-4.0 (CSS und Grafik), Skripte GPL-2.0-or-later |
+| Fensterwechsler, Willkommen-Bildschirm und globales Design (eigenes QML, eigene Vorschaubilder) | `tools/make-lookandfeel.py`, `src/kwin/tabbox/luna-switcher/`, `src/look-and-feel/org.xpoverlay.luna/` | GPL-2.0-or-later, Vorschaubilder CC-BY-SA-4.0 |
+| Klang-Theme „Luna“ (synthetisiert, eigene Tonfolgen, keine Microsoft-Klänge) | `tools/make-sounds.py` | Klänge CC-BY-SA-4.0, Generator GPL-2.0-or-later |
 | Nachbildungen der Plasma-Module für Tests | `tests/plasma_mocks.py`, `tests/mocks/` | GPL-2.0-or-later |
 
 Die Vorschaubilder `tests/screenshots/phase5/*.png` und `tests/screenshots/phase6/startmenue-blue.png` zeigen Programmsymbole aus KDEs breeze-icons (LGPL-3.0-or-later); die Dateien selbst sind nicht im Repo.
