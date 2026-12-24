@@ -235,10 +235,18 @@ def cache():
 
 def delegate(part, module, variable):
     """Teilprüfung in diesem oder dem angegebenen Python; fehlt das Paket, wird sie übersprungen."""
-    python = os.environ.get(variable) or (sys.executable if importlib.util.find_spec(module) else None)
+    chosen = os.environ.get(variable)
+    python = chosen or (sys.executable if importlib.util.find_spec(module) else None)
     if not python:
         print(f"  --    {module} fehlt – Teil „{part}“ übersprungen ({variable}=… setzen)")
         return
+    if not chosen:
+        # vorhanden heißt nicht brauchbar (andere Python-Version, GTK 4 fehlt); ein selbst gewähltes Python muss gehen
+        probe = {"PySide6": "from PySide6 import QtGui, QtSvg",
+                 "gi": "import gi; gi.require_version('Gtk', '4.0'); from gi.repository import Gtk, GdkPixbuf"}[module]
+        if subprocess.run([python, "-c", probe], capture_output=True).returncode != 0:
+            print(f"  --    {module} ist hier nicht benutzbar – Teil „{part}“ übersprungen ({variable}=… setzen)")
+            return
     r = subprocess.run([python, __file__, part], capture_output=True, text=True)
     lines = r.stdout.splitlines()
     m = re.match(r"(\d+) (\d+)$", lines[-1]) if lines else None
