@@ -4,7 +4,8 @@ Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
 ## Abschluss ohne Versions-Tag – 2026-12-24
 
-- **Stand:** alle Phasen und alle drei Farben sind vom Nutzer abgenommen.
+- **Stand:** alle Phasen und alle drei Farben sind vom Nutzer anhand der Vorschaubilder freigegeben.
+- **Offen: Prüfung am Zielrechner.** Ein Bildschirmfoto vom 2026-12-24 zeigt dort noch den Stand von Phase 2 (Farben, Hintergrund, Leistenfarbe; Fensterrahmen, Symbole und Startknopf noch von Breeze). Die späteren Phasen sind in der echten Sitzung also nicht belegt. Das Upgrade von diesem Stand (`29725d8`) auf den aktuellen wurde hier mit nachgebildeten Plasma-Befehlen durchgespielt und lief ohne Fehler.
 - **Kein Tag `v1.0`:** Das Hochladen klappte nicht, der Nutzer hat entschieden, es ohne Version zu lassen.
 - **Paketversion** bleibt deshalb bei `0.9.r<Commits>.g<Commit>`. Gibt es später ein Tag `v…`, nimmt `packaging/PKGBUILD` von selbst dieses (z. B. `1.0.r0.g…`).
 
@@ -20,7 +21,7 @@ Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 - **Namen:** Blau behält alle bisherigen Namen (`Luna`, `luna-switcher`, `org.xpoverlay.luna`), damit ein Upgrade nichts umbenennt. Neu sind `LunaOlive`/`LunaSilver` und die Zusätze `-olive`/`-silver`.
 - **Startmenü:** ein Widget für alle Farben. Die Stile `luna-olive` und `luna-silver` tragen in `xp-startbutton.svg` eine unsichtbare Marke, an der das Menü seine Farben erkennt (`KSvg.Svg.hasElement`). So folgt es dem Plasma-Stil auch, wenn man ihn in den Systemeinstellungen wechselt.
 - **Blau ist unverändert:** Alle erzeugten blauen Dateien sind Byte für Byte gleich geblieben; nur `XpTheme.qml` enthält jetzt alle drei Farben.
-- **Nur mit Attrappen getestet:** das Umschalten; in der echten Plasma-Sitzung hat es allein der Nutzer beurteilt.
+- **Nur mit Attrappen getestet:** das Umschalten; in einer echten Plasma-Sitzung ist es nicht belegt.
 
 ## Phase 9 – Paket, README, Deinstallationstest – 2026-12-24
 
