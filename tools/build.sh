@@ -35,6 +35,7 @@ python3 "$ROOT/tools/make-aurorae.py" --check >/dev/null || die "Fensterdekorati
 python3 "$ROOT/tools/make-kvantum.py" --check >/dev/null || die "Kvantum-Theme veraltet: python3 tools/make-kvantum.py"
 python3 "$ROOT/tools/make-startmenu.py" --check >/dev/null || die "Startmenü-Farben veraltet: python3 tools/make-startmenu.py"
 python3 "$ROOT/tools/make-icons.py" --check >/dev/null || die "Symbole veraltet: python3 tools/make-icons.py"
+python3 "$ROOT/tools/make-firefox.py" --check >/dev/null || die "Firefox-Stil veraltet: python3 tools/make-firefox.py"
 python3 "$ROOT/tools/make-gtk.py" --check >/dev/null || die "GTK-Theme veraltet: python3 tools/make-gtk.py"
 
 rm -rf "$BUILD"

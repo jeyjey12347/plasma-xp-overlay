@@ -95,6 +95,11 @@ if [[ $quiet -eq 0 ]] && grep -qs '^plugin=org\.xpoverlay\.' "$HOME/.config/plas
     echo
 fi
 
+if [[ $quiet -eq 0 && -f "$STATE/firefox-manifest.json" ]]; then
+    echo "Hinweis: Der Firefox-Stil bleibt eingerichtet. Zurücknehmen:  $SCRIPT_DIR/firefox-theme.py --remove"
+    echo
+fi
+
 say "Zu entfernen: ${#FILES[@]} Dateien, ${#DIRS[@]} Ordner (nur wenn leer)."
 if [[ $dry_run -eq 1 ]]; then
     # kein „| head“: bricht head bei vielen Dateien früh ab, beendet pipefail das ganze Skript

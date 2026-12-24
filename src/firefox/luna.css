@@ -1,0 +1,220 @@
+/* SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-firefox.py, nicht von Hand bearbeiten */
+
+/* Farben, die Firefox selbst weiterreicht */
+#main-window:not([privatebrowsingmode]) {
+  color-scheme: light !important;
+  --toolbar-bgcolor: #ECE9D8 !important;
+  --toolbar-color: #000000 !important;
+  --toolbar-field-background-color: #FFFFFF !important;
+  --toolbar-field-color: #000000 !important;
+  --toolbar-field-focus-background-color: #FFFFFF !important;
+  --toolbar-field-focus-color: #000000 !important;
+  --toolbarbutton-icon-fill: #000000 !important;
+  --toolbarbutton-border-radius: 3px !important;
+  --arrowpanel-background: #FFFFFF !important;
+  --arrowpanel-color: #000000 !important;
+  --arrowpanel-border-color: #ACA899 !important;
+  --arrowpanel-border-radius: 0px !important;
+  --tab-border-radius: 3px !important;
+  --focus-outline-color: #316AC5 !important;
+}
+
+/* Beige Leisten wie im XP-Explorer */
+#main-window:not([privatebrowsingmode]) #navigator-toolbox {
+  background: #ECE9D8 !important;
+  color: #000000 !important;
+  border-bottom: 1px solid #ACA899 !important;
+}
+
+#main-window:not([privatebrowsingmode]) #toolbar-menubar,
+#main-window:not([privatebrowsingmode]) #TabsToolbar {
+  background: #ECE9D8 !important;
+  color: #000000 !important;
+}
+
+#main-window:not([privatebrowsingmode]) #nav-bar,
+#main-window:not([privatebrowsingmode]) #PersonalToolbar {
+  background: linear-gradient(to bottom, #F6F5ED 0%, #ECE9D8 100%) !important;
+  color: #000000 !important;
+  border-top: 1px solid #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+/* Registerkarten wie im XP-Dialog (senkrechte Tabs bleiben unverändert) */
+#main-window:not([privatebrowsingmode]) #tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab .tab-background {
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FAFAF9 26%, #F0F0EA 95%, #ECEBE5 100%) !important;
+  border: 1px solid #91A7B4 !important;
+  border-bottom: none !important;
+  border-radius: 3px 3px 0 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  margin-block: 4px 0 !important;
+}
+
+#main-window:not([privatebrowsingmode]) #tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab:hover .tab-background {
+  box-shadow: inset 0 2px 0 #FFC73C !important;
+  border-top-color: #E68B2C !important;
+}
+
+#main-window:not([privatebrowsingmode]) #tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab[selected] .tab-background,
+#main-window:not([privatebrowsingmode]) #tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab[visuallyselected] .tab-background {
+  background: #F6F5ED !important;
+  border-color: #91A7B4 !important;
+  border-top-color: #E68B2C !important;
+  box-shadow: inset 0 2px 0 #FFC73C !important;
+  margin-block: 2px 0 !important;
+}
+
+/* Mehrere markierte Registerkarten bleiben erkennbar */
+#main-window:not([privatebrowsingmode]) #tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab[multiselected]:not([selected]) .tab-background {
+  background: #C1D2EE !important;
+  border-color: #316AC5 !important;
+}
+
+#main-window:not([privatebrowsingmode]) #tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab .tab-label,
+#main-window:not([privatebrowsingmode]) #tabbrowser-tabs:not([orient="vertical"]) .tabbrowser-tab .tab-close-button {
+  color: #000000 !important;
+  text-shadow: none !important;
+}
+
+/* Schaltflächen: erst unter der Maus ein Rahmen */
+#main-window:not([privatebrowsingmode]) #nav-bar toolbarbutton > .toolbarbutton-icon,
+#main-window:not([privatebrowsingmode]) #nav-bar toolbarbutton > .toolbarbutton-badge-stack {
+  border: 1px solid transparent !important;
+  border-radius: 3px !important;
+}
+
+#main-window:not([privatebrowsingmode]) #nav-bar toolbarbutton:not(.bookmark-item):not([disabled]):hover > .toolbarbutton-icon,
+#main-window:not([privatebrowsingmode]) #nav-bar toolbarbutton:not(.bookmark-item):not([disabled]):hover > .toolbarbutton-badge-stack,
+#main-window:not([privatebrowsingmode]) #PersonalToolbar .bookmark-item:not([disabled]):hover {
+  background: linear-gradient(to bottom, #FFFFFF 0%, #F6F5ED 100%) !important;
+  border-color: #CECEC3 !important;
+  border-radius: 3px !important;
+}
+
+#main-window:not([privatebrowsingmode]) #nav-bar toolbarbutton:not(.bookmark-item):not([disabled]):hover:active > .toolbarbutton-icon,
+#main-window:not([privatebrowsingmode]) #nav-bar toolbarbutton:not(.bookmark-item):not([disabled]):hover:active > .toolbarbutton-badge-stack,
+#main-window:not([privatebrowsingmode]) #nav-bar toolbarbutton:not(.bookmark-item):not([disabled])[open] > .toolbarbutton-icon,
+#main-window:not([privatebrowsingmode]) #nav-bar toolbarbutton:not(.bookmark-item):not([disabled])[open] > .toolbarbutton-badge-stack,
+#main-window:not([privatebrowsingmode]) #PersonalToolbar .bookmark-item[open] {
+  background: #DCD9C8 !important;
+  border-color: #9D9D92 !important;
+}
+
+/* Eigene farbige Symbole */
+#main-window:not([privatebrowsingmode]) #back-button {
+  list-style-image: url("back.svg") !important;
+}
+
+#main-window:not([privatebrowsingmode]) #forward-button {
+  list-style-image: url("forward.svg") !important;
+}
+
+#main-window:not([privatebrowsingmode]) #reload-button {
+  list-style-image: url("reload.svg") !important;
+}
+
+#main-window:not([privatebrowsingmode]) #stop-button {
+  list-style-image: url("stop.svg") !important;
+}
+
+#main-window:not([privatebrowsingmode]) #home-button {
+  list-style-image: url("home.svg") !important;
+}
+
+#main-window:not([privatebrowsingmode]) #back-button > .toolbarbutton-icon,
+#main-window:not([privatebrowsingmode]) #forward-button > .toolbarbutton-icon,
+#main-window:not([privatebrowsingmode]) #reload-button > .toolbarbutton-icon,
+#main-window:not([privatebrowsingmode]) #stop-button > .toolbarbutton-icon,
+#main-window:not([privatebrowsingmode]) #home-button > .toolbarbutton-icon {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 2px !important;
+  fill: none !important;
+}
+
+#main-window:not([privatebrowsingmode]) #back-button[disabled] > .toolbarbutton-icon,
+#main-window:not([privatebrowsingmode]) #forward-button[disabled] > .toolbarbutton-icon,
+#main-window:not([privatebrowsingmode]) #reload-button[disabled] > .toolbarbutton-icon,
+#main-window:not([privatebrowsingmode]) #stop-button[disabled] > .toolbarbutton-icon,
+#main-window:not([privatebrowsingmode]) #home-button[disabled] > .toolbarbutton-icon {
+  filter: grayscale(1) !important;
+  opacity: 0.45 !important;
+}
+
+/* Adressleiste wie ein XP-Eingabefeld (beide Schreibweisen: Firefox hat den Namen geändert) */
+#main-window:not([privatebrowsingmode]) #urlbar-background,
+#main-window:not([privatebrowsingmode]) #urlbar .urlbar-background,
+#main-window:not([privatebrowsingmode]) #searchbar {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border: 1px solid #7F9DB9 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+#main-window:not([privatebrowsingmode]) #urlbar[focused] .urlbar-background,
+#main-window:not([privatebrowsingmode]) #urlbar[focused] #urlbar-background {
+  border-color: #316AC5 !important;
+}
+
+/* Vorschlagsliste */
+#main-window:not([privatebrowsingmode]) .urlbarView-row[selected] > .urlbarView-row-inner,
+#main-window:not([privatebrowsingmode]) .urlbarView-row[selected] .urlbarView-title,
+#main-window:not([privatebrowsingmode]) .urlbarView-row[selected] .urlbarView-secondary,
+#main-window:not([privatebrowsingmode]) .urlbarView-row[selected] .urlbarView-url {
+  background-color: #316AC5 !important;
+  color: #FFFFFF !important;
+  border-radius: 0 !important;
+}
+
+/* Menüs: weiß, eckig, blaue Markierung */
+#main-window:not([privatebrowsingmode]) menupopup {
+  appearance: none !important;
+  color: #000000 !important;
+  --panel-background: #FFFFFF !important;
+  --panel-color: #000000 !important;
+  --panel-border-color: #ACA899 !important;
+  --panel-border-radius: 0px !important;
+  --panel-padding: 2px !important;
+}
+
+/* Einträge mit [type] haben Häkchen: deren Zeichnung nicht anfassen */
+#main-window:not([privatebrowsingmode]) menupopup > menuitem:not([type]),
+#main-window:not([privatebrowsingmode]) menupopup > menu {
+  appearance: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding-block: 3px !important;
+}
+
+#main-window:not([privatebrowsingmode]) menupopup > menuitem[_moz-menuactive]:not([disabled]),
+#main-window:not([privatebrowsingmode]) menupopup > menu[_moz-menuactive]:not([disabled]),
+#main-window:not([privatebrowsingmode]) #toolbar-menubar menubar > menu[_moz-menuactive]:not([disabled]) {
+  background-color: #316AC5 !important;
+  color: #FFFFFF !important;
+}
+
+#main-window:not([privatebrowsingmode]) menupopup > menuitem[disabled],
+#main-window:not([privatebrowsingmode]) menupopup > menu[disabled] {
+  color: #ACA899 !important;
+}
+
+#main-window:not([privatebrowsingmode]) menupopup > menuseparator {
+  appearance: none !important;
+  border: none !important;
+  border-top: 1px solid #ACA899 !important;
+  margin: 3px 1px !important;
+  padding: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+}
+
+/* Statusanzeige beim Überfahren von Links */
+#main-window:not([privatebrowsingmode]) #statuspanel-label {
+  background: #ECE9D8 !important;
+  color: #000000 !important;
+  border: 1px solid #ACA899 !important;
+  border-radius: 0 !important;
+}

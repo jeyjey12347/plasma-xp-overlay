@@ -4,13 +4,15 @@ Ein rein benutzerseitiges Theme-Paket, das KDE Plasma 6 (CachyOS) wie Windows XP
 
 „Overlay“ heißt: Nichts am System wird überschrieben. Alles liegt unter `~/.local/share` bzw. `~/.config` und lässt sich zurücknehmen.
 
-> **Stand: Phase 6** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips), grüner Start-Knopf, heller Systemabschnitt, Schrift Tahoma (freier Nachbau aus Wine), Taskleisten-Layout, Fensterrahmen „Luna Blau“ (blaue Titelleiste mit runden Ecken, XP-Knöpfe, Titel in Fira Sans Fett) und **Qt-Bedienelemente im XP-Stil** (Kvantum-Theme „Luna“: Schaltflächen, Kontrollkästchen, Felder, Reiter, Bildlaufleisten, Menüs) sowie das passende **GTK-Theme** für GTK-3- und GTK-4-Programme (ohne libadwaita). Farben und Maße von Leiste, Start-Knopf und Systemabschnitt sind an Bildschirmfotos eines echten XP gemessen (`docs/DECISIONS.md`). Dazu das **zweispaltige Startmenü** wie in XP und neu ein eigenes **Icon-Theme** im XP-Stil (Ordner, Laufwerke, Papierkorb, Werkzeugleiste, Dateitypen, Infobereich; der Rest kommt aus Breeze). Als Nächstes: Firefox.
+> **Stand: Phase 6 und 4b** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips), grüner Start-Knopf, heller Systemabschnitt, Schrift Tahoma (freier Nachbau aus Wine), Taskleisten-Layout, Fensterrahmen „Luna Blau“ (blaue Titelleiste mit runden Ecken, XP-Knöpfe, Titel in Fira Sans Fett) und **Qt-Bedienelemente im XP-Stil** (Kvantum-Theme „Luna“: Schaltflächen, Kontrollkästchen, Felder, Reiter, Bildlaufleisten, Menüs) sowie das passende **GTK-Theme** für GTK-3- und GTK-4-Programme (ohne libadwaita). Farben und Maße von Leiste, Start-Knopf und Systemabschnitt sind an Bildschirmfotos eines echten XP gemessen (`docs/DECISIONS.md`). Dazu das **zweispaltige Startmenü** wie in XP und neu ein eigenes **Icon-Theme** im XP-Stil (Ordner, Laufwerke, Papierkorb, Werkzeugleiste, Dateitypen, Infobereich; der Rest kommt aus Breeze). Für **Firefox** gibt es einen eigenen, freiwilligen Schritt (siehe Installation); er ist noch nicht in einem echten Firefox geprüft.
 
 ![Startmenü mit den eigenen Symbolen (echtes QML, mit nachgebildeten Plasma-Modulen gezeichnet, kein Plasma-Screenshot; Kate, Discover, Gwenview, Okular: Breeze)](tests/screenshots/phase6/startmenue-blue.png)
 
 ![Übersicht der eigenen Symbole (gezeichnete Vorschau)](tests/screenshots/phase6/symbole.png)
 
 ![Zweispaltiges Startmenü mit „Alle Programme“ (echtes QML, mit nachgebildeten Plasma-Modulen gezeichnet, kein Plasma-Screenshot; Symbole: Breeze)](tests/screenshots/phase5/alle-programme-blue.png)
+
+![Firefox-Stil (nachgebautes Fenster in Chromium mit der echten CSS-Datei, kein Firefox-Screenshot)](tests/screenshots/phase4b/firefox-blue.png)
 
 ![Qt-Bedienelemente mit dem Kvantum-Theme Luna (mit echtem Kvantum gezeichnet, kein Plasma-Screenshot)](tests/screenshots/phase4/qt-fenster-blue.png)
 
@@ -29,6 +31,14 @@ Benötigt: `python`, `librsvg`, `xorg-xcursorgen` (alle in den CachyOS-Paketquel
 ./scripts/install.sh --apply --variant olive    # oder: silver
 ./scripts/apply-layout.sh --apply --replace     # Taskleiste im XP-Aufbau (ersetzt vorhandene Leisten)
 ./scripts/uninstall.sh --restore                # alles entfernen, vorherigen Zustand zurück
+```
+
+Firefox (freiwillig, eigenes Skript; Firefox vorher schließen):
+
+```bash
+./scripts/firefox-theme.py             # zeigt nur, was passieren würde
+./scripts/firefox-theme.py --apply     # einrichten (sichert vorher)
+./scripts/firefox-theme.py --remove    # zurücknehmen
 ```
 
 Erst im Testkonto ausprobieren. `apply-layout.sh` ohne `--apply` ist ein Probelauf; ohne `--replace` legt es die Leiste nur an, wenn unten noch keine ist.
@@ -59,6 +69,7 @@ python3 tests/test-kvantum.py         # prüft das Kvantum-Theme (Qt)
 python3 tests/test-gtk.py             # prüft das GTK-Theme (mit PyGObject/Xvfb auch echte Pixel)
 ./tests/test-layout.sh                # testet Taskleisten-Layout und apply-layout.sh
 python3 tests/test-plasmoids.py       # prüft XP-Taskleiste und XP-Startmenü (mit qmllint auch QML-Syntax)
+python3 tests/test-firefox.py         # prüft Firefox-Stil und -Skript in künstlichen Profilen
 python3 tests/test-icons.py           # prüft das Icon-Theme (mit PySide6/PyGObject auch mit Qt und GTK)
 python3 tests/test-startmenu.py       # bedient das Startmenü mit nachgebildeten Plasma-Modulen (braucht PySide6)
 ```

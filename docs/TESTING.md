@@ -24,6 +24,8 @@ Nie zuerst im echten Profil. Erst im zweiten Benutzerkonto oder in einer VM, dan
 | GTK-Theme | `python3 tests/test-gtk.py` | aktuell gegenüber den Tokens, alle Bilder da und benutzt, jede Regel mit Vorrang, Kontraste; mit PyGObject liest zusätzlich echtes GTK 3/4 die Dateien, mit Xvfb auch Pixelprüfung (Knopfhöhe, Rand, Hover, Häkchen, Fortschrittsblöcke) |
 | Symbole | `python3 tests/test-icons.py` | aktuell, `index.theme`, Aliase, alle Namen aus Plan, Startmenü, Dolphin-Seitenleiste und Infobereich, keine ungewollte Übernahme fremder Namen, nur Qt-sichere SVG-Mittel; mit PySide6 (`QT_PYTHON=…`) zeichnet und sucht zusätzlich Qt, mit PyGObject (`GI_PYTHON=…`) GTK 4 |
 | Vorschau Symbole | `python3 tools/preview-icons.py` | zeichnet eine Übersicht aller Symbole mit Qt (PySide6) |
+| Firefox | `python3 tests/test-firefox.py` | Stil aktuell, nur normale Fenster, Kontraste; `firefox-theme.py` in künstlichen Profilen: Probelauf, Einrichten, Upgrade, Zurücknehmen (Profil danach wie vorher), fremde Dateien, laufendes Firefox, mehrere Profile. Prüft **nicht**, ob Firefox jede Regel anwendet |
+| Vorschau Firefox | `node tools/preview-firefox.js` | nachgebautes Browserfenster in Chromium (braucht playwright), kein Firefox-Screenshot |
 | Installieren/Entfernen | `./tests/test-install.sh` | Manifest, Upgrade, Aktivieren (mit Platzhaltern statt Plasma-Befehlen; der Zeiger-Platzhalter sucht wie Plasma 6.8.4), Upgrade vom alten Zeiger-Ort, Kvantum-Theme und Qt-Stil (mit und ohne installiertes Kvantum), GTK-Theme (mit und ohne Plasmas Dienst), fremde Dateien bleiben, `--restore` |
 | Sichern/Zurückspielen | `./tests/test-backup-restore.sh` | Sicherung, Probelauf, Zurückspielen, Entfernen neu angelegter Dateien, Symlinks, `pre-restore`, Rückgängigmachen, abgelehnte Pfade mit `..` – alles in einem temporären Home, das echte Home bleibt unberührt |
 
@@ -140,6 +142,21 @@ Nicht betroffen: libadwaita-Programme (siehe `docs/DECISIONS.md`).
 6. Zurück: `./scripts/restore-config.sh <Sicherung>`.
 
 Gezeichnete Vorschau dazu: `tests/screenshots/phase5/`.
+
+## Phase 4b – Abnahme im Testbenutzer `xptest` (Firefox)
+
+1. `git pull`, Firefox einmal starten (legt das Profil an) und ganz schließen.
+2. `./scripts/firefox-theme.py` → zeigt Profil und Dateien, ändert nichts.
+3. `./scripts/firefox-theme.py --apply`, dann Firefox starten.
+4. Prüfen:
+   - blaue XP-Fensterleiste oben, keine zweiten Fensterknöpfe in der Tab-Leiste
+   - Tabs, Adressleiste (auch beim Tippen: Vorschläge lesbar), farbige Knöpfe, Lesezeichenleiste
+   - Rechtsklick-Menü und Hauptmenü ☰ lesbar, Häkchen sichtbar
+   - privates Fenster sieht normal aus (dunkel)
+5. Version aus `about:support` in `DECISIONS.md` notieren. Screenshot: `spectacle -a -b -n -d 4000 -o tests/screenshots/phase4b/plasma-firefox.png`.
+6. Firefox schließen, `./scripts/firefox-theme.py --remove` → wieder wie vorher.
+
+Sieht Firefox kaputt aus: schließen und `./scripts/firefox-theme.py --remove`.
 
 ## Phase 6 – Abnahme im Testbenutzer `xptest` (Symbole)
 

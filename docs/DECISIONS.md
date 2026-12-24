@@ -2,6 +2,19 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Phase 4b – Firefox – 2026-12-24
+
+Freigegeben vom Nutzer („Symbole passen, weiter“). Das betrifft das Bauen des Stils. In ein Profil kommt er erst, wenn der Nutzer `scripts/firefox-theme.py --apply` selbst startet; `install.sh` fasst Firefox nicht an.
+
+- **Stil** (`tools/make-firefox.py` → `src/firefox/`): beige Leisten, XP-Registerkarten mit orangem Rand, eckige Adressleiste, weiße Menüs mit blauer Markierung, fünf Symbole aus Phase 6.
+- **Private Fenster bleiben unverändert**, damit sie erkennbar sind. Ebenso senkrechte Tabs und Webseiten.
+- **Eigener Ordner im Profil:** Der Stil liegt in `chrome/plasma-xp-overlay/`; `userChrome.css` enthält nur eine Ladezeile. Vorhandene `userChrome.css`/`user.js` werden nie verändert: Das Skript bricht ab und nennt die Zeilen zum Selbsteintragen.
+- **Zurücknehmen:** Firefox schreibt Werte aus `user.js` dauerhaft in `prefs.js`. `--remove` setzt dort nur unsere zwei Einstellungen auf den früheren Wert zurück und nur, wenn sie noch unseren Wert haben. Deshalb muss Firefox geschlossen sein.
+- **Profil:** aus `profiles.ini` (auch `~/.config/mozilla`, CachyOS-Browser, LibreWolf). Bei mehreren fragt das Skript nach, statt zu raten. `ENVIRONMENT.md` nennt bisher weder Browser noch Profil.
+- **Variante:** bisher nur Blau.
+
+**Ungeprüft:** Die Element-Namen und Variablen von Firefox stammen aus Kenntnis früherer Versionen. Weder der Quelltext der installierten Version noch ein echtes Firefox standen beim Bauen zur Verfügung. Trifft ein Name nicht zu, bleibt diese Stelle voraussichtlich beim normalen Firefox-Aussehen. Die Vorschau (`tests/screenshots/phase4b/`) ist ein nachgebautes Fenster in Chromium mit der echten CSS-Datei, kein Firefox-Screenshot.
+
 ## Phase 6 – Symbole – 2026-12-24
 
 Freigegeben vom Nutzer („Startmenü passt weiter“).
