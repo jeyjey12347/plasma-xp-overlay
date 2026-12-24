@@ -208,7 +208,7 @@ Gilt für den ganzen Rechner, nicht nur für `xptest`. Vorher prüfen, dass `Str
 
 Den Testbenutzer neu anlegen (root) oder `xptest` vorher mit `./scripts/uninstall.sh --restore` aufräumen.
 
-1. Im eigenen Konto: `cd packaging && makepkg -si`.
+1. Im eigenen Konto: `cd packaging && makepkg -si`, danach `git restore PKGBUILD` (makepkg trägt dort die Version ein).
 2. Als Testbenutzer in Plasma: `plasma-xp-overlay install --apply`, dann `plasma-xp-overlay layout --apply --replace`, ab- und anmelden, umsehen.
 3. `plasma-xp-overlay uninstall --restore`, ab- und anmelden: Plasma sieht aus wie vorher, auch die Taskleiste.
 4. Im eigenen Konto: `sudo pacman -R plasma-xp-overlay-git`.

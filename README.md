@@ -41,6 +41,7 @@ Alle Bilder sind gezeichnete Vorschauen aus den echten Theme-Dateien, keine Bild
 git clone https://github.com/jeyjey12347/plasma-xp-overlay.git
 cd plasma-xp-overlay/packaging
 makepkg -si
+git restore PKGBUILD        # makepkg trägt dort die Version ein; das würde das nächste „git pull“ stören
 ```
 
 Das Paket legt das Theme nur bereit. Aktivieren, als normaler Benutzer:
