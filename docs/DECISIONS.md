@@ -4,7 +4,7 @@ Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
 ## Olivgrün und Silber vollständig – 2026-12-24
 
-**Wunsch des Nutzers:** „Oliv und Silber bauen“. Abnahme auf dem Zielrechner steht aus.
+**Wunsch des Nutzers:** „Oliv und Silber bauen“. **Abgenommen** vom Nutzer („Oliv und Silber passen“).
 
 - **Farbquellen:** `classic-stylesheets` 2.1.3 (nielssp, MIT) und die WPF-Themes „Luna“ aus `dotnet/wpf` (MIT). Übernommen wurden nur Farbwerte. In `tokens/luna.json` steht bei jedem Wert `abgeglichen` mit `quelle` oder `ungeprueft`.
 - **Geschätzt (`ungeprueft`):** Task-Knöpfe, Popups, Systemabschnitt und Startmenü in beiden Farben, dazu in Oliv die Leiste (aus der Titelleiste abgeleitet) und die Knopfzustände „Maus darüber“ und „gedrückt“. Oliv und der Startmenü-Kopf in Silber behalten die Form der gemessenen blauen Verläufe, nur Farbton und Helligkeit sind anders. Ein XP-Bildschirmfoto in Oliv oder Silber würde diese Teile prüfbar machen.
@@ -14,7 +14,7 @@ Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 - **Namen:** Blau behält alle bisherigen Namen (`Luna`, `luna-switcher`, `org.xpoverlay.luna`), damit ein Upgrade nichts umbenennt. Neu sind `LunaOlive`/`LunaSilver` und die Zusätze `-olive`/`-silver`.
 - **Startmenü:** ein Widget für alle Farben. Die Stile `luna-olive` und `luna-silver` tragen in `xp-startbutton.svg` eine unsichtbare Marke, an der das Menü seine Farben erkennt (`KSvg.Svg.hasElement`). So folgt es dem Plasma-Stil auch, wenn man ihn in den Systemeinstellungen wechselt.
 - **Blau ist unverändert:** Alle erzeugten blauen Dateien sind Byte für Byte gleich geblieben; nur `XpTheme.qml` enthält jetzt alle drei Farben.
-- **Ungeprüft:** das Umschalten in einer echten Plasma-Sitzung.
+- **Nur mit Attrappen getestet:** das Umschalten; in der echten Plasma-Sitzung hat es allein der Nutzer beurteilt.
 
 ## Phase 9 – Paket, README, Deinstallationstest – 2026-12-24
 
