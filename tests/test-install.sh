@@ -14,7 +14,7 @@ UNINSTALL="$ROOT/scripts/uninstall.sh"
 need_build=0
 for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors plasma/desktoptheme/luna-blue \
             plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu \
-            fonts/plasma-xp-overlay aurorae/themes/LunaBlue kvantum/Luna; do
+            fonts/plasma-xp-overlay aurorae/themes/LunaBlue kvantum/Luna themes/Luna; do
     [[ -e "$ROOT/build/$part" ]] || need_build=1
 done
 if [[ $need_build -eq 1 ]]; then
@@ -60,6 +60,18 @@ printf '#!/bin/sh\n[ "$FAKE_FIRA" = 1 ] && echo "Fira Sans"\nexit 0\n' > "$TMP/b
 export FAKE_FIRA=1
 # kreadconfig6 meldet "nichts aktiv"
 printf '#!/bin/sh\nexit 0\n' > "$TMP/bin/kreadconfig6"; chmod +x "$TMP/bin/kreadconfig6"
+# gsettings mit eigenem Speicher, damit der Test nie die echten GTK-Einstellungen ändert
+export GSET="$TMP/gsettings"; mkdir -p "$GSET"
+cat > "$TMP/bin/gsettings" <<'EOS'
+#!/bin/sh
+# get|set SCHEMA KEY [WERT]; Texte ohne Anführungszeichen speichert gsettings mit
+case "$1" in
+    get) cat "$GSET/$3" 2>/dev/null || { echo "kein Schlüssel" >&2; exit 1; } ;;
+    set) case "$4" in true|false|\'*) echo "$4" ;; *) echo "'$4'" ;; esac > "$GSET/$3" ;;
+esac
+EOS
+chmod +x "$TMP/bin/gsettings"
+echo "'Breeze'" > "$GSET/gtk-theme"; echo true > "$GSET/overlay-scrolling"
 export PATH="$TMP/bin:$PATH"
 # Kvantum-Modul für Qt 6: nur vorhanden, wenn styles/libkvantum.so in diesem Ordner liegt
 export XPO_QT_PLUGIN_DIRS="$TMP/qtplugins"
@@ -99,6 +111,9 @@ check "  … alle vier Knöpfe" bash -c "for b in minimize maximize restore clos
 check "Kvantum-Theme installiert" test -f "$KV/Luna/Luna.kvconfig" -a -f "$KV/Luna/Luna.svg"
 check "  … und im Manifest" grep -qx "f .config/Kvantum/Luna/Luna.svg" "$M"
 check "  … Ordner Kvantum als angelegt vermerkt" grep -qx "d .config/Kvantum" "$M"
+check "GTK-Theme installiert (GTK 3, GTK 4, Bilder)" test -f "$DATA/themes/Luna/gtk-3.0/gtk.css" -a -f "$DATA/themes/Luna/gtk-4.0/gtk.css" -a -f "$DATA/themes/Luna/assets/check-checked-normal.svg"
+check "  … und im Manifest" grep -qx "f .local/share/themes/Luna/index.theme" "$M"
+check "  … GTK-Einstellung unverändert" grep -qx "'Breeze'" "$GSET/gtk-theme"
 check "kein Plasma-Befehl aufgerufen" bash -c "! grep -q plasma-apply '$LOG' 2>/dev/null"
 check "fremde Datei steht nicht im Manifest" bash -c "! grep -q Fremd.colors '$M'"
 check "vorhandener Ordner color-schemes nicht als 'angelegt' vermerkt" bash -c "! grep -qx 'd .local/share/color-schemes' '$M'"
@@ -131,6 +146,15 @@ check "  … Titelschrift Fira Sans Fett 10 pt" grep -qx "kwriteconfig6 --file k
 check "  … KWin lädt neu" grep -q "dbus-send --session --type=signal /KWin org.kde.KWin.reloadConfig" "$LOG"
 check "Qt-Stil: Kvantum-Theme Luna gewählt" grep -qx "kwriteconfig6 --file $KV/kvantum.kvconfig --group General --key theme Luna" "$LOG"
 check "  … Qt-Stil kvantum gesetzt" grep -qx "kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle kvantum" "$LOG"
+check "GTK-Theme über Plasmas Dienst gesetzt" grep -qx "dbus-send --session --print-reply --dest=org.kde.GtkConfig /GtkConfig org.kde.GtkConfig.setGtkTheme string:Luna" "$LOG"
+check "  … Dateien von Plasma (gtk.css, colors.css) nicht angefasst" bash -c "! grep -q 'gtk.css\|colors.css' '$LOG'"
+check "  … feste Bildlaufleisten" bash -c "grep -qx false '$GSET/overlay-scrolling' && grep -qx 'kwriteconfig6 --file $HOME/.config/gtk-3.0/settings.ini --group Settings --key gtk-overlay-scrolling false' '$LOG'"
+: > "$LOG"
+mv "$TMP/bin/dbus-send" "$TMP/dbus-send.bak"
+printf '#!/bin/sh\nexit 1\n' > "$TMP/bin/dbus-send"; chmod +x "$TMP/bin/dbus-send"
+check "ohne den Dienst: Aktivieren trotzdem erfolgreich" bash -c "'$INSTALL' --no-build --apply >/dev/null 2>&1"
+check "  … Theme direkt gesetzt" bash -c "grep -qx \"'Luna'\" '$GSET/gtk-theme' && grep -qx 'kwriteconfig6 --file $HOME/.config/gtk-4.0/settings.ini --group Settings --key gtk-theme-name Luna' '$LOG'"
+mv "$TMP/dbus-send.bak" "$TMP/bin/dbus-send"
 : > "$LOG"
 mv "$XPO_QT_PLUGIN_DIRS/styles/libkvantum.so" "$TMP/libkvantum.so"
 check "ohne Kvantum: Aktivieren trotzdem erfolgreich" bash -c "'$INSTALL' --no-build --apply > '$TMP/out.txt' 2>&1"
@@ -171,6 +195,7 @@ check "Plasma-Style entfernt, leerer Ordner plasma weg" test ! -e "$DATA/plasma"
 check "Schriften entfernt" test ! -e "$DATA/fonts/plasma-xp-overlay"
 check "Fensterdekoration entfernt, leerer Ordner aurorae weg" test ! -e "$DATA/aurorae"
 check "Kvantum-Theme entfernt, leerer Ordner Kvantum weg" test ! -e "$KV"
+check "GTK-Theme entfernt, leerer Ordner themes weg" test ! -e "$DATA/themes"
 check "eigene Farbschemata entfernt" test ! -e "$DATA/color-schemes/LunaBlue.colors"
 check "fremdes Farbschema bleibt" test -f "$DATA/color-schemes/Fremd.colors"
 check "von uns angelegter leerer Ordner ~/.icons entfernt" test ! -e "$ICONS"
@@ -200,11 +225,16 @@ sed -i '$d' "$M"
 
 echo "6) Deinstallieren mit --restore spielt den Zustand vor der Aktivierung zurück"
 printf '[General]\nColorScheme=BreezeDark\n' > "$HOME/.config/kdeglobals"
+echo "'Breeze'" > "$GSET/gtk-theme"; echo true > "$GSET/overlay-scrolling"
 sleep 1   # eindeutiger Zeitstempel für die Sicherung
 "$INSTALL" --no-build --apply >/dev/null
 printf '[General]\nColorScheme=LunaBlue\n' > "$HOME/.config/kdeglobals"   # was Plasma beim Aktivieren schreiben würde
+echo "'Luna'" > "$GSET/gtk-theme"
+sleep 1
+"$INSTALL" --no-build --apply >/dev/null   # zweites --apply: diese Sicherung enthält schon Luna
 "$UNINSTALL" --yes --restore >/dev/null
-check "Farbschema-Einstellung zurück auf BreezeDark" grep -q "ColorScheme=BreezeDark" "$HOME/.config/kdeglobals"
+check "GTK-Einstellungen zurück auf Breeze" bash -c "grep -qx \"'Breeze'\" '$GSET/gtk-theme' && grep -qx true '$GSET/overlay-scrolling'"
+check "Farbschema-Einstellung zurück auf BreezeDark (auch nach zweimal --apply)" grep -q "ColorScheme=BreezeDark" "$HOME/.config/kdeglobals"
 check "Theme-Dateien entfernt" test ! -e "$ICONS/luna-cursors"
 
 echo

@@ -4,9 +4,11 @@ Ein rein benutzerseitiges Theme-Paket, das KDE Plasma 6 (CachyOS) wie Windows XP
 
 „Overlay“ heißt: Nichts am System wird überschrieben. Alles liegt unter `~/.local/share` bzw. `~/.config` und lässt sich zurücknehmen.
 
-> **Stand: Phase 4a** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips), grüner Start-Knopf, heller Systemabschnitt, Schrift Tahoma (freier Nachbau aus Wine), Taskleisten-Layout, Fensterrahmen „Luna Blau“ (blaue Titelleiste mit runden Ecken, XP-Knöpfe, Titel in Fira Sans Fett) und **Qt-Bedienelemente im XP-Stil** (Kvantum-Theme „Luna“: Schaltflächen, Kontrollkästchen, Felder, Reiter, Bildlaufleisten, Menüs). Farben und Maße von Leiste, Start-Knopf und Systemabschnitt sind an Bildschirmfotos eines echten XP gemessen (`docs/DECISIONS.md`). Als Nächstes: GTK-Programme und Firefox, dann das zweispaltige Startmenü (das Menü ist vorerst Kickers Kaskadenmenü).
+> **Stand: Phase 4a** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips), grüner Start-Knopf, heller Systemabschnitt, Schrift Tahoma (freier Nachbau aus Wine), Taskleisten-Layout, Fensterrahmen „Luna Blau“ (blaue Titelleiste mit runden Ecken, XP-Knöpfe, Titel in Fira Sans Fett) und **Qt-Bedienelemente im XP-Stil** (Kvantum-Theme „Luna“: Schaltflächen, Kontrollkästchen, Felder, Reiter, Bildlaufleisten, Menüs) sowie das passende **GTK-Theme** für GTK-3- und GTK-4-Programme (ohne libadwaita). Farben und Maße von Leiste, Start-Knopf und Systemabschnitt sind an Bildschirmfotos eines echten XP gemessen (`docs/DECISIONS.md`). Als Nächstes: Firefox, dann das zweispaltige Startmenü (das Menü ist vorerst Kickers Kaskadenmenü).
 
 ![Qt-Bedienelemente mit dem Kvantum-Theme Luna (mit echtem Kvantum gezeichnet, kein Plasma-Screenshot)](tests/screenshots/phase4/qt-fenster-blue.png)
+
+![GTK-Programme mit dem Theme Luna (mit echtem GTK 3 gezeichnet, kein Plasma-Screenshot)](tests/screenshots/phase4/gtk3-zustaende-blue.png)
 
 ![Taskleiste mit Start-Knopf, Systemabschnitt und Kalender-Popup (gezeichnete Vorschau, kein Plasma-Screenshot)](tests/screenshots/phase2b/taskleiste-blue.png)
 
@@ -47,6 +49,8 @@ python3 tests/test-gen-colors.py      # prüft Farbschemata inkl. Kontrasten
 python3 tools/check-tokens.py         # prüft tokens/luna.json
 python3 tests/test-check-tokens.py    # testet den Token-Prüfer
 python3 tests/test-plasma-style.py    # prüft den Plasma-Stil (Elemente, Kontraste, mit PySide6 auch Qt)
+python3 tests/test-kvantum.py         # prüft das Kvantum-Theme (Qt)
+python3 tests/test-gtk.py             # prüft das GTK-Theme (mit PyGObject/Xvfb auch echte Pixel)
 ./tests/test-layout.sh                # testet Taskleisten-Layout und apply-layout.sh
 python3 tests/test-plasmoids.py       # prüft XP-Taskleiste und XP-Startmenü (mit qmllint auch QML-Syntax)
 ```

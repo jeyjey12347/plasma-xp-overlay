@@ -763,6 +763,16 @@
       "value": "#7898B5",
       "use": "Plus/Minus-Kästchen in Baumansichten",
       "status": "ungeprueft"
+    },
+    "button.disabled.border": {
+      "value": "#C9C7BA",
+      "use": "Rand deaktivierter Schaltflächen (geschätzt)",
+      "status": "ungeprueft"
+    },
+    "button.disabled.background": {
+      "value": "#F5F4EA",
+      "use": "Fläche deaktivierter Schaltflächen (geschätzt)",
+      "status": "ungeprueft"
     }
   },
   "gradients": {

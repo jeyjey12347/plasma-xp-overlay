@@ -13,6 +13,7 @@
 #   build/fonts/plasma-xp-overlay/          (Tahoma-Nachbau aus Wine, LGPL-2.1-or-later)
 #   build/aurorae/themes/LunaBlue/          (Fensterdekoration für KWin/Aurorae)
 #   build/kvantum/Luna/                     (Qt-Bedienelemente für Kvantum)
+#   build/themes/Luna/                      (GTK 3 und GTK 4)
 
 set -euo pipefail
 
@@ -31,6 +32,7 @@ python3 "$ROOT/tools/make-wallpaper.py" --check >/dev/null || die "Wallpaper-SVG
 python3 "$ROOT/tools/make-plasma-style.py" --check >/dev/null || die "Plasma-Style veraltet: python3 tools/make-plasma-style.py"
 python3 "$ROOT/tools/make-aurorae.py" --check >/dev/null || die "Fensterdekoration veraltet: python3 tools/make-aurorae.py"
 python3 "$ROOT/tools/make-kvantum.py" --check >/dev/null || die "Kvantum-Theme veraltet: python3 tools/make-kvantum.py"
+python3 "$ROOT/tools/make-gtk.py" --check >/dev/null || die "GTK-Theme veraltet: python3 tools/make-gtk.py"
 
 rm -rf "$BUILD"
 mkdir -p "$BUILD"
@@ -71,5 +73,9 @@ cp -a "$ROOT"/src/aurorae/LunaBlue "$BUILD/aurorae/themes/"
 echo "Kvantum-Theme …"
 mkdir -p "$BUILD/kvantum"
 cp -a "$ROOT"/src/kvantum/Luna "$BUILD/kvantum/"
+
+echo "GTK-Theme …"
+mkdir -p "$BUILD/themes"
+cp -a "$ROOT"/src/gtk/Luna "$BUILD/themes/"
 
 echo "Fertig: $BUILD"

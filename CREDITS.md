@@ -25,10 +25,13 @@ Jede übernommene Datei oder jeder abgeleitete Code wird hier eingetragen, **bev
 | Taskleisten-Layout | `src/layout/xp-panel.js`, `scripts/apply-layout.sh` | GPL-2.0-or-later |
 | Fensterdekoration „Luna Blau“ (eigene Zeichnungen: Rahmen, Titelleiste, vier Knöpfe) | `tools/make-aurorae.py`, `src/aurorae/LunaBlue/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
 | Kvantum-Theme „Luna“ (eigene Zeichnungen aller Qt-Bedienelemente) | `tools/make-kvantum.py`, `src/kvantum/Luna/` | CC-BY-SA-4.0 (Grafik und Konfiguration), Generator GPL-2.0-or-later |
+| GTK-Theme „Luna“ (eigene Zeichnungen, eigenes CSS) | `tools/make-gtk.py`, `src/gtk/Luna/` | CC-BY-SA-4.0 (Grafik und CSS), Generator GPL-2.0-or-later |
 
 Element-Namen und Verhalten des Plasma-Stils und der Skript-API wurden im Quelltext von KDE Plasma 6.8.4 nachgelesen (libplasma, ksvg, plasma-desktop, plasma-workspace, kdeplasma-addons; GPL/LGPL). Außer den beiden oben genannten Abzweigen wurden daraus nur Namen und Regeln übernommen, kein Code und keine Grafik.
 
 Nicht mitgeliefert, nur zur Laufzeit geerbt: Plasma-Stil-Teile, die wir nicht zeichnen (Knöpfe, Eingabefelder, Schieberegler …), nimmt Plasma aus dem installierten Breeze und färbt sie mit unseren Farben ein.
+
+Nicht mitgeliefert, nur zur Laufzeit geladen: das GTK-Theme baut auf dem in GTK eingebauten Adwaita/Default auf (LGPL-2.1-or-later). Selektoren und Verhalten wurden dort und in kde-gtk-config v6.8.4 nachgelesen; übernommen wurden nur Namen und Regeln. Die Vorschaubilder `tests/screenshots/phase4/gtk*-widget-factory-blue.png` zeigen GTKs Vorführprogramm (LGPL) mit Symbolen aus adwaita-icon-theme (LGPL-3.0/CC-BY-SA-3.0).
 
 Nicht mitgeliefert, nur benutzt: Titelschrift **Fira Sans** Fett (Carrois/Mozilla, OFL-1.1), bei CachyOS vorinstalliert; `install.sh --apply` trägt sie nur in `kdeglobals` ein. Für die gezeichnete Vorschau wurde sie aus dem npm-Paket `@fontsource/fira-sans` (OFL-1.1) geladen, aber nicht ins Repo übernommen.
 

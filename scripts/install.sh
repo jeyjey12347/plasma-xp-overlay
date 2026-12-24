@@ -21,6 +21,8 @@
 #     wie XP: links Programmsymbol, rechts Minimieren, Maximieren, Schließen)
 #   ~/.config/Kvantum/Luna/   (Qt-Bedienelemente; mit --apply aktiv, wenn das Paket kvantum
 #     installiert ist – sonst nur ein Hinweis, der Qt-Stil bleibt dann unverändert)
+#   ~/.local/share/themes/Luna/   (GTK-3- und GTK-4-Programme; mit --apply aktiv, dazu feste
+#     statt eingeblendeter Bildlaufleisten; libadwaita-Programme behalten ihr eigenes Aussehen)
 #
 # Die Mauszeiger liegen bewusst in ~/.icons und nicht in ~/.local/share/icons:
 # plasma-apply-cursortheme und die Systemeinstellungen (Plasma 6.8.4) suchen ohne
@@ -100,7 +102,7 @@ if [[ $build -eq 1 ]]; then
 fi
 for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors plasma/desktoptheme/luna-blue \
             plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu \
-            fonts/plasma-xp-overlay aurorae/themes/LunaBlue kvantum/Luna; do
+            fonts/plasma-xp-overlay aurorae/themes/LunaBlue kvantum/Luna themes/Luna; do
     [[ -e "$BUILD/$part" ]] || die "Build fehlt: build/$part – ohne --no-build aufrufen."
 done
 
@@ -130,6 +132,7 @@ done
 SOURCES+=("$BUILD/fonts/plasma-xp-overlay"); TARGETS+=("$DATA/fonts/plasma-xp-overlay")
 SOURCES+=("$BUILD/aurorae/themes/LunaBlue");  TARGETS+=("$DATA/aurorae/themes/LunaBlue")
 SOURCES+=("$BUILD/kvantum/Luna");             TARGETS+=("$KVANTUM_DIR/Luna")
+SOURCES+=("$BUILD/themes/Luna");              TARGETS+=("$DATA/themes/Luna")
 
 # Konflikte: Ziel existiert, gehört aber nicht uns
 for target in "${TARGETS[@]}"; do
@@ -262,6 +265,26 @@ else
     echo "  Installieren (root, bitte selbst ausführen):  sudo pacman -S kvantum"
     echo "  danach erneut:  $0 --apply --no-build"
 fi
+echo "Aktiviere GTK-Theme Luna …"
+# Wie die Systemeinstellungen: Plasmas Dienst kde-gtk-config schreibt gsettings, xsettings,
+# settings.ini (GTK 3/4) und ~/.gtkrc-2.0. ~/.config/gtk-*/gtk.css und colors.css gehören
+# Plasma und bleiben unberührt.
+have_gsettings=0
+# nur wenn das Schema da ist (Paket gsettings-desktop-schemas, kommt mit GTK)
+gsettings get org.gnome.desktop.interface overlay-scrolling >/dev/null 2>&1 && have_gsettings=1
+if ! { command -v dbus-send >/dev/null 2>&1 && dbus-send --session --print-reply --dest=org.kde.GtkConfig \
+        /GtkConfig org.kde.GtkConfig.setGtkTheme string:Luna >/dev/null 2>&1; }; then
+    echo "  Hinweis: Dienst kde-gtk-config nicht erreichbar – schreibe die Einstellungen direkt."
+    for v in 3.0 4.0; do
+        kwriteconfig6 --file "$CONFIG/gtk-$v/settings.ini" --group Settings --key gtk-theme-name "Luna" || failed=1
+    done
+    [[ $have_gsettings -eq 0 ]] || gsettings set org.gnome.desktop.interface gtk-theme "Luna" || failed=1
+fi
+# XP hat feste Bildlaufleisten; GTK blendet sie sonst nur beim Darüberfahren ein
+for v in 3.0 4.0; do
+    kwriteconfig6 --file "$CONFIG/gtk-$v/settings.ini" --group Settings --key gtk-overlay-scrolling "false" || failed=1
+done
+[[ $have_gsettings -eq 0 ]] || gsettings set org.gnome.desktop.interface overlay-scrolling false || failed=1
 echo "Setze Hintergrundbild …"
 plasma-apply-wallpaperimage "$DATA/wallpapers/XP-Meadow" || failed=1
 

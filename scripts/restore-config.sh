@@ -97,6 +97,28 @@ while IFS=$'\t' read -r status type rel sum; do
     M_STATUS+=("$status"); M_TYPE+=("$type"); M_PATH+=("$rel"); M_SUM+=("$sum")
 done < "$manifest"
 
+# gsettings-Werte (GTK). Sicherungen von vor Phase 4a (GTK) haben die Liste nicht: ist dann
+# gerade unser Theme aktiv, gilt der Name aus der gesicherten settings.ini, sonst Breeze.
+G_SCHEMA="org.gnome.desktop.interface"
+declare -a G_KEY=() G_VALUE=()
+add_gsetting() {
+    local cur
+    cur="$(gsettings get "$G_SCHEMA" "$1" 2>/dev/null)" || return 0
+    [[ "$cur" == "$2" ]] || { G_KEY+=("$1"); G_VALUE+=("$2"); }
+}
+if command -v gsettings >/dev/null 2>&1; then
+    if [[ -f "$target/GSETTINGS.tsv" ]]; then
+        while IFS=$'\t' read -r key value; do
+            [[ "$key" == gtk-theme || "$key" == overlay-scrolling ]] || die "Unzulässiger gsettings-Schlüssel in der Sicherung: $key"
+            add_gsetting "$key" "$value"
+        done < "$target/GSETTINGS.tsv"
+    elif [[ "$(gsettings get "$G_SCHEMA" gtk-theme 2>/dev/null)" == "'Luna'" ]]; then
+        old_theme="$(sed -n 's/^gtk-theme-name=//p' "$target/files/.config/gtk-3.0/settings.ini" 2>/dev/null | head -n1 | tr -cd 'A-Za-z0-9 ._-')" || true
+        add_gsetting gtk-theme "'${old_theme:-Breeze}'"
+        add_gsetting overlay-scrolling true
+    fi
+fi
+
 # --- Plan anzeigen -----------------------------------------------------------
 echo "Sicherung: $(basename "$target")"
 [[ -f "$target/INFO.txt" ]] && sed 's/^/  /' "$target/INFO.txt"
@@ -117,6 +139,9 @@ for i in "${!M_PATH[@]}"; do
     elif [[ -e "$cur" || -L "$cur" ]]; then
         echo "  entfernen      $rel   (gab es bei der Sicherung noch nicht)"; changes=$((changes + 1))
     fi
+done
+for i in "${!G_KEY[@]}"; do
+    echo "  zurücksetzen   gsettings ${G_KEY[$i]} = ${G_VALUE[$i]}"; changes=$((changes + 1))
 done
 if [[ $changes -eq 0 ]]; then
     echo "  keine – der aktuelle Stand entspricht bereits der Sicherung."
@@ -187,6 +212,11 @@ for i in "${!M_PATH[@]}"; do
             errors=$((errors + 1))
         fi
     fi
+done
+
+for i in "${!G_KEY[@]}"; do
+    gsettings set "$G_SCHEMA" "${G_KEY[$i]}" "${G_VALUE[$i]}" || {
+        echo "FEHLER: gsettings ${G_KEY[$i]} ließ sich nicht zurücksetzen" >&2; errors=$((errors + 1)); }
 done
 
 restart_plasma

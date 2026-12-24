@@ -97,6 +97,17 @@ while IFS= read -r line || [[ -n "$line" ]]; do
     fi
 done < "$LIST_FILE"
 
+# GTK liest unter Wayland gsettings (dconf), nicht nur settings.ini. install.sh ändert dort
+# genau diese beiden Schlüssel – hier als eigene Liste, weil dconf keine kopierbare Datei hat.
+if command -v gsettings >/dev/null 2>&1; then
+    for key in gtk-theme overlay-scrolling; do
+        if value="$(gsettings get org.gnome.desktop.interface "$key" 2>/dev/null)" && [[ -n "$value" ]]; then
+            printf '%s\t%s\n' "$key" "$value" >> "$dest/GSETTINGS.tsv"
+            log "  gesichert  gsettings $key = $value"
+        fi
+    done
+fi
+
 {
     echo "erstellt: $(date -Iseconds)"
     echo "label: ${label:--}"

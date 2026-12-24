@@ -181,6 +181,33 @@ def blue_button(p, x0, y0, w, h, tl, mid, br, top, left, bottom, right, r=2):
             f'<rect x="{_fmt(x0 + 1)}" y="{_fmt(y0 + 1)}" width="{_fmt(w - 2)}" height="{_fmt(h - 2)}" rx="{_fmt(max(0, r - 1))}" fill="{g}"/>')
 
 
+def arrow_button(p, x, y, state, direction, track=False):
+    """Hellblauer XP-Pfeilknopf 17 × 17 (Auswahlliste; mit track=True auf der Bildlaufrinne).
+    Auch von tools/make-gtk.py benutzt."""
+    t = p.t
+    c = blue_states(t)[state]
+    chev = t.color("dropdown.chevron")
+    colr = mix(chev, "#F4F3EE", 0.6) if state == "disabled" else chev
+    out = rect(x, y, 17, 17, p.hgrad(t.gradient("scrollbar.track"), x, 17)) if track else ""
+    return (out + blue_button(p, x + 1, y, 16, 17, *c)
+            + path(_shift(ARROWS[direction], x + 4.5, y + 4), stroke=colr, width=1.8, extra=' stroke-linecap="square"'))
+
+
+def scroll_grip(p, x, y):
+    """Griffrillen 8 × 8 auf dem Schieber (waagerechte Rillen, senkrechte Leiste)."""
+    light, dark = p.t.color("scrollbar.grip.light"), p.t.color("scrollbar.grip.dark")
+    return "".join(rect(x + 1, y + i * 2, 6, 1, light) + rect(x + 1, y + i * 2 + 1, 6, 1, dark) for i in range(4))
+
+
+def tree_box(p, x, y, sign):
+    """Plus/Minus-Kästchen 9 × 9 in Baumansichten."""
+    g = p.dgrad([(0, WHITE), (1, "#C6C5B8")], x, y, 9, 9)
+    out = rect(x, y, 9, 9, p.t.color("tree.box.border")) + rect(x + 1, y + 1, 7, 7, g) + rect(x + 2, y + 4, 5, 1, BLACK)
+    if sign == "plus":
+        out += rect(x + 4, y + 2, 1, 5, BLACK)
+    return out
+
+
 def blue_states(t):
     """Farben der hellblauen XP-Knöpfe (Bildlauf, Auswahl, Drehfeld) je Zustand."""
     n = {k: t.color(f"scrollbutton.normal.{k}") for k in ("tl", "mid", "br", "bottom", "right")}
@@ -196,62 +223,75 @@ def blue_states(t):
 
 
 # --- Kontrollkästchen und Optionsfelder --------------------------------------------
-def checks(p):
+DISABLED_MARK = "#C3C1B4"   # Häkchen/Punkt deaktiviert (geschätzt, zum Rand #CAC8BB passend)
+
+
+def check_mark(x0, y0, colr):
+    return path(f"M{_fmt(x0 + 3.2)},{_fmt(y0 + 6.2)} L{_fmt(x0 + 5.4)},{_fmt(y0 + 8.6)} L{_fmt(x0 + 9.8)},{_fmt(y0 + 3.6)}",
+                stroke=colr, width=2.2, extra=' stroke-linejoin="miter"')
+
+
+def checkbox(p, x0, y0, state, checked, menu=False):
+    """Kontrollkästchen 13 × 13. state: normal, focused (Maus), pressed, disabled;
+    checked: "", "checked", "tristate". Auch von tools/make-gtk.py benutzt."""
     t = p.t
-    s = 13
-    border = t.color("check.border")
-    mark = t.color("check.mark")
+    if menu:   # XP-Menüs zeigen nur das Häkchen, ohne Kästchen
+        colr = WHITE if state == "focused" else BLACK
+        return check_mark(x0, y0, colr) if checked == "checked" else (
+            rect(x0 + 4, y0 + 5.5, 5, 2, colr) if checked == "tristate" else "")
+    disabled = state == "disabled"
+    border = t.color("check.border.disabled" if disabled else "check.border")
+    mark = DISABLED_MARK if disabled else t.color("check.mark")
+    bg = WHITE if disabled else p.dgrad(t.gradient("check.pressed" if state == "pressed" else "check.background"),
+                                        x0 + 1, y0 + 1, 11, 11)
+    out = rect(x0, y0, 13, 13, border) + rect(x0 + 1, y0 + 1, 11, 11, bg)
+    if state == "focused":
+        out += (rect(x0 + 1, y0 + 1, 11, 11, t.color("check.hover.outer"))
+                + rect(x0 + 1, y0 + 1, 9, 9, t.color("check.hover.inner"))
+                + rect(x0 + 3, y0 + 3, 7, 7, bg))
+    if checked == "checked":
+        out += check_mark(x0, y0, mark)
+    elif checked == "tristate":
+        out += rect(x0 + 3, y0 + 3, 7, 7, mark, ' fill-opacity="0.85"')
+    return out
+
+
+def radio(p, x0, y0, state, checked, menu=False):
+    """Optionsfeld 13 × 13, Zustände wie checkbox(); checked: bool."""
+    t = p.t
+    cx, cy = x0 + 6.5, y0 + 6.5
+    if menu:
+        colr = WHITE if state == "focused" else BLACK
+        return f'<circle cx="{_fmt(cx)}" cy="{_fmt(cy)}" r="2.5" fill="{colr}"/>' if checked else ""
+    disabled = state == "disabled"
+    border = t.color("check.border.disabled" if disabled else "check.border")
+    bg = WHITE if disabled else p.dgrad(t.gradient("check.pressed" if state == "pressed" else "check.background"),
+                                        x0 + 1, y0 + 1, 11, 11)
+    out = (f'<circle cx="{_fmt(cx)}" cy="{_fmt(cy)}" r="6.5" fill="{border}"/>'
+           f'<circle cx="{_fmt(cx)}" cy="{_fmt(cy)}" r="5.5" fill="{bg}"/>')
+    if state == "focused":
+        ring = p.dgrad([(0, t.color("check.hover.inner")), (1, t.color("check.hover.outer"))], x0 + 1, y0 + 1, 11, 11)
+        out += (f'<circle cx="{_fmt(cx)}" cy="{_fmt(cy)}" r="5.5" fill="{ring}"/>'
+                f'<circle cx="{_fmt(cx)}" cy="{_fmt(cy)}" r="3.6" fill="{bg}"/>')
+    if checked:
+        dot = DISABLED_MARK if disabled else p.dgrad(
+            [(0, t.color("radio.dot.light")), (1, t.color("radio.dot.dark"))], x0 + 4, y0 + 4, 5, 5)
+        out += f'<circle cx="{_fmt(cx)}" cy="{_fmt(cy)}" r="2.6" fill="{dot}"/>'
+    return out
+
+
+def checks(p):
     # Deaktiviert zeichnet Kvantum das normale Element halb durchsichtig (kein eigenes Element)
-
-    def box(x0, y0, state, checked, menu=False):
-        if menu:   # XP-Menüs zeigen nur das Häkchen, ohne Kästchen
-            colr = WHITE if state == "focused" else BLACK
-            return check_mark(x0, y0, colr) if checked == "checked" else (
-                rect(x0 + 4, y0 + 5.5, 5, 2, colr) if checked == "tristate" else "")
-        bg = p.dgrad(t.gradient("check.background"), x0 + 1, y0 + 1, 11, 11)
-        out = rect(x0, y0, s, s, border) + rect(x0 + 1, y0 + 1, 11, 11, bg)
-        if state == "focused":
-            out += (rect(x0 + 1, y0 + 1, 11, 11, t.color("check.hover.outer"))
-                    + rect(x0 + 1, y0 + 1, 9, 9, t.color("check.hover.inner"))
-                    + rect(x0 + 3, y0 + 3, 7, 7, bg))
-        if checked == "checked":
-            out += check_mark(x0, y0, mark)
-        elif checked == "tristate":
-            out += rect(x0 + 3, y0 + 3, 7, 7, mark, ' fill-opacity="0.85"')
-        return out
-
-    def check_mark(x0, y0, colr):
-        return path(f"M{_fmt(x0 + 3.2)},{_fmt(y0 + 6.2)} L{_fmt(x0 + 5.4)},{_fmt(y0 + 8.6)} L{_fmt(x0 + 9.8)},{_fmt(y0 + 3.6)}",
-                    stroke=colr, width=2.2, extra=' stroke-linejoin="miter"')
-
     for prefix, menu in (("checkbox", False), ("menu-checkbox", True), ("item-checkbox", False)):
         for checked in ("", "checked", "tristate"):
             for state in ("normal", "focused"):   # Kvantum kennt hier kein „pressed“
                 ident = "-".join(x for x in (prefix, checked, state) if x)
-                p.element(ident, s, s, lambda x, y, st=state, c=checked, m=menu: box(x, y, st, c, m))
-
-    def radio(x0, y0, state, checked, menu=False):
-        cx, cy = x0 + 6.5, y0 + 6.5
-        if menu:
-            colr = WHITE if state == "focused" else BLACK
-            return f'<circle cx="{_fmt(cx)}" cy="{_fmt(cy)}" r="2.5" fill="{colr}"/>' if checked else ""
-        bg = p.dgrad(t.gradient("check.background"), x0 + 1, y0 + 1, 11, 11)
-        out = (f'<circle cx="{_fmt(cx)}" cy="{_fmt(cy)}" r="6.5" fill="{border}"/>'
-               f'<circle cx="{_fmt(cx)}" cy="{_fmt(cy)}" r="5.5" fill="{bg}"/>')
-        if state == "focused":
-            ring = p.dgrad([(0, t.color("check.hover.inner")), (1, t.color("check.hover.outer"))], x0 + 1, y0 + 1, 11, 11)
-            out += (f'<circle cx="{_fmt(cx)}" cy="{_fmt(cy)}" r="5.5" fill="{ring}"/>'
-                    f'<circle cx="{_fmt(cx)}" cy="{_fmt(cy)}" r="3.6" fill="{bg}"/>')
-        if checked:
-            dot = p.dgrad([(0, t.color("radio.dot.light")), (1, t.color("radio.dot.dark"))], x0 + 4, y0 + 4, 5, 5)
-            out += f'<circle cx="{_fmt(cx)}" cy="{_fmt(cy)}" r="2.6" fill="{dot}"/>'
-        return out
-
+                p.element(ident, 13, 13, lambda x, y, st=state, c=checked, m=menu: checkbox(p, x, y, st, c, m))
     for prefix, menu in (("radio", False), ("menu-radio", True)):
         for checked in ("", "checked"):
             for state in ("normal", "focused"):
                 ident = "-".join(x for x in (prefix, checked, state) if x)
-                p.element(ident, s, s, lambda x, y, st=state, c=checked, m=menu: radio(x, y, st, c, m))
+                p.element(ident, 13, 13, lambda x, y, st=state, c=checked, m=menu: radio(p, x, y, st, c, m))
 
 
 # --- Eingabefelder, Auswahllisten, Drehfelder --------------------------------------
@@ -270,10 +310,7 @@ def inputs(p):
     chev = t.color("dropdown.chevron")
     for state, c in blue_states(t).items():
         colr = mix(chev, "#F4F3EE", 0.6) if state == "disabled" else chev
-        p.element(f"carrow-{state}", 17, 17,
-                  lambda x, y, c=c, colr=colr: blue_button(p, x + 1, y, 16, 17, *c)
-                  + path(_shift(ARROWS["down"], x + 4.5, y + 4), stroke=colr, width=1.8,
-                         extra=' stroke-linecap="square"'))
+        p.element(f"carrow-{state}", 17, 17, lambda x, y, st=state: arrow_button(p, x, y, st, "down"))
     # Drehfeld-Knöpfe: hellblau wie die Auswahl (Fläche + Rahmen)
     for state, c in blue_states(t).items():
         if state == "disabled":
@@ -303,14 +340,10 @@ def scrollbar(p):
     # Pfeilknöpfe: Kvantum zeichnet sie nur als Zeichen über die ganze Knopffläche
     # (CE_ScrollBarAddLine → renderIndicator), also Knopf und Winkel in einem Element.
     # Gezeichnet senkrecht; für waagerechte Leisten spiegelt Kvantum an der Diagonale.
-    chev = t.color("dropdown.chevron")
-    for state, c in blue_states(t).items():
-        colr = mix(chev, "#F4F3EE", 0.6) if state == "disabled" else chev
+    for state in blue_states(t):
         for direction in ARROWS:
             p.element(f"sarrow-{direction}-{state}", 17, 17,
-                      lambda x, y, c=c, colr=colr, d=ARROWS[direction]:
-                      rect(x, y, 17, 17, p.hgrad(track, x, 17)) + blue_button(p, x + 1, y, 16, 17, *c)
-                      + path(_shift(d, x + 4.5, y + 4), stroke=colr, width=1.8, extra=' stroke-linecap="square"'))
+                      lambda x, y, st=state, d=direction: arrow_button(p, x, y, st, d, track=True))
     # Schieber: weißer Rand, Fläche, rechts 3 px Schatten, oben/links 1 px Kante
     thumb, shade, edge = t.color("scrollbar.thumb"), t.color("scrollbar.thumb.shade"), t.color("scrollbar.thumb.edge")
     states = {"normal": (thumb, shade, edge),
@@ -321,11 +354,8 @@ def scrollbar(p):
         p.framed(f"sslider-{state}", w, h, (3, 5, 3, 3), 2,
                  lambda x0, y0, f=f, s=s, e=e: [Fill(WHITE), Fill(e, inset=1), Rect(2, 2, w - 3, h - 3, f),
                                                 Rect(w - 4, 2, 3, h - 3, s)])
-    grip_l, grip_d = t.color("scrollbar.grip.light"), t.color("scrollbar.grip.dark")
     for state in ("normal", "focused", "pressed"):
-        p.element(f"sgrip-{state}", 8, 8,
-                  lambda x, y: "".join(rect(x + 1, y + i * 2, 6, 1, grip_l) + rect(x + 1, y + i * 2 + 1, 6, 1, grip_d)
-                                       for i in range(4)))
+        p.element(f"sgrip-{state}", 8, 8, lambda x, y: scroll_grip(p, x, y))
 
 
 # --- Reiter ---------------------------------------------------------------------------
@@ -360,6 +390,22 @@ def tabs(p):
     p.element("tab-tear", 2, 20, lambda x, y: rect(x, y, 1, 20, border))
 
 
+def slider_handle(p, x, y, state):
+    """Regler-Griff 21 × 11, Spitze nach rechts (ab x = 15). Auch von tools/make-gtk.py benutzt."""
+    t = p.t
+    body, shadow, outline = t.color("slider.handle"), t.color("slider.handle.shade"), t.color("slider.handle.edge")
+    green, green_l = t.color("slider.handle.green"), t.color("slider.handle.green.light")
+    b, g = {"normal": (body, green), "focused": (mix(body, WHITE, 0.6), green_l),
+            "pressed": (mix(body, shadow, 0.5), green), "disabled": (body, "#C3C3C0")}[state]
+    poly = (f"M{_fmt(x + 0.5)},{_fmt(y + 0.5)} L{_fmt(x + 15)},{_fmt(y + 0.5)} L{_fmt(x + 20.5)},{_fmt(y + 5.5)} "
+            f"L{_fmt(x + 15)},{_fmt(y + 10.5)} L{_fmt(x + 0.5)},{_fmt(y + 10.5)} Z")
+    return (path(poly, fill=b, stroke=outline, width=1)
+            + rect(x + 1, y + 1, 2, 9, g)
+            + path(f"M{_fmt(x + 15.5)},{_fmt(y + 1.5)} L{_fmt(x + 19.5)},{_fmt(y + 5.5)} L{_fmt(x + 15.5)},{_fmt(y + 9.5)}",
+                   stroke=g, width=1.4)
+            + rect(x + 3, y + 8.5, 12, 1.5, shadow, ' fill-opacity="0.7"'))
+
+
 # --- Fortschritt, Regler ----------------------------------------------------------------
 def progress_slider(p):
     t = p.t
@@ -379,21 +425,8 @@ def progress_slider(p):
                  lambda x0, y0: [Fill(WHITE), Rect(0, 0, 3, 29, dark), Rect(1, 1, 2, 28, groove)])
     p.element("slgroove-tick-normal", 5, 1, lambda x, y: rect(x, y, 5, 1, t.color("secondary.text")))
     # Griff: senkrecht gezeichnet mit Spitze nach rechts (Kvantum dreht für waagerechte Regler)
-    body, shadow, outline = t.color("slider.handle"), t.color("slider.handle.shade"), t.color("slider.handle.edge")
-    green, green_l = t.color("slider.handle.green"), t.color("slider.handle.green.light")
-    states = {"normal": (body, green), "focused": (mix(body, WHITE, 0.6), green_l),
-              "pressed": (mix(body, shadow, 0.5), green), "disabled": (body, "#C3C3C0")}
-    for state, (b, g) in states.items():
-        def handle(x, y, b=b, g=g):
-            # 21 breit, 11 hoch; Spitze rechts ab x = 15
-            poly = (f"M{_fmt(x + 0.5)},{_fmt(y + 0.5)} L{_fmt(x + 15)},{_fmt(y + 0.5)} L{_fmt(x + 20.5)},{_fmt(y + 5.5)} "
-                    f"L{_fmt(x + 15)},{_fmt(y + 10.5)} L{_fmt(x + 0.5)},{_fmt(y + 10.5)} Z")
-            return (path(poly, fill=b, stroke=outline, width=1)
-                    + rect(x + 1, y + 1, 2, 9, g)
-                    + path(f"M{_fmt(x + 15.5)},{_fmt(y + 1.5)} L{_fmt(x + 19.5)},{_fmt(y + 5.5)} L{_fmt(x + 15.5)},{_fmt(y + 9.5)}",
-                           stroke=g, width=1.4)
-                    + rect(x + 3, y + 8.5, 12, 1.5, shadow, ' fill-opacity="0.7"'))
-        p.element(f"slhandle-{state}", 21, 11, handle)
+    for state in ("normal", "focused", "pressed", "disabled"):
+        p.element(f"slhandle-{state}", 21, 11, lambda x, y, st=state: slider_handle(p, x, y, st))
 
 
 # --- Menüs, Listen, Kopfzeilen ------------------------------------------------------------
@@ -435,16 +468,9 @@ def menus_views(p):
     triangles(p, "harrow", ("normal", "focused", "pressed", "disabled"),
               {"normal": t.color("menu.border"), "disabled": mix(t.color("menu.border"), WHITE, 0.5)})
     # Baum: Plus/Minus-Kästchen 9 × 9
-    box = t.color("tree.box.border")
     for sign in ("plus", "minus"):
         for st in ("normal", "focused", "pressed", "disabled"):
-            def tree(x, y, sign=sign, st=st):
-                g = p.dgrad([(0, WHITE), (1, "#C6C5B8")], x, y, 9, 9)
-                out = rect(x, y, 9, 9, box) + rect(x + 1, y + 1, 7, 7, g) + rect(x + 2, y + 4, 5, 1, BLACK)
-                if sign == "plus":
-                    out += rect(x + 4, y + 2, 1, 5, BLACK)
-                return out
-            p.element(f"tree-{sign}-{st}", 9, 9, tree)
+            p.element(f"tree-{sign}-{st}", 9, 9, lambda x, y, sign=sign: tree_box(p, x, y, sign))
     # Gruppen, Tooltips, Fokus
     p.framed("gbox-normal", 30, 30, (4, 4, 4, 4), 4,
              lambda x0, y0: [Ring(0, 1, t.color("groupbox.border"))], interior=False)

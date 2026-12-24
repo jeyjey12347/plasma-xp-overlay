@@ -2,6 +2,37 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Phase 4a – GTK-Programme – 2026-12-24
+
+**Technik: GTK-Theme `Luna`** (`tools/make-gtk.py` → `src/gtk/Luna/`), installiert nach `~/.local/share/themes/Luna/`, für GTK 3 und GTK 4. Grundlage ist das in GTK eingebaute Theme; es wird per `@import` zur Laufzeit aus der GTK-Bibliothek geladen, nicht kopiert (GTK 3: `Adwaita/gtk-contained.css`, GTK 4: `Default/Default-light.css`; dessen Quelle gibt es laut GTK-Quelltext auch in 4.18, 4.20, 4.22 und im Hauptzweig). Verworfen: ein Theme ganz ohne Grundlage (jedes vergessene Bedienelement wäre unsichtbar).
+
+**Zeichnungen** (Kästchen, Optionspunkte, Bildlaufknöpfe, Regler-Griff, Baum) kommen aus denselben Funktionen wie das Kvantum-Theme, Rahmen und Titelleiste aus denselben Farben wie die Fensterdekoration. Jedes Bild liegt auch doppelt groß bei (`-gtk-scaled`), sonst wäre es bei Skalierung unscharf.
+
+**Eigenheiten von GTK, die das Theme berücksichtigt** (gemessen mit GTK 3.24.41 und 4.14.5):
+- Jeder Selektor trägt `:not(#luna-xp)`. Das zählt wie ein ID-Selektor und gibt Vorrang vor den sehr speziellen Adwaita-Regeln. CSS eines Programms behält trotzdem Vorrang.
+- **GTK malt mehrlagige `box-shadow` in umgekehrter Reihenfolge zum CSS-Standard** (letzte Lage oben; `gtkcssshadowvalue.c`, 3.24 bis 4.22). Der Generator schreibt sie wie XP.css und dreht sie beim Ausgeben um.
+- Adwaita blendet gedrückte Kästchen mit `-gtk-icon-transform: scale(0)` aus; das setzen wir zurück.
+- Griffrillen sind ein Verlauf mit harten Kanten; ein zentriertes Bild landet sonst auf halben Pixeln.
+
+**Maße** wie XP: Schaltfläche 23 px, Eingabefeld, Auswahlliste und Drehfeld 21 px, Bildlaufleiste 17 px (bei Tahoma 8 pt).
+
+**Geschätzt** (`ungeprueft`): Rand und Fläche deaktivierter Schaltflächen (`#C9C7BA`, `#F5F4EA`). Schalter und Pegelanzeigen gab es in XP nicht; sie sind nur in XP-Farben gehalten.
+
+**Aktivieren:** wie die Systemeinstellungen über Plasmas Dienst (`org.kde.GtkConfig.setGtkTheme`, nachgelesen in kde-gtk-config v6.8.4); ist er nicht erreichbar, direkt in `settings.ini` und gsettings. `~/.config/gtk-*/gtk.css` und `colors.css` schreibt Plasma selbst, wir fassen sie nicht an. Zusätzlich `gtk-overlay-scrolling=false`, weil XP feste Bildlaufleisten hat.
+
+**Sicherung erweitert:** Unter Wayland liest GTK gsettings (dconf). Das ist keine Datei, die sich kopieren ließe. `backup-config.sh` speichert darum `gtk-theme` und `overlay-scrolling` in `GSETTINGS.tsv`, `restore-config.sh` setzt sie zurück. Ältere Sicherungen ohne diese Liste: Theme-Name aus der gesicherten `settings.ini`, sonst Breeze.
+
+**Fehler behoben:** `uninstall.sh --restore` nahm die neueste Sicherung `vor-install`. Nach mehrmaligem `--apply` enthielt die schon Luna. Jetzt gilt die neueste, in der noch kein Luna-Farbschema aktiv war.
+
+**Grenzen (Abweichungen von XP):**
+- **libadwaita-Programme** (neuere GNOME-Programme) ignorieren GTK-Themes. Umgehen ließe sich das nur mit CSS in `~/.config/gtk-4.0/gtk.css`; diese Datei gehört Plasma, und solche Eingriffe brechen bei Updates leicht. Deshalb nicht gemacht.
+- GTK 4 hat keine Pfeilknöpfe an Bildlaufleisten mehr. Drehfeld-Knöpfe liegen nebeneinander (wie bei Kvantum).
+- Programme mit eigener Titelleiste zeigen den Titel mittig, nicht links.
+- GTK 2 bekommt kein Theme. Plasmas Dienst trägt „Luna“ auch in `~/.gtkrc-2.0` ein; GTK-2-Programme nehmen dann ihr eingebautes Standardaussehen.
+- Symbole kommen aus dem Icon-Thema (Phase 6). Firefox übernimmt nur Teile (Phase 4b).
+
+**Vorschau:** `tests/screenshots/phase4/gtk*.png` mit echtem GTK im Container gezeichnet, nicht in einer Plasma-Sitzung.
+
 ## Phase 4a – Qt-Programme mit Kvantum – 2026-12-24
 
 **Technik: Kvantum-Theme `Luna`** (`tools/make-kvantum.py` → `src/kvantum/Luna/Luna.kvconfig` und `Luna.svg`), installiert nach `~/.config/Kvantum/Luna/`. Der Nutzer hat Kvantum gewählt („Nur kvantum“) und installiert das Paket `kvantum` selbst (root, Arbeitsregel 2). Verworfen: ein eigener Qt-Stil in C++ (kompilieren, an Qt-Versionen gebunden, als Benutzer schwer zu installieren) und Breeze mit unseren Farben (Formen bleiben Breeze, nicht XP).

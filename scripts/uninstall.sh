@@ -76,6 +76,10 @@ if [[ $keep_active -eq 0 && $quiet -eq 0 ]] && command -v kreadconfig6 >/dev/nul
        && [[ "$(kreadconfig6 --file "${XDG_CONFIG_HOME:-$HOME/.config}/Kvantum/kvantum.kvconfig" --group General --key theme 2>/dev/null)" == Luna ]]; then
         active+=("Qt-Stil")
     fi
+    if command -v gsettings >/dev/null 2>&1 \
+       && [[ "$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null)" == "'Luna'" ]]; then
+        active+=("GTK-Theme")
+    fi
     if [[ ${#active[@]} -gt 0 && $restore -eq 0 ]]; then
         echo "Hinweis: Aktiv sind noch: ${active[*]}. Ohne --restore bleibt die Einstellung stehen,"
         echo "Plasma fällt dann auf Standardwerte zurück. Empfohlen: $0 --restore"
@@ -118,7 +122,12 @@ rm -f -- "$MANIFEST"
 say "Entfernt. Sicherungen in $STATE bleiben erhalten."
 
 if [[ $restore -eq 1 ]]; then
-    latest="$(find "$STATE" -mindepth 1 -maxdepth 1 -type d -name 'backup-*-vor-install*' 2>/dev/null | sort -r | head -n1)"
+    # neueste Sicherung, in der noch kein Luna-Farbschema aktiv war: nach mehrmaligem
+    # „install.sh --apply“ enthalten die jüngeren Sicherungen schon unser eigenes Theme
+    latest=""
+    while IFS= read -r d; do
+        if ! grep -qs '^ColorScheme=Luna' "$d/files/.config/kdeglobals"; then latest="$d"; break; fi
+    done < <(find "$STATE" -mindepth 1 -maxdepth 1 -type d -name 'backup-*-vor-install*' 2>/dev/null | sort -r)
     if [[ -z "$latest" ]]; then
         echo "Keine Sicherung von vor der Aktivierung gefunden – nichts zurückgespielt."
         exit 0

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-gtk.py, nicht von Hand bearbeiten
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Luna
+Comment=Bedienelemente im Stil von Luna (Blau), eigene Zeichnungen (plasma-xp-overlay)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Luna

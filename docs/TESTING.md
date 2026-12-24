@@ -20,7 +20,8 @@ Nie zuerst im echten Profil. Erst im zweiten Benutzerkonto oder in einer VM, dan
 | Vorschau Fensterdekoration | `python3 tools/preview-aurorae.py [--title-font-file …]` | zeichnet aktives und inaktives Fenster, alle Knopf-Zustände und ein maximiertes Fenster nach den Regeln von Aurorae v2 und KSvg (gezeichnete Vorschau, kein KWin-Screenshot) |
 | Vorschau Plasma-Style | `python3 tools/preview-plasma-style.py` | zeichnet Taskleiste, Popup, Tooltips und alle vier Ränder nach KSvg-Regeln mit Qt (PySide6) – gezeichnete Vorschau, kein Plasma-Screenshot |
 | Qt-SVG | `python3 tools/qt-svg-check.py <ordner>` | rendert SVGs mit Qt (wie Plasma/KWin) und meldet Warnungen |
-| Installieren/Entfernen | `./tests/test-install.sh` | Manifest, Upgrade, Aktivieren (mit Platzhaltern statt Plasma-Befehlen; der Zeiger-Platzhalter sucht wie Plasma 6.8.4), Upgrade vom alten Zeiger-Ort, Kvantum-Theme und Qt-Stil (mit und ohne installiertes Kvantum), fremde Dateien bleiben, `--restore` |
+| GTK-Theme | `python3 tests/test-gtk.py` | aktuell gegenüber den Tokens, alle Bilder da und benutzt, jede Regel mit Vorrang, Kontraste; mit PyGObject liest zusätzlich echtes GTK 3/4 die Dateien, mit Xvfb auch Pixelprüfung (Knopfhöhe, Rand, Hover, Häkchen, Fortschrittsblöcke) |
+| Installieren/Entfernen | `./tests/test-install.sh` | Manifest, Upgrade, Aktivieren (mit Platzhaltern statt Plasma-Befehlen; der Zeiger-Platzhalter sucht wie Plasma 6.8.4), Upgrade vom alten Zeiger-Ort, Kvantum-Theme und Qt-Stil (mit und ohne installiertes Kvantum), GTK-Theme (mit und ohne Plasmas Dienst), fremde Dateien bleiben, `--restore` |
 | Sichern/Zurückspielen | `./tests/test-backup-restore.sh` | Sicherung, Probelauf, Zurückspielen, Entfernen neu angelegter Dateien, Symlinks, `pre-restore`, Rückgängigmachen, abgelehnte Pfade mit `..` – alles in einem temporären Home, das echte Home bleibt unberührt |
 
 Alle laufen ohne Plasma. Der Backup-Test hält plasmashell nie an (`--no-restart`).
@@ -109,6 +110,16 @@ Gezeichnete Vorschau dazu: `tests/screenshots/phase3/` (Titel dort in Fira Sans 
 6. Zurück: `./scripts/restore-config.sh <Sicherung>` (Name steht in der Ausgabe von Schritt 3).
 
 Vorschau dazu: `tests/screenshots/phase4/` – mit echtem Kvantum 1.1.9 gezeichnet (siehe `docs/DECISIONS.md`, Phase 4a), aber nicht in einer Plasma-Sitzung.
+
+## Phase 4a – Abnahme im Testbenutzer `xptest` (GTK-Programme)
+
+1. `git pull`, dann `./tests/test-install.sh` und `./tests/test-backup-restore.sh` → jeweils „0 fehlgeschlagen“.
+2. `./scripts/install.sh --apply` – setzt zusätzlich das GTK-Theme „Luna“.
+3. GTK-Programme neu starten und prüfen (z. B. GIMP, Inkscape oder `gtk3-widget-factory`, falls vorhanden): beige Flächen, blau umrandete Schaltflächen, grüne Häkchen, hellblaue Bildlaufleisten, die immer sichtbar sind. Programme mit eigener Titelleiste: blauer Balken mit XP-Knöpfen.
+4. Systemeinstellungen → Farben und Designs → Anwendungs-Design → GNOME/GTK: „Luna“ ist gewählt.
+5. Zurück: `./scripts/restore-config.sh <Sicherung>`; danach steht dort wieder das vorherige Theme.
+
+Nicht betroffen: libadwaita-Programme (siehe `docs/DECISIONS.md`).
 
 ## Testmatrix (ab Phase 1)
 
