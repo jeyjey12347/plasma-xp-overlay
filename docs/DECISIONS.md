@@ -5,7 +5,7 @@ Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 ## Version 1.0 – 2026-12-24
 
 - **Tag `v1.0`:** alle Phasen und alle drei Farben sind vom Nutzer abgenommen.
-- **Paketversion** kommt jetzt aus dem letzten Tag (`1.0.r<Commits danach>.g<Commit>`) statt aus einer festen Zahl. Sie ist höher als die bisherigen `0.9.r…`, ein Upgrade läuft also normal. Der Paketname `plasma-xp-overlay-git` bleibt.
+- **Paketversion** kommt jetzt aus dem letzten Tag (`1.0.r<Commits danach>.g<Commit>`) statt aus einer festen Zahl; fehlt das Tag, bleibt es bei `0.9.r…`. Sie ist höher als die bisherigen `0.9.r…`, ein Upgrade läuft also normal. Der Paketname `plasma-xp-overlay-git` bleibt.
 
 ## Olivgrün und Silber vollständig – 2026-12-24
 
