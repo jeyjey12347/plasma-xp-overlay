@@ -413,6 +413,356 @@
       "value": "#A8BCEB",
       "use": "Mischfarbe für inaktive Fenster: Titel, Rahmen und Knöpfe werden zu 73 % hierzu gemischt (so wird #0050EE zu ≈ #7A9EEC wie titlebar.inactive)",
       "status": "ungeprueft"
+    },
+    "button.hover.1": {
+      "value": "#FFF0CF",
+      "use": "Hover-Leuchtrand innen (Lage siehe tools/make-kvantum.py)",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_buttons.scss :hover"
+    },
+    "button.hover.2": {
+      "value": "#FDD889",
+      "use": "Hover-Leuchtrand innen (Lage siehe tools/make-kvantum.py)",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_buttons.scss :hover"
+    },
+    "button.hover.3": {
+      "value": "#FBC761",
+      "use": "Hover-Leuchtrand innen (Lage siehe tools/make-kvantum.py)",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_buttons.scss :hover"
+    },
+    "button.hover.4": {
+      "value": "#E5A01A",
+      "use": "Hover-Leuchtrand innen (Lage siehe tools/make-kvantum.py)",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_buttons.scss :hover"
+    },
+    "button.focus.1": {
+      "value": "#CEE7FF",
+      "use": "Fokus-/Standard-Leuchtrand innen",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_buttons.scss :focus"
+    },
+    "button.focus.2": {
+      "value": "#98B8EA",
+      "use": "Fokus-/Standard-Leuchtrand innen",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_buttons.scss :focus"
+    },
+    "button.focus.3": {
+      "value": "#BCD4F6",
+      "use": "Fokus-/Standard-Leuchtrand innen",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_buttons.scss :focus"
+    },
+    "button.focus.4": {
+      "value": "#89ADE4",
+      "use": "Fokus-/Standard-Leuchtrand innen",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_buttons.scss :focus"
+    },
+    "check.border": {
+      "value": "#1D5281",
+      "use": "Rand von Kontrollkästchen und Optionsfeldern",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_forms.scss --radio-border"
+    },
+    "check.border.disabled": {
+      "value": "#CAC8BB",
+      "use": "Rand deaktiviert",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_forms.scss"
+    },
+    "check.hover.outer": {
+      "value": "#F8B636",
+      "use": "Hover-Ring unten/rechts (2 px)",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_forms.scss --radio-inner-shadow-hover"
+    },
+    "check.hover.inner": {
+      "value": "#FEDF9C",
+      "use": "Hover-Ring oben/links (2 px)",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_forms.scss --radio-inner-shadow-hover"
+    },
+    "check.mark": {
+      "value": "#22A122",
+      "use": "grünes Häkchen",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "radio.dot.light": {
+      "value": "#55D551",
+      "use": "Optionspunkt oben links",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "radio.dot.dark": {
+      "value": "#139210",
+      "use": "Optionspunkt unten rechts",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "dropdown.chevron": {
+      "value": "#4D6185",
+      "use": "Pfeil auf Auswahl- und Bildlaufknöpfen",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "dropdown.normal.tl": {
+      "value": "#CEDCFC",
+      "use": "Auswahlknopf normal: oben links",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "dropdown.normal.br": {
+      "value": "#B2CFFB",
+      "use": "Auswahlknopf normal: unten rechts",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "dropdown.normal.edge": {
+      "value": "#BACCF4",
+      "use": "Auswahlknopf normal: Rand",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "dropdown.hover.tl": {
+      "value": "#E5F6FE",
+      "use": "Auswahlknopf hover: oben links",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "dropdown.hover.br": {
+      "value": "#C1E6FD",
+      "use": "Auswahlknopf hover: unten rechts",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "dropdown.hover.edge": {
+      "value": "#98B1E4",
+      "use": "Auswahlknopf hover: Rand",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "dropdown.pressed.tl": {
+      "value": "#7BA2F0",
+      "use": "Auswahlknopf pressed: oben links",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "dropdown.pressed.br": {
+      "value": "#AEC0EE",
+      "use": "Auswahlknopf pressed: unten rechts",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "dropdown.pressed.edge": {
+      "value": "#8592D9",
+      "use": "Auswahlknopf pressed: Rand",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "scrollbar.thumb": {
+      "value": "#C8D6FB",
+      "use": "Schieber",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_global.scss ::-webkit-scrollbar-thumb"
+    },
+    "scrollbar.thumb.shade": {
+      "value": "#BAD1FC",
+      "use": "Schieber: rechter Schatten (3 px)",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_global.scss"
+    },
+    "scrollbar.thumb.edge": {
+      "value": "#B7CAF5",
+      "use": "Schieber: Innenkante oben/links",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_global.scss"
+    },
+    "scrollbar.grip.light": {
+      "value": "#EEF4FE",
+      "use": "Griffrillen hell",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "scrollbar.grip.dark": {
+      "value": "#8CB0F8",
+      "use": "Griffrillen dunkel",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "scrollbutton.normal.tl": {
+      "value": "#D3E0FB",
+      "use": "Pfeilknopf der Bildlaufleiste normal: tl",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "scrollbutton.normal.mid": {
+      "value": "#CCDAFC",
+      "use": "Pfeilknopf der Bildlaufleiste normal: mid",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "scrollbutton.normal.br": {
+      "value": "#B3CAF5",
+      "use": "Pfeilknopf der Bildlaufleiste normal: br",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "scrollbutton.normal.bottom": {
+      "value": "#7C9FD3",
+      "use": "Pfeilknopf der Bildlaufleiste normal: bottom",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "scrollbutton.normal.right": {
+      "value": "#A0B5D3",
+      "use": "Pfeilknopf der Bildlaufleiste normal: right",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "tab.border": {
+      "value": "#919B9C",
+      "use": "Rand von Reitern und Reiterfläche",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_tabs.scss --tab-border"
+    },
+    "tab.border.inactive": {
+      "value": "#91A7B4",
+      "use": "Rand nicht gewählter Reiter",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_tabs.scss"
+    },
+    "tab.hot.edge": {
+      "value": "#E68B2C",
+      "use": "orange Oberkante bei Hover/gewählt",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_tabs.scss"
+    },
+    "tab.hot.glow": {
+      "value": "#FFC73C",
+      "use": "oranger Streifen darunter (2 px)",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_tabs.scss"
+    },
+    "tab.selected": {
+      "value": "#FCFCFE",
+      "use": "gewählter Reiter",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_tabs.scss"
+    },
+    "groupbox.border": {
+      "value": "#D0D0BF",
+      "use": "Rahmen von Gruppenfeldern (rund 4 px)",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_groupbox.scss"
+    },
+    "groupbox.title": {
+      "value": "#0046D5",
+      "use": "Titel von Gruppenfeldern",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_groupbox.scss legend"
+    },
+    "progress.border": {
+      "value": "#686868",
+      "use": "Rand des Fortschrittsbalkens (rund 4 px)",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_progressbar.scss"
+    },
+    "slider.groove.dark": {
+      "value": "#9D9C99",
+      "use": "Rinne des Schiebereglers: dunkle Kante oben/links",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_forms.scss range track"
+    },
+    "slider.groove": {
+      "value": "#ECEBE4",
+      "use": "Rinne des Schiebereglers: Fläche",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_forms.scss range track"
+    },
+    "slider.handle": {
+      "value": "#F3F3EF",
+      "use": "Griff des Schiebereglers",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "slider.handle.shade": {
+      "value": "#C3C3C0",
+      "use": "Griff: Schatten rechts",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "slider.handle.edge": {
+      "value": "#B5C4CD",
+      "use": "Griff: Umriss",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "slider.handle.green": {
+      "value": "#21B81F",
+      "use": "Griff: grüne Kante",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "slider.handle.green.light": {
+      "value": "#66CE64",
+      "use": "Griff: grüne Kante hell",
+      "status": "abgeglichen",
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "menu.background": {
+      "value": "#FFFFFF",
+      "use": "Menüfläche (XP: weiß)",
+      "status": "ungeprueft"
+    },
+    "menu.border": {
+      "value": "#ACA899",
+      "use": "Menürand 1 px",
+      "status": "ungeprueft"
+    },
+    "header.background.bottom": {
+      "value": "#EBEAE4",
+      "use": "Spaltenkopf: Verlauf unten (oben weiß)",
+      "status": "ungeprueft"
+    },
+    "header.shade.1": {
+      "value": "#E2DECD",
+      "use": "Spaltenkopf: unterste 3 Zeilen, oben",
+      "status": "ungeprueft"
+    },
+    "header.shade.2": {
+      "value": "#D6D2C2",
+      "use": "Spaltenkopf: unterste 3 Zeilen, Mitte",
+      "status": "ungeprueft"
+    },
+    "header.shade.3": {
+      "value": "#CBC7B8",
+      "use": "Spaltenkopf: unterste 3 Zeilen, unten",
+      "status": "ungeprueft"
+    },
+    "header.separator": {
+      "value": "#C7C5B2",
+      "use": "Spaltenkopf: Trennlinie",
+      "status": "ungeprueft"
+    },
+    "toolbutton.hover.border": {
+      "value": "#CECEC3",
+      "use": "Werkzeugknopf unter der Maus: Rand",
+      "status": "ungeprueft"
+    },
+    "toolbutton.pressed.border": {
+      "value": "#9D9D92",
+      "use": "Werkzeugknopf gedrückt: Rand",
+      "status": "ungeprueft"
+    },
+    "tree.box.border": {
+      "value": "#7898B5",
+      "use": "Plus/Minus-Kästchen in Baumansichten",
+      "status": "ungeprueft"
     }
   },
   "gradients": {
@@ -1089,6 +1439,134 @@
           "color": "#1264D0"
         }
       ]
+    },
+    "button.pressed": {
+      "direction": "vertical",
+      "status": "abgeglichen",
+      "use": "gedrückte Schaltfläche",
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#CDCAC3"
+        },
+        {
+          "offset": 0.08,
+          "color": "#E3E3DB"
+        },
+        {
+          "offset": 0.94,
+          "color": "#E5E5DE"
+        },
+        {
+          "offset": 1,
+          "color": "#F2F2F1"
+        }
+      ],
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_buttons.scss :active"
+    },
+    "check.background": {
+      "direction": "horizontal",
+      "status": "abgeglichen",
+      "use": "Kontrollkästchen-Fläche, diagonal von oben links",
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#DCDCD7"
+        },
+        {
+          "offset": 1,
+          "color": "#FFFFFF"
+        }
+      ],
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_forms.scss --radio-bg (135°)"
+    },
+    "check.pressed": {
+      "direction": "horizontal",
+      "status": "abgeglichen",
+      "use": "Kontrollkästchen gedrückt, diagonal",
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#B0B0A7"
+        },
+        {
+          "offset": 1,
+          "color": "#E3E1D2"
+        }
+      ],
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_forms.scss --radio-bg-active"
+    },
+    "scrollbar.track": {
+      "direction": "horizontal",
+      "status": "abgeglichen",
+      "use": "Rinne einer senkrechten Bildlaufleiste, von links nach rechts",
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#EEEDE5"
+        },
+        {
+          "offset": 0.06,
+          "color": "#F3F1EC"
+        },
+        {
+          "offset": 0.5,
+          "color": "#F9F9F7"
+        },
+        {
+          "offset": 0.88,
+          "color": "#FEFEFB"
+        },
+        {
+          "offset": 0.94,
+          "color": "#FEFEFB"
+        },
+        {
+          "offset": 1,
+          "color": "#EEEDE5"
+        }
+      ],
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/icon/ – Farben aus Pixelbereichen abgelesen (Datei nicht übernommen)"
+    },
+    "tab.background": {
+      "direction": "vertical",
+      "status": "abgeglichen",
+      "use": "nicht gewählter Reiter",
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#FFFFFF"
+        },
+        {
+          "offset": 0.26,
+          "color": "#FAFAF9"
+        },
+        {
+          "offset": 0.95,
+          "color": "#F0F0EA"
+        },
+        {
+          "offset": 1,
+          "color": "#ECEBE5"
+        }
+      ],
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_tabs.scss"
+    },
+    "tab.panel": {
+      "direction": "vertical",
+      "status": "abgeglichen",
+      "use": "Fläche unter den Reitern",
+      "stops": [
+        {
+          "offset": 0,
+          "color": "#FCFCFE"
+        },
+        {
+          "offset": 1,
+          "color": "#F4F3EE"
+        }
+      ],
+      "quelle": "XP.css 0.2.6 (MIT), themes/XP/_tabs.scss --tab-bg"
     }
   },
   "metrics": {

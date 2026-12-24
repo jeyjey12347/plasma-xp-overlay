@@ -4,7 +4,9 @@ Ein rein benutzerseitiges Theme-Paket, das KDE Plasma 6 (CachyOS) wie Windows XP
 
 „Overlay“ heißt: Nichts am System wird überschrieben. Alles liegt unter `~/.local/share` bzw. `~/.config` und lässt sich zurücknehmen.
 
-> **Stand: Phase 3** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips), grüner Start-Knopf, heller Systemabschnitt, Schrift Tahoma (freier Nachbau aus Wine), Taskleisten-Layout und **Fensterrahmen „Luna Blau“** (blaue Titelleiste mit runden Ecken, XP-Knöpfe, Titel in Fira Sans Fett). Farben und Maße von Leiste, Start-Knopf und Systemabschnitt sind an Bildschirmfotos eines echten XP gemessen (`docs/DECISIONS.md`). Als Nächstes: Programm-Oberflächen (Kvantum, GTK, Firefox) und das zweispaltige Startmenü (das Menü ist vorerst Kickers Kaskadenmenü).
+> **Stand: Phase 4a** – Farbschemata (Blau, Olivgrün, Silber), Hintergrundbild „Luna-Wiese“, Mauszeiger, Plasma-Stil „Luna Blau“ (Taskleiste, Task-Knöpfe, Popups, Tooltips), grüner Start-Knopf, heller Systemabschnitt, Schrift Tahoma (freier Nachbau aus Wine), Taskleisten-Layout, Fensterrahmen „Luna Blau“ (blaue Titelleiste mit runden Ecken, XP-Knöpfe, Titel in Fira Sans Fett) und **Qt-Bedienelemente im XP-Stil** (Kvantum-Theme „Luna“: Schaltflächen, Kontrollkästchen, Felder, Reiter, Bildlaufleisten, Menüs). Farben und Maße von Leiste, Start-Knopf und Systemabschnitt sind an Bildschirmfotos eines echten XP gemessen (`docs/DECISIONS.md`). Als Nächstes: GTK-Programme und Firefox, dann das zweispaltige Startmenü (das Menü ist vorerst Kickers Kaskadenmenü).
+
+![Qt-Bedienelemente mit dem Kvantum-Theme Luna (mit echtem Kvantum gezeichnet, kein Plasma-Screenshot)](tests/screenshots/phase4/qt-fenster-blue.png)
 
 ![Taskleiste mit Start-Knopf, Systemabschnitt und Kalender-Popup (gezeichnete Vorschau, kein Plasma-Screenshot)](tests/screenshots/phase2b/taskleiste-blue.png)
 
@@ -12,7 +14,7 @@ Ein rein benutzerseitiges Theme-Paket, das KDE Plasma 6 (CachyOS) wie Windows XP
 
 ## Installation
 
-Benötigt: `python`, `librsvg`, `xorg-xcursorgen` (alle in den CachyOS-Paketquellen).
+Benötigt: `python`, `librsvg`, `xorg-xcursorgen` (alle in den CachyOS-Paketquellen). Für die XP-Bedienelemente in Qt-Programmen zusätzlich `kvantum` – ohne bleibt der Qt-Stil unverändert.
 
 ```bash
 ./scripts/install.sh --apply                    # bauen, installieren, aktivieren (Blau)

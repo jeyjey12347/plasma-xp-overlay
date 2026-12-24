@@ -14,7 +14,7 @@ UNINSTALL="$ROOT/scripts/uninstall.sh"
 need_build=0
 for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors plasma/desktoptheme/luna-blue \
             plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu \
-            fonts/plasma-xp-overlay; do
+            fonts/plasma-xp-overlay aurorae/themes/LunaBlue kvantum/Luna; do
     [[ -e "$ROOT/build/$part" ]] || need_build=1
 done
 if [[ $need_build -eq 1 ]]; then
@@ -61,6 +61,11 @@ export FAKE_FIRA=1
 # kreadconfig6 meldet "nichts aktiv"
 printf '#!/bin/sh\nexit 0\n' > "$TMP/bin/kreadconfig6"; chmod +x "$TMP/bin/kreadconfig6"
 export PATH="$TMP/bin:$PATH"
+# Kvantum-Modul für Qt 6: nur vorhanden, wenn styles/libkvantum.so in diesem Ordner liegt
+export XPO_QT_PLUGIN_DIRS="$TMP/qtplugins"
+mkdir -p "$XPO_QT_PLUGIN_DIRS/styles"
+: > "$XPO_QT_PLUGIN_DIRS/styles/libkvantum.so"
+KV="$HOME/.config/Kvantum"
 
 pass=0; fail=0
 ok()  { echo "  ok    $*"; pass=$((pass + 1)); }
@@ -91,6 +96,9 @@ check "Tahoma-Nachbau installiert" test -f "$DATA/fonts/plasma-xp-overlay/tahoma
 check "Fensterdekoration installiert" test -f "$DATA/aurorae/themes/LunaBlue/decoration.svg" -a -f "$DATA/aurorae/themes/LunaBlue/LunaBluerc"
 check "  … mit metadata.desktop (ohne lässt Aurorae das Theme aus)" test -f "$DATA/aurorae/themes/LunaBlue/metadata.desktop"
 check "  … alle vier Knöpfe" bash -c "for b in minimize maximize restore close; do test -f '$DATA/aurorae/themes/LunaBlue/'\$b.svg || exit 1; done"
+check "Kvantum-Theme installiert" test -f "$KV/Luna/Luna.kvconfig" -a -f "$KV/Luna/Luna.svg"
+check "  … und im Manifest" grep -qx "f .config/Kvantum/Luna/Luna.svg" "$M"
+check "  … Ordner Kvantum als angelegt vermerkt" grep -qx "d .config/Kvantum" "$M"
 check "kein Plasma-Befehl aufgerufen" bash -c "! grep -q plasma-apply '$LOG' 2>/dev/null"
 check "fremde Datei steht nicht im Manifest" bash -c "! grep -q Fremd.colors '$M'"
 check "vorhandener Ordner color-schemes nicht als 'angelegt' vermerkt" bash -c "! grep -qx 'd .local/share/color-schemes' '$M'"
@@ -121,6 +129,14 @@ check "  … Knöpfe wie XP (links Menü, rechts I A X)" bash -c "grep -qx 'kwri
 check "  … Rahmengröße Klein (3 px wie XP)" bash -c "grep -qx 'kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize Tiny' '$LOG' && grep -qx 'kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSizeAuto false' '$LOG'"
 check "  … Titelschrift Fira Sans Fett 10 pt" grep -qx "kwriteconfig6 --file kdeglobals --group WM --key activeFont Fira Sans,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1" "$LOG"
 check "  … KWin lädt neu" grep -q "dbus-send --session --type=signal /KWin org.kde.KWin.reloadConfig" "$LOG"
+check "Qt-Stil: Kvantum-Theme Luna gewählt" grep -qx "kwriteconfig6 --file $KV/kvantum.kvconfig --group General --key theme Luna" "$LOG"
+check "  … Qt-Stil kvantum gesetzt" grep -qx "kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle kvantum" "$LOG"
+: > "$LOG"
+mv "$XPO_QT_PLUGIN_DIRS/styles/libkvantum.so" "$TMP/libkvantum.so"
+check "ohne Kvantum: Aktivieren trotzdem erfolgreich" bash -c "'$INSTALL' --no-build --apply > '$TMP/out.txt' 2>&1"
+check "  … mit Hinweis auf das Paket" grep -q "sudo pacman -S kvantum" "$TMP/out.txt"
+check "  … Qt-Stil unverändert" bash -c "! grep -q 'widgetStyle\|kvantum.kvconfig' '$LOG'"
+mv "$TMP/libkvantum.so" "$XPO_QT_PLUGIN_DIRS/styles/libkvantum.so"
 : > "$LOG"
 check "ohne Fira Sans: Hinweis und Tahoma Fett" bash -c "FAKE_FIRA=0 '$INSTALL' --no-build --apply 2>&1 | grep -q 'Fira Sans Fett ist nicht installiert'"
 check "  … Titelschrift Tahoma Fett" grep -qx "kwriteconfig6 --file kdeglobals --group WM --key activeFont Tahoma,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1" "$LOG"
@@ -154,6 +170,7 @@ check "Wallpaper entfernt" test ! -e "$DATA/wallpapers/XP-Meadow"
 check "Plasma-Style entfernt, leerer Ordner plasma weg" test ! -e "$DATA/plasma"
 check "Schriften entfernt" test ! -e "$DATA/fonts/plasma-xp-overlay"
 check "Fensterdekoration entfernt, leerer Ordner aurorae weg" test ! -e "$DATA/aurorae"
+check "Kvantum-Theme entfernt, leerer Ordner Kvantum weg" test ! -e "$KV"
 check "eigene Farbschemata entfernt" test ! -e "$DATA/color-schemes/LunaBlue.colors"
 check "fremdes Farbschema bleibt" test -f "$DATA/color-schemes/Fremd.colors"
 check "von uns angelegter leerer Ordner ~/.icons entfernt" test ! -e "$ICONS"

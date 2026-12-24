@@ -14,6 +14,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
+KVANTUM_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/Kvantum"
 STATE="$DATA/plasma-xp-overlay"
 MANIFEST="$STATE/install-manifest.txt"
 
@@ -50,10 +51,11 @@ declare -a FILES=() DIRS=()
 while read -r kind path; do
     [[ "$kind" == \#* || -z "$kind" ]] && continue
     [[ -n "$path" && "$path" != /* && "/$path/" != */../* ]] || die "Ungültiger Eintrag im Manifest: $kind $path"
-    # nur innerhalb des Datenordners und des eigenen Zeiger-Ordners löschen
+    # nur innerhalb des Datenordners, des eigenen Zeiger-Ordners und des eigenen Kvantum-Themes löschen
     case "$HOME/$path" in
         "$DATA"/*|"$HOME/.icons/luna-cursors"|"$HOME/.icons/luna-cursors"/*) ;;
-        "$HOME/.icons") [[ "$kind" == d ]] || die "Ungültiger Eintrag im Manifest: $kind $path" ;;
+        "$KVANTUM_DIR/Luna"|"$KVANTUM_DIR/Luna"/*) ;;
+        "$HOME/.icons"|"$KVANTUM_DIR") [[ "$kind" == d ]] || die "Ungültiger Eintrag im Manifest: $kind $path" ;;
         *) die "Eintrag liegt außerhalb der erlaubten Ordner: $path" ;;
     esac
     case "$kind" in
@@ -70,6 +72,10 @@ if [[ $keep_active -eq 0 && $quiet -eq 0 ]] && command -v kreadconfig6 >/dev/nul
     [[ "$(kreadconfig6 --file kcminputrc --group Mouse --key cursorTheme 2>/dev/null)" == luna-cursors ]] && active+=("Mauszeiger")
     [[ "$(kreadconfig6 --file plasmarc --group Theme --key name 2>/dev/null)" == luna-* ]] && active+=("Plasma-Stil")
     [[ "$(kreadconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme 2>/dev/null)" == __aurorae__svg__Luna* ]] && active+=("Fensterdekoration")
+    if [[ "$(kreadconfig6 --file kdeglobals --group KDE --key widgetStyle 2>/dev/null)" == kvantum* ]] \
+       && [[ "$(kreadconfig6 --file "${XDG_CONFIG_HOME:-$HOME/.config}/Kvantum/kvantum.kvconfig" --group General --key theme 2>/dev/null)" == Luna ]]; then
+        active+=("Qt-Stil")
+    fi
     if [[ ${#active[@]} -gt 0 && $restore -eq 0 ]]; then
         echo "Hinweis: Aktiv sind noch: ${active[*]}. Ohne --restore bleibt die Einstellung stehen,"
         echo "Plasma fällt dann auf Standardwerte zurück. Empfohlen: $0 --restore"

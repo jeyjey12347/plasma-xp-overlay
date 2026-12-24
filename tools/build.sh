@@ -12,6 +12,7 @@
 #   build/plasma/plasmoids/org.xpoverlay.*/ (XP-Taskleiste und XP-Startmenü)
 #   build/fonts/plasma-xp-overlay/          (Tahoma-Nachbau aus Wine, LGPL-2.1-or-later)
 #   build/aurorae/themes/LunaBlue/          (Fensterdekoration für KWin/Aurorae)
+#   build/kvantum/Luna/                     (Qt-Bedienelemente für Kvantum)
 
 set -euo pipefail
 
@@ -29,6 +30,7 @@ python3 "$ROOT/tools/gen-colors.py" --check >/dev/null || die "Farbschemata vera
 python3 "$ROOT/tools/make-wallpaper.py" --check >/dev/null || die "Wallpaper-SVG veraltet: python3 tools/make-wallpaper.py"
 python3 "$ROOT/tools/make-plasma-style.py" --check >/dev/null || die "Plasma-Style veraltet: python3 tools/make-plasma-style.py"
 python3 "$ROOT/tools/make-aurorae.py" --check >/dev/null || die "Fensterdekoration veraltet: python3 tools/make-aurorae.py"
+python3 "$ROOT/tools/make-kvantum.py" --check >/dev/null || die "Kvantum-Theme veraltet: python3 tools/make-kvantum.py"
 
 rm -rf "$BUILD"
 mkdir -p "$BUILD"
@@ -65,5 +67,9 @@ cp "$ROOT"/src/fonts/wine-tahoma/*.ttf "$BUILD/fonts/plasma-xp-overlay/"
 echo "Fensterdekoration …"
 mkdir -p "$BUILD/aurorae/themes"
 cp -a "$ROOT"/src/aurorae/LunaBlue "$BUILD/aurorae/themes/"
+
+echo "Kvantum-Theme …"
+mkdir -p "$BUILD/kvantum"
+cp -a "$ROOT"/src/kvantum/Luna "$BUILD/kvantum/"
 
 echo "Fertig: $BUILD"

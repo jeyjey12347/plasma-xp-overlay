@@ -19,6 +19,8 @@
 #     Tahoma 8 pt die Plasma-Schrift wie in XP)
 #   ~/.local/share/aurorae/themes/LunaBlue/   (Fensterdekoration; mit --apply aktiv, Knöpfe
 #     wie XP: links Programmsymbol, rechts Minimieren, Maximieren, Schließen)
+#   ~/.config/Kvantum/Luna/   (Qt-Bedienelemente; mit --apply aktiv, wenn das Paket kvantum
+#     installiert ist – sonst nur ein Hinweis, der Qt-Stil bleibt dann unverändert)
 #
 # Die Mauszeiger liegen bewusst in ~/.icons und nicht in ~/.local/share/icons:
 # plasma-apply-cursortheme und die Systemeinstellungen (Plasma 6.8.4) suchen ohne
@@ -38,6 +40,28 @@ DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
 STATE="$DATA/plasma-xp-overlay"
 MANIFEST="$STATE/install-manifest.txt"
 CURSOR_BASE="$HOME/.icons"
+CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
+# Kvantum liest Benutzer-Themes aus $XDG_CONFIG_HOME/Kvantum/<Name>/ (Kvantum 1.1.9, Kvantum.cpp)
+KVANTUM_DIR="$CONFIG/Kvantum"
+# Wo das Kvantum-Modul für Qt 6 liegen kann (Arch/CachyOS: /usr/lib/qt6/plugins/styles);
+# XPO_QT_PLUGIN_DIRS ersetzt die Liste (für tests/test-install.sh)
+qt_plugin_dirs() {
+    if [[ -n "${XPO_QT_PLUGIN_DIRS:-}" ]]; then
+        printf '%s' "$XPO_QT_PLUGIN_DIRS"
+        return
+    fi
+    local q=""
+    command -v qtpaths6 >/dev/null 2>&1 && q="$(qtpaths6 --query QT_INSTALL_PLUGINS 2>/dev/null || true)"
+    printf '%s' "${q:+$q:}/usr/lib/qt6/plugins:/usr/lib64/qt6/plugins"
+}
+kvantum_present() {
+    local dirs d
+    IFS=: read -ra dirs <<< "$(qt_plugin_dirs)"
+    for d in "${dirs[@]}"; do
+        [[ -n "$d" && -e "$d/styles/libkvantum.so" ]] && return 0
+    done
+    return 1
+}
 
 apply=0
 build=1
@@ -76,7 +100,7 @@ if [[ $build -eq 1 ]]; then
 fi
 for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors plasma/desktoptheme/luna-blue \
             plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu \
-            fonts/plasma-xp-overlay aurorae/themes/LunaBlue; do
+            fonts/plasma-xp-overlay aurorae/themes/LunaBlue kvantum/Luna; do
     [[ -e "$BUILD/$part" ]] || die "Build fehlt: build/$part – ohne --no-build aufrufen."
 done
 
@@ -105,6 +129,7 @@ for d in "$BUILD"/plasma/plasmoids/*/; do
 done
 SOURCES+=("$BUILD/fonts/plasma-xp-overlay"); TARGETS+=("$DATA/fonts/plasma-xp-overlay")
 SOURCES+=("$BUILD/aurorae/themes/LunaBlue");  TARGETS+=("$DATA/aurorae/themes/LunaBlue")
+SOURCES+=("$BUILD/kvantum/Luna");             TARGETS+=("$KVANTUM_DIR/Luna")
 
 # Konflikte: Ziel existiert, gehört aber nicht uns
 for target in "${TARGETS[@]}"; do
@@ -119,6 +144,8 @@ if [[ -f "$MANIFEST" ]]; then
 fi
 
 mkdir -p "$STATE"
+# Standardordner, nie im Manifest: uninstall.sh löscht nur in $DATA, ~/.icons und Kvantum/Luna
+mkdir -p "$CONFIG"
 tmp_manifest="$(mktemp "$STATE/install-manifest.XXXXXX")"
 trap 'rm -f "$tmp_manifest"' EXIT
 {
@@ -222,6 +249,18 @@ fi
 kwriteconfig6 --file kdeglobals --group WM --key activeFont "$title_family,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1" || failed=1
 if command -v dbus-send >/dev/null 2>&1; then
     dbus-send --session --type=signal /KWin org.kde.KWin.reloadConfig >/dev/null 2>&1 || true
+fi
+echo "Aktiviere Qt-Stil Kvantum mit Theme Luna …"
+if kvantum_present; then
+    # Nur der Schlüssel theme wird gesetzt; andere Einträge in kvantum.kvconfig bleiben.
+    # Die Datei ist in scripts/backup-files.txt und wurde eben gesichert.
+    kwriteconfig6 --file "$KVANTUM_DIR/kvantum.kvconfig" --group General --key theme "Luna" || failed=1
+    kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle "kvantum" || failed=1
+    echo "  Laufende Programme zeigen den neuen Stil erst nach ihrem Neustart."
+else
+    echo "  Hinweis: Kvantum ist nicht installiert – Qt-Stil bleibt unverändert."
+    echo "  Installieren (root, bitte selbst ausführen):  sudo pacman -S kvantum"
+    echo "  danach erneut:  $0 --apply --no-build"
 fi
 echo "Setze Hintergrundbild …"
 plasma-apply-wallpaperimage "$DATA/wallpapers/XP-Meadow" || failed=1

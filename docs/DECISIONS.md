@@ -2,6 +2,39 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Phase 4a – Qt-Programme mit Kvantum – 2026-12-24
+
+**Technik: Kvantum-Theme `Luna`** (`tools/make-kvantum.py` → `src/kvantum/Luna/Luna.kvconfig` und `Luna.svg`), installiert nach `~/.config/Kvantum/Luna/`. Der Nutzer hat Kvantum gewählt („Nur kvantum“) und installiert das Paket `kvantum` selbst (root, Arbeitsregel 2). Verworfen: ein eigener Qt-Stil in C++ (kompilieren, an Qt-Versionen gebunden, als Benutzer schwer zu installieren) und Breeze mit unseren Farben (Formen bleiben Breeze, nicht XP).
+
+**Format im Quelltext nachgelesen** (Kvantum 1.1.9, neuestes Tag: `doc/Theme-Config`, `doc/Theme-Making.pdf`, `style/Kvantum.cpp`, `style/rendering.cpp`, `style/themeconfig/`):
+- Rahmen heißen `NAME-ZUSTAND-top|…|bottomright`, Flächen `NAME-ZUSTAND`, Zeichen `NAME-RICHTUNG-ZUSTAND`. Zustände: `normal`, `focused` (= unter der Maus), `pressed`, `toggled`, `disabled`. Fehlt ein Zustand, nimmt Kvantum `normal`.
+- **Fehlt ein Element ganz, nimmt Kvantum die Grafik aus seinem eingebauten, dunklen Standard-Theme** (`renderElement`), und fehlende Sektionen erben dessen Werte. Darum legt `Luna.kvconfig` jede Sektion selbst fest, und `Luna.svg` enthält jedes Element, auf das sie verweist – auch absichtlich leere (z. B. Menüeinträge ohne Markierung). `tests/test-kvantum.py` leitet die angefragten Namen aus der Konfiguration ab und prüft sie.
+- Ausrichtung: Bildlaufleiste und Regler werden senkrecht gezeichnet, Kvantum dreht sie für waagerecht.
+- Schlüssel: nur solche, die `ThemeConfig.cpp` liest (der Test hat die Liste).
+- Die Palette setzt Kvantum aus `[GeneralColors]`; sie ist gleich dem Farbschema LunaBlue (Test).
+
+**Maße und Farben** (Status `abgeglichen`, Quelle XP.css 0.2.6, MIT – nur Zahlen):
+- Schaltfläche: 1 px `#003C74`, Ecken r = 3, Verlauf `#FFFFFF` → `#ECEBE5` (86 %) → `#D8D0C4`. Unter der Maus der orange Innenschein, gedrückt der dunklere Verlauf, Standard-Schaltfläche und Tastaturfokus der blaue Innenschein.
+- Kontrollkästchen/Optionsfeld 13 px, Rand `#1D5281`, Fläche diagonal `#DCDCD7` → weiß, unter der Maus orange Ringe, Häkchen und Punkt grün.
+- Eingabefeld und Auswahlliste: 1 px `#7F9DB9`. Bildlaufleiste 17 px: hellblaue Pfeilknöpfe und Schieber (`#C8D6FB`) mit Griffrillen.
+- Reiter: Rand `#919B9C`/`#91A7B4`, gewählt und unter der Maus mit orangem Streifen oben. Gruppenfeld: Rand `#D0D0BF` (r = 4), Titel `#0046D5`.
+- Fortschritt: Rand `#686868` (r = 4), grüne 8-px-Blöcke mit 2 px Lücke. Regler: grauer Griff mit grünen Kanten und Spitze.
+- Farben der Pfeilknöpfe, des Regler-Griffs, des Häkchens und des Optionspunkts: **Mittelwerte aus Pixelbereichen der XP.css-Symbolbilder** abgelesen. Die Bilder selbst wurden nicht übernommen und nicht nachgezeichnet (Arbeitsregel 9); alle Formen sind eigene Vektorzeichnungen.
+
+**Geschätzt** (`ungeprueft`, kein Vorbild in XP.css): Menürand `#ACA899`, Spaltenköpfe (weiß nach `#EBEAE4`, unten drei Schattenzeilen), Werkzeugknöpfe (flach, erst unter der Maus ein Knopf), Plus/Minus-Kästchen im Baum, Schieber unter der Maus/gedrückt, Regler-Zustände.
+
+**Einstellungen:** keine Durchsichtigkeit, keine Schatten, keine Übergänge (XP hat keine); Bildlaufpfeile an; Reihenfolge der Dialogknöpfe `dialog_button_layout=4` („Windows“: OK, Abbrechen, Übernehmen).
+
+**Grenzen von Kvantum (Abweichungen von XP):**
+- Kontrollkästchen und Optionsfelder kennen keinen Zustand „gedrückt“; deaktivierte zeichnet Kvantum halb durchsichtig. XP hat dafür einen grauen Rand `#CAC8BB` auf Weiß; das sieht ähnlich, aber nicht gleich aus.
+- **Drehfeld-Knöpfe liegen nebeneinander statt übereinander.** Übereinander (`vertical_spin_indicators`) zeichnet Kvantum nur das Zeichen, keinen Knopf, und Zeichen sind immer quadratisch.
+- Pfeilknöpfe der Bildlaufleiste zeigt Kvantum am Anschlag als „abgeschaltet“ (blasser). XP lässt sie dort nach unserem Kenntnisstand normal (ungeprüft).
+- Symbole in Werkzeugleisten und Menüs kommen aus dem Icon-Thema (XP-artige Symbole folgen in Phase 6).
+
+**Aktivieren** (`install.sh --apply`): nur wenn das Kvantum-Modul für Qt 6 vorhanden ist (`styles/libkvantum.so` im Qt-Plugin-Ordner laut `qtpaths6`, sonst `/usr/lib/qt6/plugins`). Dann wird in `~/.config/Kvantum/kvantum.kvconfig` nur der Schlüssel `theme=Luna` gesetzt (andere Einträge bleiben; die Datei steht in `scripts/backup-files.txt`) und in `kdeglobals` `[KDE] widgetStyle=kvantum`. Ohne Kvantum: Hinweis mit dem Paketnamen, der Qt-Stil bleibt unverändert, `--apply` gilt trotzdem als erfolgreich. Qt-5-Programme bräuchten zusätzlich `kvantum-qt5`; das prüft das Skript nicht.
+
+**Vorschau:** Die Bilder in `tests/screenshots/phase4/` sind **mit echtem Kvantum 1.1.9 gezeichnet**, das dafür im Container aus dem Quelltext gebaut wurde (Qt 6.12.1 von conda-forge, ohne KDE-Frameworks), mit einer kleinen Qt-Testanwendung, Skalierung 1,2 und dem Wine-Tahoma-Nachbau 8 pt. Testanwendung und Kvantum-Build liegen nicht im Repo. Unterschiede zum echten System sind möglich (Plasma-Integration, Schrift-Hinting); deshalb bleibt die Abnahme in `xptest` nötig.
+
 ## Phase 3 – Fensterrahmen und Titelleisten – 2026-12-22
 
 **Technik: Aurorae-SVG-Theme `LunaBlue`** (`tools/make-aurorae.py` → `src/aurorae/LunaBlue/`), installiert nach `~/.local/share/aurorae/themes/LunaBlue/`. Alternative wäre eine eigene KDecoration3-Bibliothek in C++ gewesen: kompilieren, an jede KWin-Version gebunden, als Benutzer schwer zu installieren. Aurorae kann alles, was XP braucht, bis auf den Textschatten (siehe unten).

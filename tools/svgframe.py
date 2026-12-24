@@ -199,7 +199,7 @@ class SvgDoc:
 
     # --- Rahmen ------------------------------------------------------------------
     def frame(self, prefix, w, h, borders, radii, layers, margins=None, pieces=None,
-              origin=None, gradient_factory=None, pad=(0, 0, 0, 0)):
+              origin=None, gradient_factory=None, pad=(0, 0, 0, 0), center_id=None):
         """Schneidet einen Rahmen in die neun KSvg-Teile.
 
         borders: (oben, rechts, unten, links) – Größe der Rand-/Eckteile
@@ -208,6 +208,7 @@ class SvgDoc:
         pad: (oben, rechts, unten, links) – durchsichtiger Abstand zwischen Teilgrenze und Form.
              Nötig, wo Plasma den Rahmen auf die volle Fläche legt (Fensterliste füllt die
              ganze Leistenhöhe), der Knopf aber Luft haben soll. Muss in borders enthalten sein.
+        center_id: eigener Name für das Mittelstück (Kvantum: „name-zustand“ statt „…-center“)
         """
         x0, y0 = origin if origin else self.place(w, h)
         if gradient_factory:
@@ -230,7 +231,8 @@ class SvgDoc:
                     continue
                 if pw <= 0 or ph <= 0:
                     continue
-                self._add_id(pre + name)
+                ident = center_id if (name == "center" and center_id) else pre + name
+                self._add_id(ident)
                 shapes = [
                     f'<rect x="{_fmt(px)}" y="{_fmt(py)}" width="{_fmt(pw)}" height="{_fmt(ph)}" '
                     f'fill="#000000" fill-opacity="0"/>'
@@ -241,7 +243,7 @@ class SvgDoc:
                         continue
                     op = f' fill-opacity="{_fmt(layer.opacity)}"' if layer.opacity != 1 else ""
                     shapes.append(f'<path d="{d}" fill="{layer.paint}"{op}/>')
-                self.body.append(f'<g id="{pre}{name}">' + "".join(shapes) + "</g>")
+                self.body.append(f'<g id="{ident}">' + "".join(shapes) + "</g>")
         if margins:
             for side, m in zip(("top", "right", "bottom", "left"), margins):
                 vertical = side in ("top", "bottom")

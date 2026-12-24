@@ -4,7 +4,7 @@ Jede übernommene Datei oder jeder abgeleitete Code wird hier eingetragen, **bev
 
 | Was | Quelle | Lizenz | Wo im Repo | geprüft am |
 |---|---|---|---|---|
-| Farbwerte, Verlaufsstopps und Maße als Referenz (nur Zahlen, keine Dateien übernommen; die Knopfbilder `themes/XP/icon/*.svg` nur ausgemessen, nicht nachgezeichnet) | XP.css 0.2.6 von Adam Hammad und Jordan Scales (npm `xp.css`, github.com/botoxparty/XP.css), `themes/XP/` | MIT | `tokens/luna.json` (Status `abgeglichen`) | 2026-12-21, Knöpfe/Rahmen 2026-12-22 |
+| Farbwerte, Verlaufsstopps und Maße als Referenz (nur Zahlen, keine Dateien übernommen; die Knopfbilder `themes/XP/icon/*.svg` nur ausgemessen, nicht nachgezeichnet) | XP.css 0.2.6 von Adam Hammad und Jordan Scales (npm `xp.css`, github.com/botoxparty/XP.css), `themes/XP/` | MIT | `tokens/luna.json` (Status `abgeglichen`) | 2026-12-21, Knöpfe/Rahmen 2026-12-22, Bedienelemente 2026-12-24 |
 | Lizenztexte GPL-2.0-or-later, CC-BY-SA-4.0 | SPDX License List Data (github.com/spdx/license-list-data) | jeweilige Lizenztexte | `LICENSES/` | 2026-12-21 |
 | Leiste `org.xpoverlay.panel` (Abzweig, Änderungen mit `XP-Overlay:` markiert) | plasma-desktop v6.8.4, `containments/panel/` – Marco Martin, Niccolò Venerandi, ivan tkachenko u. a. (KDE) | GPL-2.0-or-later; `LayoutManager.js` LGPL-2.0-or-later (laut Dateiköpfen) | `src/plasmoids/org.xpoverlay.panel/` | 2026-12-22 |
 | Startmenü `org.xpoverlay.startmenu` (Abzweig von Kicker; eigener Start-Knopf in `CompactRepresentation.qml`) | plasma-desktop v6.8.4, `applets/kicker/` – Eike Hein, Aurélien Gâteau, ivan tkachenko u. a. (KDE) | GPL-2.0-or-later (laut Dateiköpfen) | `src/plasmoids/org.xpoverlay.startmenu/` | 2026-12-22 |
@@ -24,6 +24,7 @@ Jede übernommene Datei oder jeder abgeleitete Code wird hier eingetragen, **bev
 | Plasma-Stil „Luna Blau“ (eigene Zeichnungen, inkl. Start-Knopf mit eigenem Zeichen und Systemabschnitt) | `tools/make-plasma-style.py`, `src/plasma-style/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
 | Taskleisten-Layout | `src/layout/xp-panel.js`, `scripts/apply-layout.sh` | GPL-2.0-or-later |
 | Fensterdekoration „Luna Blau“ (eigene Zeichnungen: Rahmen, Titelleiste, vier Knöpfe) | `tools/make-aurorae.py`, `src/aurorae/LunaBlue/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
+| Kvantum-Theme „Luna“ (eigene Zeichnungen aller Qt-Bedienelemente) | `tools/make-kvantum.py`, `src/kvantum/Luna/` | CC-BY-SA-4.0 (Grafik und Konfiguration), Generator GPL-2.0-or-later |
 
 Element-Namen und Verhalten des Plasma-Stils und der Skript-API wurden im Quelltext von KDE Plasma 6.8.4 nachgelesen (libplasma, ksvg, plasma-desktop, plasma-workspace, kdeplasma-addons; GPL/LGPL). Außer den beiden oben genannten Abzweigen wurden daraus nur Namen und Regeln übernommen, kein Code und keine Grafik.
 
@@ -43,3 +44,5 @@ Nicht mitgeliefert, nur zur Laufzeit geerbt: fehlende Mauszeiger kommen aus dem 
 ## Bewusst ausgeschlossen
 
 Alle Dateien aus Windows XP oder einer anderen Windows-Installation sowie Kopien davon aus dem Internet (Icons, Cursor, Sounds, Schriften, Bliss-Hintergrund, Start-Button-Grafik).
+
+Sektionen, Schlüssel und Element-Namen des Kvantum-Themes wurden in Dokumentation und Quelltext von Kvantum 1.1.9 (Pedram Pourang, GPL-3.0-or-later, github.com/tsujan/Kvantum) nachgelesen; übernommen wurden nur Namen und Regeln, kein Code und keine Grafik. Kvantum selbst wird nicht mitgeliefert (Paket `kvantum`).

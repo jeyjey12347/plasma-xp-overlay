@@ -16,10 +16,11 @@ Nie zuerst im echten Profil. Erst im zweiten Benutzerkonto oder in einer VM, dan
 | Eigene Widgets | `python3 tests/test-plasmoids.py` | XP-Taskleiste und XP-Startmenü: Paketaufbau, Lizenzköpfe der KDE-Abzweige, `qmldir` mit Singleton, Texte aus Kickers Übersetzungskatalog, angeforderte SVG-Elemente vorhanden; mit `qmllint` (`QMLLINT=…`, z. B. `pyside6-qmllint`) zusätzlich QML-Syntax |
 | Taskleisten-Layout | `./tests/test-layout.sh` | Plasma-Skript mit nachgebauter Skript-API (braucht `node`): Reihenfolge, 30 px, deckend, Schnellstart-Pfade, belegter Rand, `--replace`; `apply-layout.sh` mit `qdbus6`-Platzhalter: Probelauf ändert nichts, Sicherung vorher |
 | Fensterdekoration | `python3 tests/test-aurorae.py` | aktuell gegenüber den Tokens, `metadata.desktop`, nur Schlüssel, die Aurorae 6.8.4 liest, Titelhöhe/Rahmen/Knöpfe = Tokens, alle Rahmen- und Knopf-Elemente, keine 1-px-Streifen in gestreckten Teilen, unterer Teil hält 4 px aus, Kontrast des Titels; mit PySide6 zusätzlich Qt-SVG-Prüfung und Pixelprüfung der Knöpfe (weißer Rand, weißes Zeichen, Zustände verschieden, Schließen rot) |
+| Qt-Stil (Kvantum) | `python3 tests/test-kvantum.py` | aktuell gegenüber den Tokens, nur Sektionen und Schlüssel, die Kvantum 1.1.9 liest, jede Sektion selbst festgelegt, jedes angefragte Element vorhanden (sonst nimmt Kvantum die dunkle Standardgrafik), Palette = Farbschema LunaBlue, Kontraste; mit PySide6 zusätzlich Qt-SVG-Prüfung und Pixelprüfung (Knopfrand, oranger Hover, grünes Häkchen, Bildlaufknopf, Reiter, Menü, Tooltip) |
 | Vorschau Fensterdekoration | `python3 tools/preview-aurorae.py [--title-font-file …]` | zeichnet aktives und inaktives Fenster, alle Knopf-Zustände und ein maximiertes Fenster nach den Regeln von Aurorae v2 und KSvg (gezeichnete Vorschau, kein KWin-Screenshot) |
 | Vorschau Plasma-Style | `python3 tools/preview-plasma-style.py` | zeichnet Taskleiste, Popup, Tooltips und alle vier Ränder nach KSvg-Regeln mit Qt (PySide6) – gezeichnete Vorschau, kein Plasma-Screenshot |
 | Qt-SVG | `python3 tools/qt-svg-check.py <ordner>` | rendert SVGs mit Qt (wie Plasma/KWin) und meldet Warnungen |
-| Installieren/Entfernen | `./tests/test-install.sh` | Manifest, Upgrade, Aktivieren (mit Platzhaltern statt Plasma-Befehlen; der Zeiger-Platzhalter sucht wie Plasma 6.8.4), Upgrade vom alten Zeiger-Ort, fremde Dateien bleiben, `--restore` |
+| Installieren/Entfernen | `./tests/test-install.sh` | Manifest, Upgrade, Aktivieren (mit Platzhaltern statt Plasma-Befehlen; der Zeiger-Platzhalter sucht wie Plasma 6.8.4), Upgrade vom alten Zeiger-Ort, Kvantum-Theme und Qt-Stil (mit und ohne installiertes Kvantum), fremde Dateien bleiben, `--restore` |
 | Sichern/Zurückspielen | `./tests/test-backup-restore.sh` | Sicherung, Probelauf, Zurückspielen, Entfernen neu angelegter Dateien, Symlinks, `pre-restore`, Rückgängigmachen, abgelehnte Pfade mit `..` – alles in einem temporären Home, das echte Home bleibt unberührt |
 
 Alle laufen ohne Plasma. Der Backup-Test hält plasmashell nie an (`--no-restart`).
@@ -93,6 +94,21 @@ Gezeichnete Vorschau dazu: `tests/screenshots/phase2b/`.
 5. Zurück: `./scripts/restore-config.sh <Sicherung>` (Name steht in der Ausgabe von Schritt 2).
 
 Gezeichnete Vorschau dazu: `tests/screenshots/phase3/` (Titel dort in Fira Sans Fett aus dem npm-Paket `@fontsource/fira-sans`, OFL – nur zum Zeichnen, nicht im Repo).
+
+## Phase 4a – Abnahme im Testbenutzer `xptest` (Qt-Programme, Kvantum)
+
+1. Kvantum installieren (root, selbst ausführen): `sudo pacman -S kvantum`
+2. `git pull`, dann `./tests/test-install.sh` → „0 fehlgeschlagen“.
+3. `./scripts/install.sh --apply` – setzt zusätzlich Kvantum-Theme „Luna“ und den Qt-Stil „kvantum“. Ohne Kvantum erscheint nur ein Hinweis.
+4. Offene Programme schließen und neu starten (der Qt-Stil wirkt nur beim Programmstart). Prüfen (Skalierung 120 %):
+   - Dolphin, Kate, Systemeinstellungen, `kvantumpreview` (aus dem Paket kvantum; zeigt alle Bedienelemente): beige Flächen, Schaltflächen mit dunkelblauem Rand und hellem Verlauf, unter der Maus orange, Standard-Schaltfläche mit blauem Schein.
+   - Kontrollkästchen mit grünem Häkchen, Optionsfelder mit grünem Punkt; Eingabefelder mit blaugrauem Rand; Auswahllisten mit hellblauem Pfeilknopf.
+   - Bildlaufleisten 17 px, hellblau, mit Pfeilknöpfen; Reiter mit orangem Streifen am gewählten; Menüs weiß mit blauer Markierung; Tooltips hellgelb.
+   - Systemeinstellungen → Farben und Designs → Anwendungs-Design zeigt „kvantum“; `kvantummanager` zeigt „Luna“ als aktives Theme.
+5. Screenshots: `spectacle -a -b -n -o tests/screenshots/phase4/plasma-dolphin.png` (aktives Fenster), dazu eines von `kvantumpreview`.
+6. Zurück: `./scripts/restore-config.sh <Sicherung>` (Name steht in der Ausgabe von Schritt 3).
+
+Vorschau dazu: `tests/screenshots/phase4/` – mit echtem Kvantum 1.1.9 gezeichnet (siehe `docs/DECISIONS.md`, Phase 4a), aber nicht in einer Plasma-Sitzung.
 
 ## Testmatrix (ab Phase 1)
 
