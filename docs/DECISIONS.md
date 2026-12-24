@@ -5,7 +5,8 @@ Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 ## Abschluss ohne Versions-Tag – 2026-12-24
 
 - **Stand:** alle Phasen und alle drei Farben sind vom Nutzer anhand der Vorschaubilder freigegeben.
-- **Offen: Prüfung am Zielrechner.** Ein Bildschirmfoto vom 2026-12-24 zeigt dort noch den Stand von Phase 2 (Farben, Hintergrund, Leistenfarbe; Fensterrahmen, Symbole und Startknopf noch von Breeze). Die späteren Phasen sind in der echten Sitzung also nicht belegt. Das Upgrade von diesem Stand (`29725d8`) auf den aktuellen wurde hier mit nachgebildeten Plasma-Befehlen durchgespielt und lief ohne Fehler.
+- **Prüfung am Zielrechner:** Ein Bildschirmfoto vom 2026-12-24 zeigte dort noch den Stand von Phase 2, die früheren Freigaben bezogen sich also auf Vorschaubilder. Nach der Anleitung zum Upgrade auf den aktuellen Stand meldete der Nutzer für Blau: „Sieht aus wie XP“ (ohne neues Bildschirmfoto).
+- **Am Zielrechner noch nicht belegt:** Firefox-Stil, Anmeldebildschirm sowie Olivgrün und Silber.
 - **Kein Tag `v1.0`:** Das Hochladen klappte nicht, der Nutzer hat entschieden, es ohne Version zu lassen.
 - **Paketversion** bleibt deshalb bei `0.9.r<Commits>.g<Commit>`. Gibt es später ein Tag `v…`, nimmt `packaging/PKGBUILD` von selbst dieses (z. B. `1.0.r0.g…`).
 
