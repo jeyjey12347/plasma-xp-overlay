@@ -6,7 +6,8 @@ Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
 - **Stand:** alle Phasen und alle drei Farben sind vom Nutzer anhand der Vorschaubilder freigegeben.
 - **Prüfung am Zielrechner:** Ein Bildschirmfoto vom 2026-12-24 zeigte dort noch den Stand von Phase 2, die früheren Freigaben bezogen sich also auf Vorschaubilder. Nach der Anleitung zum Upgrade auf den aktuellen Stand meldete der Nutzer für Blau: „Sieht aus wie XP“ (ohne neues Bildschirmfoto).
-- **Am Zielrechner noch nicht belegt:** Firefox-Stil, Anmeldebildschirm sowie Olivgrün und Silber.
+- **Firefox-Stil und Anmeldebildschirm am Zielrechner:** vom Nutzer bestätigt („Beides klappt“).
+- **Am Zielrechner noch nicht belegt:** Olivgrün und Silber.
 - **Kein Tag `v1.0`:** Das Hochladen klappte nicht, der Nutzer hat entschieden, es ohne Version zu lassen.
 - **Paketversion** bleibt deshalb bei `0.9.r<Commits>.g<Commit>`. Gibt es später ein Tag `v…`, nimmt `packaging/PKGBUILD` von selbst dieses (z. B. `1.0.r0.g…`).
 
