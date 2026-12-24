@@ -117,7 +117,7 @@ ItemAbstractDelegate {
             Layout.preferredHeight: 7
             visible: root.hasChildren && !root.isSeparator
             mirror: !root.dialogDefaultRight
-            source: root.iconAndLabelsShouldlookSelected ? "../images/arrow-selected.svg" : "../images/arrow.svg"
+            source: root.iconAndLabelsShouldlookSelected && Qt.colorEqual(XpTheme.highlightText, "#FFFFFF") ? "../images/arrow-selected.svg" : "../images/arrow.svg"
             sourceSize: Qt.size(16, 28)
         }
 

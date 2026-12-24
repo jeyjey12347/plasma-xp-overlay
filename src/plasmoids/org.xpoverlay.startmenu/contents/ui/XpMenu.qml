@@ -293,9 +293,9 @@ FocusScope {
             Rectangle {
                 anchors.fill: parent
                 radius: 4
-                color: "#C9D6EE"
+                color: XpTheme.pictureBackground
                 border.width: 1
-                border.color: "#5B7FC4"
+                border.color: XpTheme.pictureBorder
             }
             Image {
                 id: face

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Zeichnet eine Vorschau des Firefox-Stils: ein nachgebautes Browserfenster (gleiche Element-Namen
-// wie in Firefox), dargestellt von Chromium mit der echten src/firefox/luna.css.
+// wie in Firefox), dargestellt von Chromium mit der echten src/firefox/luna*.css.
 // KEIN Firefox-Screenshot; Abstände und Größen gibt im echten Browser Firefox vor.
-// Aufruf:  node tools/preview-firefox.js [AUSGABE.png]      (braucht playwright)
+// Aufruf:  node tools/preview-firefox.js [AUSGABE.png] [blue|olive|silver]      (braucht playwright)
 const path = require("path");
 const fs = require("fs");
 const { pathToFileURL } = require("url");
@@ -10,8 +10,9 @@ const { chromium } = require("playwright");
 
 const root = path.resolve(__dirname, "..");
 const out = path.resolve(process.argv[2] || path.join(root, "tests/screenshots/phase4b/firefox-blue.png"));
+const variant = process.argv[3] || "blue";
 const url = p => pathToFileURL(path.join(root, p)).href;
-const css = url("src/firefox/luna.css");
+const css = url(`src/firefox/luna${variant === "blue" ? "" : "-" + variant}.css`);
 const button = (id, attrs = "") => `<toolbarbutton id="${id}" ${attrs}><img class="toolbarbutton-icon"></toolbarbutton>`;
 const tab = (label, attrs = "") => `<tab class="tabbrowser-tab" ${attrs}><div class="tab-background"></div>
   <div class="tab-content"><span class="tab-label">${label}</span><span class="tab-close-button">×</span></div></tab>`;

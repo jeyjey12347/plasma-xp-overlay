@@ -25,13 +25,13 @@ Schlüssel, die mit `_` beginnen, sind Kommentare.
 
 ## Varianten
 
-Die Abschnitte oben beschreiben die **blaue** Variante. Unter `variants` stehen Blau (leer), Olivgrün und Silber. Jede Variante hat ein `label` und darf `colors`, `gradients`, `metrics` und `fonts` enthalten – aber nur Tokens, die es in der Basis gibt. Ein Generator setzt später Basis + Abweichungen zusammen:
+Die Abschnitte oben beschreiben die **blaue** Variante. Unter `variants` stehen Blau (leer), Olivgrün und Silber. Jede Variante hat ein `label` und darf `colors`, `gradients`, `metrics` und `fonts` enthalten – aber nur Tokens, die es in der Basis gibt. Alle Generatoren setzen Basis + Abweichungen zusammen:
 
 ```
 Werte(olive) = Basis, überschrieben mit variants.olive
 ```
 
-Der grüne Start-Button ist in allen Varianten gleich und wird deshalb nie überschrieben.
+Der grüne Start-Button ist in allen Varianten gleich und wird deshalb nie überschrieben. `status` und `quelle` sagen bei jedem Wert, ob er aus einer frei lizenzierten Vorlage stammt (`abgeglichen`) oder geschätzt ist (`ungeprueft`). Das Maß `titlebutton.gradient` wählt die Richtung des Knopfglanzes: 1 = schräg, 2 = senkrecht (Silber).
 
 ## Prüfen
 

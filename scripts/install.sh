@@ -12,21 +12,21 @@
 #   ~/.local/share/wallpapers/XP-Meadow/
 #   ~/.icons/luna-cursors/
 #   ~/.local/share/icons/luna-icons/   (Symbole; alles Fehlende kommt aus Breeze)
-#   ~/.local/share/plasma/desktoptheme/luna-blue/   (Plasma-Style: Taskleiste, Popups)
+#   ~/.local/share/plasma/desktoptheme/luna-{blue,olive,silver}/   (Plasma-Style: Taskleiste, Popups)
 #   ~/.local/share/plasma/plasmoids/org.xpoverlay.panel/      (XP-Taskleiste)
 #   ~/.local/share/plasma/plasmoids/org.xpoverlay.startmenu/  (XP-Startmenü mit Start-Knopf)
 #     – beide wirken erst, wenn scripts/apply-layout.sh die Taskleiste damit anlegt.
 #   ~/.local/share/fonts/plasma-xp-overlay/   (Tahoma-Nachbau aus Wine; mit --apply wird
 #     Tahoma 8 pt die Plasma-Schrift wie in XP)
-#   ~/.local/share/aurorae/themes/LunaBlue/   (Fensterdekoration; mit --apply aktiv, Knöpfe
+#   ~/.local/share/aurorae/themes/Luna{Blue,Olive,Silver}/   (Fensterdekoration; mit --apply aktiv, Knöpfe
 #     wie XP: links Programmsymbol, rechts Minimieren, Maximieren, Schließen)
-#   ~/.config/Kvantum/Luna/   (Qt-Bedienelemente; mit --apply aktiv, wenn das Paket kvantum
+#   ~/.config/Kvantum/Luna{,Olive,Silver}/   (Qt-Bedienelemente; mit --apply aktiv, wenn das Paket kvantum
 #     installiert ist – sonst nur ein Hinweis, der Qt-Stil bleibt dann unverändert)
-#   ~/.local/share/themes/Luna/   (GTK-3- und GTK-4-Programme; mit --apply aktiv, dazu feste
+#   ~/.local/share/themes/Luna{,Olive,Silver}/   (GTK-3- und GTK-4-Programme; mit --apply aktiv, dazu feste
 #     statt eingeblendeter Bildlaufleisten; libadwaita-Programme behalten ihr eigenes Aussehen)
-#   ~/.local/share/kwin/tabbox/luna-switcher/   (Alt-Tab wie XP)
+#   ~/.local/share/kwin/tabbox/luna-switcher{,-olive,-silver}/   (Alt-Tab wie XP)
 #   ~/.local/share/sounds/luna-sounds/   (eigene Klänge; mit --apply auch beim An- und Abmelden)
-#   ~/.local/share/plasma/look-and-feel/org.xpoverlay.luna/   (globales Design mit
+#   ~/.local/share/plasma/look-and-feel/org.xpoverlay.luna{,-olive,-silver}/   (globales Design mit
 #     Willkommen-Bildschirm nach dem Anmelden)
 #
 # Die Mauszeiger liegen bewusst in ~/.icons und nicht in ~/.local/share/icons:
@@ -101,9 +101,10 @@ while [[ $# -gt 0 ]]; do
 done
 
 case "$variant" in
-    blue) scheme="LunaBlue" ;;
-    olive) scheme="LunaOlive" ;;
-    silver) scheme="LunaSilver" ;;
+    # Farbschema/Fensterdekoration, Bedienelemente (Kvantum und GTK), Zusatz für Alt-Tab und globales Design
+    blue)   scheme="LunaBlue";   widgets="Luna";       suffix="";        label="Blau" ;;
+    olive)  scheme="LunaOlive";  widgets="LunaOlive";  suffix="-olive";  label="Olivgrün" ;;
+    silver) scheme="LunaSilver"; widgets="LunaSilver"; suffix="-silver"; label="Silber" ;;
     *) die "Unbekannte Variante: $variant (erlaubt: blue, olive, silver)" ;;
 esac
 
@@ -118,10 +119,10 @@ rel() { printf '%s' "${1#"$HOME"/}"; }
 if [[ $build -eq 1 ]]; then
     "$ROOT/tools/build.sh"
 fi
-for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors icons/luna-icons plasma/desktoptheme/luna-blue \
-            plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu \
-            fonts/plasma-xp-overlay aurorae/themes/LunaBlue kvantum/Luna themes/Luna \
-            kwin/tabbox/luna-switcher sounds/luna-sounds plasma/look-and-feel/org.xpoverlay.luna; do
+for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors icons/luna-icons \
+            plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu fonts/plasma-xp-overlay sounds/luna-sounds \
+            plasma/desktoptheme/luna-{blue,olive,silver} aurorae/themes/Luna{Blue,Olive,Silver} {kvantum,themes}/Luna{,Olive,Silver} \
+            kwin/tabbox/luna-switcher{,-olive,-silver} plasma/look-and-feel/org.xpoverlay.luna{,-olive,-silver}; do
     [[ -e "$BUILD/$part" ]] || die "Build fehlt: build/$part – ohne --no-build aufrufen."
 done
 
@@ -150,13 +151,18 @@ for d in "$BUILD"/plasma/plasmoids/*/; do
     SOURCES+=("$d"); TARGETS+=("$DATA/plasma/plasmoids/$(basename "$d")")
 done
 SOURCES+=("$BUILD/fonts/plasma-xp-overlay"); TARGETS+=("$DATA/fonts/plasma-xp-overlay")
-SOURCES+=("$BUILD/aurorae/themes/LunaBlue");  TARGETS+=("$DATA/aurorae/themes/LunaBlue")
-SOURCES+=("$BUILD/kvantum/Luna");             TARGETS+=("$KVANTUM_DIR/Luna")
-SOURCES+=("$BUILD/themes/Luna");              TARGETS+=("$DATA/themes/Luna")
-
-SOURCES+=("$BUILD/kwin/tabbox/luna-switcher"); TARGETS+=("$DATA/kwin/tabbox/luna-switcher")
+for name in LunaBlue LunaOlive LunaSilver; do
+    SOURCES+=("$BUILD/aurorae/themes/$name"); TARGETS+=("$DATA/aurorae/themes/$name")
+done
+for name in Luna LunaOlive LunaSilver; do
+    SOURCES+=("$BUILD/kvantum/$name"); TARGETS+=("$KVANTUM_DIR/$name")
+    SOURCES+=("$BUILD/themes/$name");  TARGETS+=("$DATA/themes/$name")
+done
+for name in "" -olive -silver; do
+    SOURCES+=("$BUILD/kwin/tabbox/luna-switcher$name"); TARGETS+=("$DATA/kwin/tabbox/luna-switcher$name")
+    SOURCES+=("$BUILD/plasma/look-and-feel/org.xpoverlay.luna$name"); TARGETS+=("$DATA/plasma/look-and-feel/org.xpoverlay.luna$name")
+done
 SOURCES+=("$BUILD/sounds/luna-sounds");       TARGETS+=("$DATA/sounds/luna-sounds")
-SOURCES+=("$BUILD/plasma/look-and-feel/org.xpoverlay.luna"); TARGETS+=("$DATA/plasma/look-and-feel/org.xpoverlay.luna")
 
 # Konflikte: Ziel existiert, gehört aber nicht uns
 for target in "${TARGETS[@]}"; do
@@ -171,7 +177,7 @@ if [[ -f "$MANIFEST" ]]; then
 fi
 
 mkdir -p "$STATE"
-# Standardordner, nie im Manifest: uninstall.sh löscht nur in $DATA, ~/.icons und Kvantum/Luna
+# Standardordner, nie im Manifest: uninstall.sh löscht nur in $DATA, ~/.icons und Kvantum/Luna*
 mkdir -p "$CONFIG"
 tmp_manifest="$(mktemp "$STATE/install-manifest.XXXXXX")"
 trap 'rm -f "$tmp_manifest"' EXIT
@@ -239,10 +245,10 @@ echo "  Sicherung: $(basename "$backup")"
 failed=0
 # Globales Design zuerst: Plasma merkt sich „Luna (XP)“ als Grundlage und legt dessen Werte in
 # ~/.config/kdedefaults ab. Ohne --resetLayout bleibt die Taskleiste unberührt. Die Schritte
-# danach setzen jeden Teil einzeln (Variante, GTK, Hintergrundbild kennt das globale Design nicht).
+# danach setzen jeden Teil einzeln (GTK und Hintergrundbild kennt das globale Design nicht).
 if command -v plasma-apply-lookandfeel >/dev/null 2>&1; then
-    echo "Aktiviere globales Design org.xpoverlay.luna …"
-    plasma-apply-lookandfeel --apply org.xpoverlay.luna || failed=1
+    echo "Aktiviere globales Design org.xpoverlay.luna$suffix …"
+    plasma-apply-lookandfeel --apply "org.xpoverlay.luna$suffix" || failed=1
 else
     echo "Hinweis: plasma-apply-lookandfeel fehlt – die Teile werden nur einzeln aktiviert."
 fi
@@ -253,12 +259,8 @@ if [[ -n "${XCURSOR_PATH:-}" && ":$XCURSOR_PATH:" != *":$CURSOR_BASE:"* && ":$XC
     echo "  Hinweis: XCURSOR_PATH ist gesetzt und enthält $CURSOR_BASE nicht – der Zeiger wird dann evtl. nicht gefunden."
 fi
 plasma-apply-cursortheme luna-cursors || failed=1
-if [[ -d "$DATA/plasma/desktoptheme/luna-$variant" ]]; then
-    echo "Aktiviere Plasma-Style luna-$variant …"
-    plasma-apply-desktoptheme "luna-$variant" || failed=1
-else
-    echo "Plasma-Style für $variant gibt es noch nicht (bisher nur blue) – Plasma-Style bleibt unverändert."
-fi
+echo "Aktiviere Plasma-Style luna-$variant …"
+plasma-apply-desktoptheme "luna-$variant" || failed=1
 echo "Aktiviere Symbole luna-icons …"
 icons_set=0
 if changeicons="$(changeicons_path)" && "$changeicons" luna-icons >/dev/null 2>&1 \
@@ -281,11 +283,11 @@ for key in font menuFont toolBarFont; do
     kwriteconfig6 --file kdeglobals --group General --key "$key" "Tahoma,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" || failed=1
 done
 kwriteconfig6 --file kdeglobals --group General --key smallestReadableFont "Tahoma,7,-1,5,400,0,0,0,0,0,0,0,0,0,0,1" || failed=1
-echo "Aktiviere Fensterdekoration Luna Blau …"
+echo "Aktiviere Fensterdekoration Luna $label …"
 # Schlüssel wie die Systemeinstellungen (kcm_kwindecoration) sie schreiben; KWin 6.8.4 nimmt
 # SVG-Aurorae-Themes über die Bibliothek org.kde.kwin.aurorae.v2.
 kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library "org.kde.kwin.aurorae.v2" || failed=1
-kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__LunaBlue" || failed=1
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__$scheme" || failed=1
 kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnLeft "M" || failed=1
 kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight "IAX" || failed=1
 # Rahmengröße „Klein“: erlaubt 1–4 px, sonst hebt KWin die 3-px-Ränder auf 4 px an
@@ -299,15 +301,15 @@ if command -v fc-list >/dev/null 2>&1 && [[ -z "$(fc-list "Fira Sans:style=Bold"
     title_family="Tahoma"
 fi
 kwriteconfig6 --file kdeglobals --group WM --key activeFont "$title_family,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1" || failed=1
-echo "Aktiviere Fensterwechsler (Alt-Tab) luna-switcher …"
-kwriteconfig6 --file kwinrc --group TabBox --key LayoutName "luna-switcher" || failed=1
+echo "Aktiviere Fensterwechsler (Alt-Tab) luna-switcher$suffix …"
+kwriteconfig6 --file kwinrc --group TabBox --key LayoutName "luna-switcher$suffix" || failed=1
 # XP blendet die übrigen Fenster beim Umschalten nicht aus
 kwriteconfig6 --file kwinrc --group TabBox --key HighlightWindows "false" || failed=1
 if command -v dbus-send >/dev/null 2>&1; then
     dbus-send --session --type=signal /KWin org.kde.KWin.reloadConfig >/dev/null 2>&1 || true
 fi
 echo "Aktiviere Willkommen-Bildschirm …"
-kwriteconfig6 --file ksplashrc --group KSplash --key Theme "org.xpoverlay.luna" || failed=1
+kwriteconfig6 --file ksplashrc --group KSplash --key Theme "org.xpoverlay.luna$suffix" || failed=1
 kwriteconfig6 --file ksplashrc --group KSplash --key Engine "KSplashQML" || failed=1
 echo "Aktiviere Klänge luna-sounds …"
 # „Systemklänge an/aus“ (Sounds/Enable) bleibt, wie es ist
@@ -316,19 +318,19 @@ kwriteconfig6 --notify --file kdeglobals --group Sounds --key Theme "luna-sounds
 for event in startkde exitkde; do
     kwriteconfig6 --file plasma_workspace.notifyrc --group "Event/$event" --key Action "Sound" || failed=1
 done
-echo "Aktiviere Qt-Stil Kvantum mit Theme Luna …"
+echo "Aktiviere Qt-Stil Kvantum mit Theme $widgets …"
 if kvantum_present; then
     # Nur der Schlüssel theme wird gesetzt; andere Einträge in kvantum.kvconfig bleiben.
     # Die Datei ist in scripts/backup-files.txt und wurde eben gesichert.
-    kwriteconfig6 --file "$KVANTUM_DIR/kvantum.kvconfig" --group General --key theme "Luna" || failed=1
+    kwriteconfig6 --file "$KVANTUM_DIR/kvantum.kvconfig" --group General --key theme "$widgets" || failed=1
     kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle "kvantum" || failed=1
     echo "  Laufende Programme zeigen den neuen Stil erst nach ihrem Neustart."
 else
     echo "  Hinweis: Kvantum ist nicht installiert – Qt-Stil bleibt unverändert."
     echo "  Installieren (root, bitte selbst ausführen):  sudo pacman -S kvantum"
-    echo "  danach erneut:  $0 --apply --no-build"
+    echo "  danach erneut:  $0 --apply --no-build --variant $variant"
 fi
-echo "Aktiviere GTK-Theme Luna …"
+echo "Aktiviere GTK-Theme $widgets …"
 # Wie die Systemeinstellungen: Plasmas Dienst kde-gtk-config schreibt gsettings, xsettings,
 # settings.ini (GTK 3/4) und ~/.gtkrc-2.0. ~/.config/gtk-*/gtk.css und colors.css gehören
 # Plasma und bleiben unberührt.
@@ -336,13 +338,13 @@ have_gsettings=0
 # nur wenn das Schema da ist (Paket gsettings-desktop-schemas, kommt mit GTK)
 gsettings get org.gnome.desktop.interface overlay-scrolling >/dev/null 2>&1 && have_gsettings=1
 if ! { command -v dbus-send >/dev/null 2>&1 && dbus-send --session --print-reply --dest=org.kde.GtkConfig \
-        /GtkConfig org.kde.GtkConfig.setGtkTheme string:Luna >/dev/null 2>&1; }; then
+        /GtkConfig org.kde.GtkConfig.setGtkTheme "string:$widgets" >/dev/null 2>&1; }; then
     echo "  Hinweis: Dienst kde-gtk-config nicht erreichbar – schreibe die Einstellungen direkt."
     for v in 3.0 4.0; do
-        kwriteconfig6 --file "$CONFIG/gtk-$v/settings.ini" --group Settings --key gtk-theme-name "Luna" || failed=1
+        kwriteconfig6 --file "$CONFIG/gtk-$v/settings.ini" --group Settings --key gtk-theme-name "$widgets" || failed=1
         kwriteconfig6 --file "$CONFIG/gtk-$v/settings.ini" --group Settings --key gtk-icon-theme-name "luna-icons" || failed=1
     done
-    [[ $have_gsettings -eq 0 ]] || gsettings set org.gnome.desktop.interface gtk-theme "Luna" || failed=1
+    [[ $have_gsettings -eq 0 ]] || gsettings set org.gnome.desktop.interface gtk-theme "$widgets" || failed=1
     [[ $have_gsettings -eq 0 ]] || gsettings set org.gnome.desktop.interface icon-theme "luna-icons" || failed=1
 fi
 # XP hat feste Bildlaufleisten; GTK blendet sie sonst nur beim Darüberfahren ein
@@ -362,3 +364,4 @@ fi
 echo "Aktiviert. Der Mauszeiger wechselt in manchen Programmen erst nach dem Neustart des Programms bzw. nach Neuanmeldung."
 echo "Zurück zum vorherigen Zustand:  $SCRIPT_DIR/restore-config.sh $(basename "$backup")"
 echo "Die Taskleisten-Anordnung (Reihenfolge, Höhe) ändert separat:  $SCRIPT_DIR/apply-layout.sh"
+[[ ! -f "$STATE/firefox-manifest.json" ]] || echo "Firefox passend einfärben (Firefox vorher schließen):  $SCRIPT_DIR/firefox-theme.py --apply --variant $variant"

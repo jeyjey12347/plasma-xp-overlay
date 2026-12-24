@@ -4,6 +4,7 @@
   ./scripts/firefox-theme.py                    zeigt nur, was passieren würde (ändert nichts)
   ./scripts/firefox-theme.py --apply            einrichten (fragt vorher)
   ./scripts/firefox-theme.py --remove           alles zurücknehmen (fragt vorher)
+      --variant NAME     Farbe: blue, olive oder silver (sonst die bisherige, beim ersten Mal blue)
       --profile ORDNER   bestimmtes Profil (nötig, wenn mehrere in Frage kommen)
       --yes              ohne Rückfrage
 
@@ -73,10 +74,13 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def wanted_files():
-    files = {f"{FOLDER}/{p.name}": p.read_bytes() for p in sorted(SOURCE.iterdir()) if p.suffix in (".css", ".svg")}
-    if f"{FOLDER}/luna.css" not in files:
-        die("src/firefox/luna.css fehlt – bitte python3 tools/make-firefox.py ausführen.")
+def wanted_files(variant):
+    """Im Profil heißt der Stil immer luna.css, egal in welcher Farbe."""
+    style = SOURCE / ("luna.css" if variant == "blue" else f"luna-{variant}.css")
+    if not style.is_file():
+        die(f"{style} fehlt – bitte python3 tools/make-firefox.py ausführen.")
+    files = {f"{FOLDER}/luna.css": style.read_bytes()}
+    files.update({f"{FOLDER}/{p.name}": p.read_bytes() for p in sorted(SOURCE.glob("*.svg"))})
     files["chrome/userChrome.css"] = f"/* {MARK}: angelegt von scripts/firefox-theme.py */\n{IMPORT}\n".encode()
     files["user.js"] = (f"// {MARK}: angelegt von scripts/firefox-theme.py\n"
                         + "".join(f'user_pref("{k}", {v});\n' for k, v in PREFS.items())).encode()
@@ -171,7 +175,8 @@ def remove_files(profile, files):
 
 
 def apply(profile, manifest, args):
-    files = wanted_files()
+    variant = args.variant or (manifest or {}).get("variant", "blue")
+    files = wanted_files(variant)
     owned = manifest["files"] if manifest else {}
     manual = [n for n in files if (profile / n).is_file() and not (n in owned and digest(profile / n) == owned[n])
               and has_lines(profile, n)]
@@ -181,7 +186,7 @@ def apply(profile, manifest, args):
                ((profile / n).exists() and not (n in owned and digest(profile / n) == owned[n]))]
     if (profile / FOLDER).is_symlink():
         foreign.append(FOLDER)
-    print(f"Profil: {profile}")
+    print(f"Profil: {profile}\nFarbe: {variant}")
     if foreign:
         print("\nDiese Dateien gibt es schon oder sie wurden geändert; sie bleiben unberührt:")
         print("".join(f"  {n}\n" for n in foreign))
@@ -204,7 +209,7 @@ def apply(profile, manifest, args):
     before = manifest["prefs"] if manifest else read_prefs(profile)
     if manifest:
         remove_files(profile, owned)
-    data = {"profile": str(profile), "prefs": before, "manual": manual, "files": {n: hashlib.sha256(b).hexdigest() for n, b in files.items()}}
+    data = {"profile": str(profile), "variant": variant, "prefs": before, "manual": manual, "files": {n: hashlib.sha256(b).hexdigest() for n, b in files.items()}}
     # Liste zuerst: bricht etwas ab, kann --remove trotzdem aufräumen
     tmp = MANIFEST.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -243,6 +248,7 @@ def main():
     group = ap.add_mutually_exclusive_group()
     group.add_argument("--apply", action="store_true")
     group.add_argument("--remove", action="store_true")
+    ap.add_argument("--variant", choices=("blue", "olive", "silver"))
     ap.add_argument("--profile")
     ap.add_argument("--yes", action="store_true")
     args = ap.parse_args()

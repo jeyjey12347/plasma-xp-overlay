@@ -14,7 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts/firefox-theme.py"
-CSS = (ROOT / "src/firefox/luna.css").read_text(encoding="utf-8")
+STYLES = {v: (ROOT / f"src/firefox/{n}.css").read_text(encoding="utf-8") for v, n in (("blue", "luna"), ("olive", "luna-olive"), ("silver", "luna-silver"))}
+CSS = STYLES["blue"]
 passed = failed = 0
 
 
@@ -34,7 +35,13 @@ def css():
     print("1) Stil")
     r = subprocess.run([sys.executable, ROOT / "tools/make-firefox.py", "--check"], capture_output=True, text=True)
     check(r.returncode == 0, "aktuell gegenüber Tokens und Symbolen")
-    body = re.sub(r"/\*.*?\*/", "", CSS, flags=re.S)
+    for variant, text in STYLES.items():
+        print(f"   {variant}")
+        style(text, 2.7 if variant == "olive" else 4.5)      # Oliv: Markierung wie im XP-Original, siehe DECISIONS
+
+
+def style(text, low):
+    body = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
     check(body.count("{") == body.count("}") > 20, "Klammern vollständig")
     rules = re.findall(r"([^{}]+)\{([^{}]*)\}", body)
     selectors = [s.strip() for sel, _ in rules for s in re.split(r",\n", sel)]
@@ -51,7 +58,7 @@ def css():
         if back and text:
             a, b = sorted((luminance(back[1]), luminance(text[1])), reverse=True)
             pairs.append((a + 0.05) / (b + 0.05))
-    check(len(pairs) >= 5 and min(pairs) >= 4.5, f"Text lesbar (kleinster Kontrast {min(pairs):.1f}:1)")
+    check(len(pairs) >= 5 and min(pairs) >= low, f"Text lesbar (kleinster Kontrast {min(pairs):.1f}:1)")
 
 
 class Home:
@@ -107,6 +114,12 @@ def script(tmp):
     check(len(backups) == 1 and (backups[0] / "prefs.js").is_file() and backups[0].stat().st_mode & 0o77 == 0, "Sicherung, nur für den Nutzer lesbar")
     as_firefox(p)
     check(h.run("--apply", "--yes").returncode == 0, "erneut einrichten (Upgrade)")
+    style_file = p / "chrome/plasma-xp-overlay/luna.css"
+    check(h.run("--apply", "--yes", "--variant", "silver").returncode == 0 and style_file.read_text(encoding="utf-8") == STYLES["silver"], "auf Silber umstellen")
+    r = h.run("--apply", "--yes")
+    check("Farbe: silver" in r.stdout and style_file.read_text(encoding="utf-8") == STYLES["silver"], "ohne --variant bleibt die gewählte Farbe")
+    check(sorted(f.name for f in style_file.parent.glob("*.css")) == ["luna.css"], "nur ein Stil im Profil")
+    check(h.run("--variant", "pink").returncode != 0, "unbekannte Farbe abgelehnt")
     r = h.run("--remove", "--yes")
     left = {k: v for k, v in snapshot(p).items()}
     check(r.returncode == 0 and left == {k.split("abc.default-release/", 1)[1]: v for k, v in before.items() if "abc.default-release/" in k and not k.endswith("release/")},

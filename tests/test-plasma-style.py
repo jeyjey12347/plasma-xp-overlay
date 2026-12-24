@@ -19,9 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from luna_tokens import load_variant  # noqa: E402
+from luna_tokens import VARIANTS, load_variant  # noqa: E402
 
-VARIANTS = ("blue",)
 NS = "{http://www.w3.org/2000/svg}"
 PIECES = ("topleft", "top", "topright", "left", "center", "right", "bottomleft", "bottom", "bottomright")
 EDGE_PIECES = tuple(p for p in PIECES if p != "center")
@@ -133,17 +132,19 @@ def check_plain(rel, path):
             ok(len(sizes) == 1, f"{rel}: {group[0]}… gleich groß ({sizes})")
 
 
-def check_colors(path, t):
+def check_colors(path, t, variant):
     cp = configparser.ConfigParser(interpolation=None, strict=True)
     cp.optionxform = str
     cp.read(path, encoding="utf-8")
     for group in ("Window", "View", "Header", "Button", "Selection", "Complementary"):
         sec = cp[f"Colors:{group}"]
         bg, fg = kde_rgb(sec["BackgroundNormal"]), kde_rgb(sec["ForegroundNormal"])
-        ok(contrast(fg, bg) >= 4.5, f"colors [{group}] Text lesbar ({contrast(fg, bg):.1f})")
+        # Oliv: weiße Schrift auf #93A070 ist das XP-Original (2,8), siehe DECISIONS
+        marked = group == "Selection" and variant == "olive"
+        ok(contrast(fg, bg) >= (2.7 if marked else 4.5), f"colors [{group}] Text lesbar ({contrast(fg, bg):.1f})")
         for key in ("ForegroundLink", "ForegroundNegative", "ForegroundNeutral", "ForegroundPositive"):
             c = contrast(kde_rgb(sec[key]), bg)
-            ok(c >= 3, f"colors [{group}] {key} lesbar ({c:.1f})")
+            ok(c >= (2.7 if marked else 3), f"colors [{group}] {key} lesbar ({c:.1f})")
     tip = cp["Colors:Tooltip"]
     ok(contrast(kde_rgb(tip["ForegroundNormal"]), kde_rgb(tip["BackgroundNormal"])) >= 4.5, "colors [Tooltip] lesbar")
     ok(tip["BackgroundNormal"] == ",".join(str(c) for c in t.rgb("tooltip.background")), "Tooltip-Hintergrund = XP-Gelb")
@@ -153,9 +154,12 @@ def check_colors(path, t):
     for name, minimum in limits.items():
         worst = min(contrast(fg, hex_rgb(t.gradient_at(name, pos))) for pos in (0.3, 0.5, 0.7))
         ok(worst >= minimum, f"Task-Text auf {name} lesbar ({worst:.1f} ≥ {minimum})")
+    # Oliv: die Leiste ist in XP so hell, dass weiße Schrift nur mit Schatten ging; fast aller Text steht
+    # auf den dunkleren Task-Knöpfen (oben: 4,5) → für die Leiste selbst Grenze 3
+    bar = 3.0 if variant == "olive" else 4.5
     for pos in (0.3, 0.5, 0.8):
         c = contrast(fg, hex_rgb(t.gradient_at("taskbar.background", pos)))
-        ok(c >= 4.5, f"Uhr/Text auf Taskleiste bei {pos} lesbar ({c:.1f})")
+        ok(c >= bar, f"Uhr/Text auf Taskleiste bei {pos} lesbar ({c:.1f} ≥ {bar})")
         c = contrast(fg, hex_rgb(t.gradient_at("dialog.background", pos)))
         ok(c >= 4.5, f"Text in Popups bei {pos} lesbar ({c:.1f})")
         # Systemabschnitt: bewusst XP-hell (Wunsch „1:1“, siehe DECISIONS) → nur Mindestgrenze 3
@@ -202,7 +206,9 @@ def main():
             if path.exists():
                 check_plain(rel, path)
                 svgs.append(str(path))
-        check_colors(base / "colors", t)
+        marks = re.findall(r'id="hint-variant-(\w+)"', (base / "widgets/xp-startbutton.svg").read_text(encoding="utf-8"))
+        ok(marks == ([] if variant == "blue" else [variant]), f"{variant}: Marke fürs Startmenü ({marks})")
+        check_colors(base / "colors", t, variant)
         for svg in base.rglob("*.svg"):
             text = svg.read_text(encoding="utf-8")
             ok(not re.search(r"Microsoft|Windows|Tahoma|Trebuchet|Bliss", text),

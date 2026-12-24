@@ -20,8 +20,10 @@ import wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SWITCHER = ROOT / "src/kwin/tabbox/luna-switcher"
-LNF = ROOT / "src/look-and-feel/org.xpoverlay.luna"
+VARIANTS = {"blue": ("Blue", "", "Luna"), "olive": ("Olive", "-olive", "LunaOlive"), "silver": ("Silver", "-silver", "LunaSilver")}
+SUFFIX = VARIANTS[os.environ.get("XP_VARIANT", "blue")][1]      # XP_VARIANT nur für --preview
+SWITCHER = ROOT / f"src/kwin/tabbox/luna-switcher{SUFFIX}"
+LNF = ROOT / f"src/look-and-feel/org.xpoverlay.luna{SUFFIX}"
 sys.path.insert(0, str(ROOT / "tests"))
 passed = failed = 0
 
@@ -41,33 +43,48 @@ def packages():
     print("1) Pakete")
     r = subprocess.run([sys.executable, ROOT / "tools/make-lookandfeel.py", "--check"], capture_output=True, text=True)
     ok(r.returncode == 0, "aktuell gegenüber den Tokens: " + r.stdout)
-    for folder, kind in ((SWITCHER, "KWin/WindowSwitcher"), (LNF, "Plasma/LookAndFeel")):
+    for variant in VARIANTS:
+        package(variant)
+    splashes = {(ROOT / f"src/look-and-feel/org.xpoverlay.luna{v[1]}/contents/splash/Splash.qml").read_bytes() for v in VARIANTS.values()}
+    same(len(splashes), 1, "Willkommen-Bildschirm ist in allen Varianten derselbe (blau wie in XP)")
+
+
+def package(variant):
+    name, suffix, widgets = VARIANTS[variant]
+    switcher, lnf = ROOT / f"src/kwin/tabbox/luna-switcher{suffix}", ROOT / f"src/look-and-feel/org.xpoverlay.luna{suffix}"
+    for folder, kind in ((switcher, "KWin/WindowSwitcher"), (lnf, "Plasma/LookAndFeel")):
         meta = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
         same(meta["KPackageStructure"], kind, f"{folder.name}: Paketart")
         same(meta["KPlugin"]["Id"], folder.name, f"{folder.name}: Kennung gleich Ordnername")
         ok("@" not in json.dumps(meta), f"{folder.name}: keine E-Mail-Adresse")
     # Schreibweise wie in den KDE-Paketen: [Datei][Gruppe]
     values, group = {}, None
-    for line in (LNF / "contents/defaults").read_text(encoding="utf-8").splitlines():
+    for line in (lnf / "contents/defaults").read_text(encoding="utf-8").splitlines():
         if line.startswith("["):
             group = tuple(re.findall(r"\[([^]]+)\]", line))
         elif "=" in line and not line.startswith("#"):
             key, value = line.split("=", 1)
             values[(*group, key)] = value
+    # install.sh mit den Werten dieser Variante lesen, so wie die Shell sie einsetzt
     install = (ROOT / "scripts/install.sh").read_text(encoding="utf-8")
+    for var, value in (("$scheme", f"Luna{name}"), ("$suffix", suffix), ("$widgets", widgets), ("$variant", variant)):
+        install = install.replace(var, value)
+    line = re.search(rf'^ +{variant}\) +scheme="(\S+)"; +widgets="(\S+)"; +suffix="(\S*)";', install, flags=re.M)
+    same(line and line.groups(), (f"Luna{name}", widgets, suffix), f"{variant}: Namen in install.sh")
     # Die beiden Wege (globales Design und install.sh) müssen dasselbe einstellen
     renamed = {("kwinrc", "WindowSwitcher", "LayoutName"): ("kwinrc", "TabBox", "LayoutName")}
     for where, value in values.items():
         file, *rest = renamed.get(where, where)
         if file in ("Wallpaper", "kcminputrc", "plasmarc") or rest[-1] in ("ColorScheme", "activeFont", "font", "menuFont", "toolBarFont"):
-            ok(value.split(",")[0].replace("LunaBlue", "Luna").replace("luna-blue", "luna-") in install, f"install.sh kennt {value}")
+            ok(value.split(",")[0] in install, f"install.sh kennt {value}")
         else:
             ok(re.search(rf'--file {file} --group {re.escape(rest[0])} --key {rest[1]} "?{re.escape(value)}', install), f"install.sh setzt {file}/{'/'.join(rest)}={value}")
-    parts = {"luna-icons": "src/icons/luna-icons", "luna-blue": "src/plasma-style/luna-blue", "luna-cursors": "src/cursors/luna-cursors",
-             "luna-switcher": "src/kwin/tabbox/luna-switcher", "XP-Meadow": "src/wallpaper/XP-Meadow", "LunaBlue": "src/colors/LunaBlue.colors"}
-    for name, path in parts.items():
-        ok(name in values.values() and (ROOT / path).exists(), f"globales Design verweist auf vorhandenes {name}")
-    for f in (SWITCHER / "contents/ui/main.qml", LNF / "contents/splash/Splash.qml"):
+    parts = {"luna-icons": "src/icons/luna-icons", f"luna-{variant}": f"src/plasma-style/luna-{variant}", "luna-cursors": "src/cursors/luna-cursors",
+             f"luna-switcher{suffix}": f"src/kwin/tabbox/luna-switcher{suffix}", "XP-Meadow": "src/wallpaper/XP-Meadow", f"Luna{name}": f"src/colors/Luna{name}.colors",
+             f"__aurorae__svg__Luna{name}": f"src/aurorae/Luna{name}"}
+    for part, path in parts.items():
+        ok(part in values.values() and (ROOT / path).exists(), f"globales Design verweist auf vorhandenes {part}")
+    for f in (switcher / "contents/ui/main.qml", lnf / "contents/splash/Splash.qml"):
         text = f.read_text(encoding="utf-8")
         ok("http" not in text and "file:" not in text, f"{f.name}: lädt nichts nach")
 

@@ -22,11 +22,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from luna_tokens import ROOT, load_variant, mix  # noqa: E402
+from luna_tokens import ROOT, VARIANTS, load_variant, mix, sync  # noqa: E402
 from svgframe import Rect, Ring, SvgDoc, _fmt  # noqa: E402
 
-THEME = "LunaBlue"
-OUT = ROOT / "src" / "aurorae" / THEME
+OUT = ROOT / "src" / "aurorae"
+NAMES = {"blue": ("Blau", "Blue"), "olive": ("Olivgrün", "Olive Green"), "silver": ("Silber", "Silver")}
 LICENSE_NOTE = "SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-aurorae.py, nicht von Hand bearbeiten"
 WHITE = "#FFFFFF"
 
@@ -50,22 +50,18 @@ BUTTON = 21
 # „pad“ setzt sie fort): bei Skalierung > 1,2 wiederholt sich so nie der helle Anfang als Streifen.
 MAX_TILE_H = 30
 MAX_TILE_TOTAL = 60
-INACTIVE_AMOUNT = 0.73   # wie stark inaktive Fenster zur Grundfarbe window.inactive.base gemischt werden
-INACTIVE_BUTTON_AMOUNT = 0.55
+INACTIVE_BUTTON_AMOUNT = 0.55   # wie stark inaktive Knöpfe zur Grundfarbe window.inactive.base gemischt werden
 
 
 def palette(t, inactive):
-    base = t.color("window.inactive.base")
-
-    def c(v, amount=INACTIVE_AMOUNT):
-        return mix(v, base, amount) if inactive else v
-
+    """Rahmenlagen von außen (1) nach innen (3): l = oben/links, d = unten/rechts."""
+    if inactive:
+        return {f"{k}{n}": t.color(f"window.inactive.{side}.{n}") for k, side in (("l", "light"), ("d", "dark")) for n in (1, 2, 3)} | {
+            "right": t.color("window.inactive.edge.right"), "title": t.gradient("window.inactive.title")}
     return {
-        "l1": c(t.color("window.border")), "l2": c(t.color("window.frame.light.2")),
-        "l3": c(t.color("window.frame.light.3")),
-        "d1": c(t.color("window.frame.dark.1")), "d2": c(t.color("window.border.dark")),
-        "d3": c(t.color("window.frame.dark.3")),
-        "title": [(o, c(col)) for o, col in t.gradient("titlebar.active")],
+        "l1": t.color("window.border"), "l2": t.color("window.frame.light.2"), "l3": t.color("window.frame.light.3"),
+        "d1": t.color("window.frame.dark.1"), "d2": t.color("window.border.dark"), "d3": t.color("window.frame.dark.3"),
+        "right": t.color("titlebar.edge.right"), "title": t.gradient("titlebar.active"),
     }
 
 
@@ -92,7 +88,7 @@ def decoration(t):
             out += [
                 Rect(0, 0, None, TITLE_H, title),
                 Ring(0, 1, pal["l1"], sides="tlr"),          # Kante oben/links samt Rundungen
-                Rect(-1, 0, 1, TITLE_H, pal["d2"]),          # rechte Kante der Titelleiste
+                Rect(-1, 0, 1, TITLE_H, pal["right"]),          # rechte Kante der Titelleiste
                 Rect(-1, TITLE_H, 1, None, pal["d1"]),       # darunter wieder der Rahmen
                 Rect(0, -1, None, 1, pal["d1"]),             # unterste Zeile samt Ecke links dunkel
             ]
@@ -133,28 +129,29 @@ def _evenodd(outer, inner):
     return sq(*outer) + " " + sq(*inner)
 
 
-def _glyph(kind, x0, y0, body, op):
+def _glyph(kind, x0, y0, body, op, color):
     a = f' fill-opacity="{op}"' if op != 1 else ""
     sa = f' stroke-opacity="{op}"' if op != 1 else ""
     o = lambda x, y, w, h: (x0 + x, y0 + y, w, h)  # noqa: E731
     if kind == "minimize":
-        return f'<rect x="{_fmt(x0 + 5)}" y="{_fmt(y0 + 13)}" width="7" height="3" fill="{WHITE}"{a}/>'
+        return f'<rect x="{_fmt(x0 + 5)}" y="{_fmt(y0 + 13)}" width="7" height="3" fill="{color}"{a}/>'
     if kind == "maximize":
-        return f'<path fill-rule="evenodd" d="{_evenodd(o(5, 5, 11, 11), o(6, 8, 9, 7))}" fill="{WHITE}"{a}/>'
+        return f'<path fill-rule="evenodd" d="{_evenodd(o(5, 5, 11, 11), o(6, 8, 9, 7))}" fill="{color}"{a}/>'
     if kind == "restore":
-        return (f'<path fill-rule="evenodd" d="{_evenodd(o(8, 3, 9, 9), o(9, 5, 7, 6))}" fill="{WHITE}"{a}/>'
+        return (f'<path fill-rule="evenodd" d="{_evenodd(o(8, 3, 9, 9), o(9, 5, 7, 6))}" fill="{color}"{a}/>'
                 f'<rect x="{_fmt(x0 + 4)}" y="{_fmt(y0 + 8)}" width="9" height="9" fill="{body}"/>'
-                f'<path fill-rule="evenodd" d="{_evenodd(o(4, 8, 9, 9), o(5, 10, 7, 6))}" fill="{WHITE}"{a}/>')
+                f'<path fill-rule="evenodd" d="{_evenodd(o(4, 8, 9, 9), o(5, 10, 7, 6))}" fill="{color}"{a}/>')
     if kind == "close":
         return (f'<path d="M{_fmt(x0 + 5.5)},{_fmt(y0 + 5.5)} L{_fmt(x0 + 15.5)},{_fmt(y0 + 15.5)} '
                 f'M{_fmt(x0 + 15.5)},{_fmt(y0 + 5.5)} L{_fmt(x0 + 5.5)},{_fmt(y0 + 15.5)}" '
-                f'stroke="{WHITE}" stroke-width="2.4" fill="none"{sa}/>')
+                f'stroke="{color}" stroke-width="2.4" fill="none"{sa}/>')
     raise ValueError(kind)
 
 
 def button(t, kind):
     family = "closebutton" if kind == "close" else "titlebutton"
     base = t.color("window.inactive.base")
+    vertical = t.metric("titlebutton.gradient") == 2   # Silber: Glanz von oben, sonst schräg
     doc = SvgDoc()
     for prefix, state, inactive, disabled in STATES:
         def c(name):
@@ -163,13 +160,19 @@ def button(t, kind):
         x0, y0 = doc.place(BUTTON, BUTTON)
         ring = doc.linear_gradient([(0, c("ring.light")), (1, c("ring.dark"))],
                                    x1=x0 + 1, y1=y0 + 1, x2=x0 + 20, y2=y0 + 20)
+        end = 2 if vertical else 19
         body = doc.linear_gradient([(0, mix(c("tl"), WHITE, 0.15)), (0.18, c("tl")), (0.5, c("mid")), (1, c("br"))],
-                                   x1=x0 + 2, y1=y0 + 2, x2=x0 + 19, y2=y0 + 19)
+                                   x1=x0 + 2, y1=y0 + 2, x2=x0 + end, y2=y0 + 19)
         border_op = ' fill-opacity="0.75"' if inactive else ""
-        inner = (_rrect(x0, y0, BUTTON, BUTTON, 3, WHITE, border_op)
+        glyph, op = t.color(f"{family}.glyph"), 0.4 if disabled else 1
+        relief = ""
+        if glyph != WHITE:                                  # Silber: dunkles Zeichen mit weißer Kante unten rechts
+            relief = _glyph(kind, x0 + 1, y0 + 1, body, op, WHITE)
+            glyph = mix(glyph, base, INACTIVE_BUTTON_AMOUNT) if inactive else glyph
+        inner = (_rrect(x0, y0, BUTTON, BUTTON, 3, t.color(f"{family}.border"), border_op)
                  + _rrect(x0 + 1, y0 + 1, BUTTON - 2, BUTTON - 2, 2, ring)
                  + _rrect(x0 + 2, y0 + 2, BUTTON - 4, BUTTON - 4, 1.5, body)
-                 + _glyph(kind, x0, y0, body, 0.4 if disabled else 1))
+                 + relief + _glyph(kind, x0, y0, body, op, glyph))
         doc.raw(f"{prefix}-center", x0, y0, BUTTON, BUTTON, inner)
     return doc.render(LICENSE_NOTE)
 
@@ -220,60 +223,33 @@ PaddingBottom=0
 """
 
 
-METADATA = f"""# {LICENSE_NOTE}
+def metadata(variant):
+    de, en = NAMES[variant]
+    return f"""# {LICENSE_NOTE}
 [Desktop Entry]
-Name=Luna Blau (XP-Stil)
-Name[en]=Luna Blue (XP style)
+Name=Luna {de} (XP-Stil)
+Name[en]=Luna {en} (XP style)
 Comment=Fensterdekoration im Luna-Stil, eigene Nachzeichnung (plasma-xp-overlay)
-X-KDE-PluginInfo-Name={THEME}
+X-KDE-PluginInfo-Name=Luna{VARIANTS[variant]}
 X-KDE-PluginInfo-Author=plasma-xp-overlay
 X-KDE-PluginInfo-License=CC-BY-SA-4.0
 X-KDE-PluginInfo-Version=1.0
 """
 
 
-def build():
-    t = load_variant("blue")
+def build(variant):
+    t = load_variant(variant)
     return {
-        "metadata.desktop": METADATA,
-        f"{THEME}rc": rc(t),
+        "metadata.desktop": metadata(variant),
+        f"Luna{VARIANTS[variant]}rc": rc(t),
         "decoration.svg": decoration(t),
-        "minimize.svg": button(t, "minimize"),
-        "maximize.svg": button(t, "maximize"),
-        "restore.svg": button(t, "restore"),
-        "close.svg": button(t, "close"),
+        **{f"{kind}.svg": button(t, kind) for kind in ("minimize", "maximize", "restore", "close")},
     }
 
 
 def main(argv):
-    check = "--check" in argv
-    files = build()
-    stale = []
-    expected = {OUT / rel for rel in files}
-    if OUT.exists():
-        for p in OUT.rglob("*"):
-            if p.is_file() and p not in expected:
-                stale.append(str(p.relative_to(ROOT)) + " (überzählig)")
-                if not check:
-                    p.unlink()
-    for rel, content in files.items():
-        path = OUT / rel
-        if path.exists() and path.read_text(encoding="utf-8") == content:
-            continue
-        stale.append(str(path.relative_to(ROOT)))
-        if not check:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(content, encoding="utf-8")
-    if check:
-        if stale:
-            print("Veraltet – bitte tools/make-aurorae.py ausführen:")
-            for s in stale:
-                print("  " + s)
-            return 1
-        print("OK: Fensterdekoration ist aktuell.")
-        return 0
-    print(f"Geschrieben: {len(stale)} Datei(en).")
-    return 0
+    folders = {OUT / f"Luna{name}": build(variant) for variant, name in VARIANTS.items()}
+    return sync(folders, "--check" in argv, "make-aurorae.py", "Fensterdekoration ist")
 
 
 if __name__ == "__main__":

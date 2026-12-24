@@ -1,0 +1,37 @@
+# erzeugt von tools/make-lookandfeel.py, nicht von Hand bearbeiten
+
+[kdeglobals][KDE]
+widgetStyle=kvantum
+
+[kdeglobals][General]
+ColorScheme=LunaOlive
+font=Tahoma,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=Tahoma,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=Tahoma,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=Tahoma,7,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+
+[kdeglobals][WM]
+activeFont=Fira Sans,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1
+
+[kdeglobals][Icons]
+Theme=luna-icons
+
+[plasmarc][Theme]
+name=luna-olive
+
+[kcminputrc][Mouse]
+cursorTheme=luna-cursors
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.kwin.aurorae.v2
+theme=__aurorae__svg__LunaOlive
+BorderSize=Tiny
+
+[kwinrc][WindowSwitcher]
+LayoutName=luna-switcher-olive
+
+[ksplashrc][KSplash]
+Theme=org.xpoverlay.luna-olive
+
+[Wallpaper]
+Image=XP-Meadow

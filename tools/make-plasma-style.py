@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from luna_tokens import ROOT, VARIANTS, load_variant, mix  # noqa: E402
+from luna_tokens import ROOT, VARIANTS, load_variant, mix, sync  # noqa: E402
 from svgframe import Band, Fill, Ring, SvgDoc, _fmt, _path_d, rounded_rect_polygon  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("gen_colors", ROOT / "tools" / "gen-colors.py")
@@ -34,7 +34,6 @@ gen_colors = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(gen_colors)
 
 OUT_BASE = ROOT / "src" / "plasma-style"
-BUILT_VARIANTS = ("blue",)   # Oliv und Silber folgen nach der Abnahme von Blau
 DISPLAY = {
     "blue": ("Luna Blue", "Luna Blau"),
     "olive": ("Luna Olive Green", "Luna Olivgrün"),
@@ -180,10 +179,11 @@ def tooltip_popup(t):
 def viewitem(t):
     doc = SvgDoc()
     v = VIEWITEM
+    mark = t.color("popup.highlight")
     states = {"normal": (0.0, 0.0), "hover": (0.16, 0.45), "selected": (0.26, 0.6), "selected+hover": (0.32, 0.7)}
     for prefix, (fill_op, ring_op) in states.items():
         doc.frame(prefix, v["w"], v["h"], v["borders"], v["radius"],
-                  [Fill(WHITE, opacity=fill_op), Ring(0, 1, WHITE, opacity=ring_op)])
+                  [Fill(mark, opacity=fill_op), Ring(0, 1, mark, opacity=ring_op)])
     doc.flag("hint-stretch-borders")
     return doc.render(LICENSE_NOTE)
 
@@ -263,6 +263,8 @@ def start_button(t):
         parts = _start_shape(doc, t, x0, y0, c, c, state)
         parts += _emblem(doc, x0 + c / 2 - 1, y0 + c / 2, 9)
         doc.raw(f"compact-{state}", x0, y0, c, c, "".join(parts))
+    if t.variant != "blue":
+        doc.flag(f"hint-variant-{t.variant}")   # daran erkennt das Startmenü seine Farben (XpTheme.qml)
     return doc.render(LICENSE_NOTE + "; Schriftzug: Umrisse aus DejaVu Sans Bold, geschert "
                       "(Bitstream-Vera-Lizenz, LICENSES/Bitstream-Vera.txt)")
 
@@ -310,20 +312,23 @@ def colors_file(t, variant):
     Plasma 6 die Farbgruppe Window → weiße Schrift auf Blau. Nur Tooltip bleibt XP-gelb."""
     cs = gen_colors.color_set
     fg = t.color("taskbar.text")
-    panel_bg = t.gradient_at("taskbar.background", 0.5)
+    dark = gen_colors.luminance(fg) > 0.5                          # helle Schrift, also dunkler Grund
+    title_dark = gen_colors.luminance(t.color("titlebar.text")) > 0.5
+    # nur für Flächen, die Plasma selbst in dieser Farbe füllt; die Leiste zeichnet panel-background.svg
+    panel_bg = gen_colors.readable(t.gradient_at("taskbar.background", 0.5), fg, BLACK if dark else WHITE, 4.5)
     dialog_bg = t.gradient_at("dialog.background", 0.5)
     button_bg = t.gradient_at("task.normal", 0.5)
     sel_bg, sel_fg = t.color("selection.background"), t.color("selection.text")
     title_mid, title_fg = t.gradient_at("titlebar.active", 0.5), t.color("titlebar.text")
-    comp_bg = gen_colors.readable(title_mid, title_fg, BLACK, 4.5)
+    comp_bg = gen_colors.readable(title_mid, title_fg, BLACK if title_dark else WHITE, 4.5)
     sets = {
-        "Button": cs(t, button_bg, mix(button_bg, WHITE, 0.15), fg, on_dark=True),
-        "Complementary": cs(t, comp_bg, mix(comp_bg, title_fg, 0.15), title_fg, on_dark=True),
-        "Header": cs(t, dialog_bg, mix(dialog_bg, WHITE, 0.1), fg, on_dark=True),
+        "Button": cs(t, button_bg, mix(button_bg, WHITE, 0.15), fg, on_dark=dark),
+        "Complementary": cs(t, comp_bg, mix(comp_bg, title_fg, 0.15), title_fg, on_dark=title_dark),
+        "Header": cs(t, dialog_bg, mix(dialog_bg, WHITE, 0.1), fg, on_dark=dark),
         "Selection": cs(t, sel_bg, mix(sel_bg, WHITE, 0.2), sel_fg, on_dark=True),
         "Tooltip": cs(t, t.color("tooltip.background"), t.color("tooltip.background"), t.color("tooltip.text")),
-        "View": cs(t, dialog_bg, mix(dialog_bg, WHITE, 0.08), fg, on_dark=True),
-        "Window": cs(t, panel_bg, mix(panel_bg, WHITE, 0.1), fg, on_dark=True),
+        "View": cs(t, dialog_bg, mix(dialog_bg, WHITE, 0.08), fg, on_dark=dark),
+        "Window": cs(t, panel_bg, mix(panel_bg, WHITE, 0.1), fg, on_dark=dark),
     }
     lines = [f"# {LICENSE_NOTE}", ""]
     lines += ["[ColorEffects:Disabled]", "Color=56,56,56", "ColorAmount=0", "ColorEffect=0",
@@ -394,36 +399,8 @@ def build(variant):
 
 
 def main(argv):
-    check = "--check" in argv
-    stale = []
-    for variant in BUILT_VARIANTS:
-        out = OUT_BASE / f"luna-{variant}"
-        files = build(variant)
-        expected = {out / rel for rel in files}
-        if out.exists():
-            extra = [p for p in out.rglob("*") if p.is_file() and p not in expected]
-            if extra:
-                stale += [str(p.relative_to(ROOT)) + " (überzählig)" for p in extra]
-                if not check:
-                    for p in extra:
-                        p.unlink()
-        for rel, content in files.items():
-            path = out / rel
-            if path.exists() and path.read_text(encoding="utf-8") == content:
-                continue
-            stale.append(str(path.relative_to(ROOT)))
-            if not check:
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(content, encoding="utf-8")
-    if check:
-        if stale:
-            print("Veraltet – bitte tools/make-plasma-style.py ausführen:")
-            print("\n".join(f"  {s}" for s in stale))
-            return 1
-        print("OK: Plasma-Style ist aktuell.")
-        return 0
-    print(f"Geschrieben: {len(stale)} Datei(en)." if stale else "Nichts zu tun, alles aktuell.")
-    return 0
+    folders = {OUT_BASE / f"luna-{variant}": build(variant) for variant in VARIANTS}
+    return sync(folders, "--check" in argv, "make-plasma-style.py", "Plasma-Style ist")
 
 
 if __name__ == "__main__":

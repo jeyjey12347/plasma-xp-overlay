@@ -5,7 +5,7 @@
     "status": "startwerte",
     "hinweis": "Alle Werte sind Näherungen aus dem Gedächtnis (Strukturplan, Abschnitt 5). Gegen eine eigene Referenzskizze des Nutzers abgleichen, bevor daraus Dateien generiert werden. Felder mit \"status\": \"ungeprueft\" stammen nicht aus dem Plan, sondern wurden in Phase 0 ergänzt.",
     "einheiten": "Längen in logischen Pixeln bei 100 % Skalierung; Schriftgrößen in pt.",
-    "hinweis_varianten": "Basis (colors/gradients/metrics/fonts) ist die blaue Variante. Unter \"variants\" stehen nur Abweichungen; ein Generator setzt Basis + Abweichungen zusammen. Alle Varianten-Werte sind Schätzungen aus dem Gedächtnis.",
+    "hinweis_varianten": "Basis (colors/gradients/metrics/fonts) ist die blaue Variante. Unter \"variants\" stehen nur Abweichungen; ein Generator setzt Basis + Abweichungen zusammen. Bei \"abgeglichen\" nennt \"quelle\" die frei lizenzierte Vorlage; \"ungeprueft\" = Schätzung.",
     "status_werte": "ohne status = Startwert aus dem Plan; \"abgeglichen\" = Zahlenwert mit XP.css (MIT, npm-Paket xp.css 0.2.6, themes/XP) verglichen; \"ungeprueft\" = Schätzung. Aus XP.css werden nur Zahlenwerte übernommen, keine Dateien."
   },
   "colors": {
@@ -877,6 +877,111 @@
       "value": "#2B4AA0",
       "use": "Willkommen-Bildschirm: Schatten der Schrift",
       "status": "ungeprueft"
+    },
+    "window.inactive.light.1": {
+      "value": "#7D96E6",
+      "use": "Rahmen inaktiv: äußere helle Kante",
+      "status": "ungeprueft"
+    },
+    "window.inactive.light.2": {
+      "value": "#81A6EC",
+      "use": "Rahmen inaktiv: 2. helle Lage",
+      "status": "ungeprueft"
+    },
+    "window.inactive.light.3": {
+      "value": "#7DA0E7",
+      "use": "Rahmen inaktiv: 3. helle Lage",
+      "status": "ungeprueft"
+    },
+    "window.inactive.dark.1": {
+      "value": "#7B8ED1",
+      "use": "Rahmen inaktiv: äußere dunkle Kante",
+      "status": "ungeprueft"
+    },
+    "window.inactive.dark.2": {
+      "value": "#7B91D7",
+      "use": "Rahmen inaktiv: 2. dunkle Lage",
+      "status": "ungeprueft"
+    },
+    "window.inactive.dark.3": {
+      "value": "#7B99E6",
+      "use": "Rahmen inaktiv: 3. dunkle Lage",
+      "status": "ungeprueft"
+    },
+    "window.inactive.edge.right": {
+      "value": "#7B91D7",
+      "use": "Titelleiste inaktiv: rechte Kante",
+      "status": "ungeprueft"
+    },
+    "titlebar.edge.right": {
+      "value": "#001EA0",
+      "use": "Titelleiste aktiv: rechte Kante",
+      "status": "ungeprueft"
+    },
+    "titlebutton.glyph": {
+      "value": "#FFFFFF",
+      "use": "Zeichen auf Minimieren/Maximieren",
+      "status": "ungeprueft"
+    },
+    "closebutton.glyph": {
+      "value": "#FFFFFF",
+      "use": "Zeichen auf Schließen",
+      "status": "ungeprueft"
+    },
+    "titlebutton.border": {
+      "value": "#FFFFFF",
+      "use": "Rand von Minimieren/Maximieren",
+      "status": "ungeprueft"
+    },
+    "closebutton.border": {
+      "value": "#FFFFFF",
+      "use": "Rand von Schließen",
+      "status": "ungeprueft"
+    },
+    "scrollbutton.normal.outer": {
+      "value": "#FFFFFF",
+      "use": "Bildlauf- und Auswahlknopf: Kante oben/links",
+      "status": "ungeprueft"
+    },
+    "dropdown.hover.outer": {
+      "value": "#FFFFFF",
+      "use": "Bildlauf- und Auswahlknopf unter der Maus: Kante oben/links",
+      "status": "ungeprueft"
+    },
+    "scrollbar.thumb.outer": {
+      "value": "#FFFFFF",
+      "use": "Schieber: äußere Kante",
+      "status": "ungeprueft"
+    },
+    "popup.highlight": {
+      "value": "#FFFFFF",
+      "use": "Markierung in Popups der Taskleiste (halb durchsichtig)",
+      "status": "ungeprueft"
+    },
+    "dropdown.chevron.disabled": {
+      "value": "#B1B9C4",
+      "use": "Winkel auf deaktiviertem Knopf",
+      "status": "ungeprueft"
+    },
+    "glyph.flat": {
+      "value": "#4D6185",
+      "use": "Zeichen auf Flächen ohne Knopf (Unterfenster)",
+      "status": "ungeprueft"
+    },
+    "startmenu.picture.background": {
+      "value": "#C9D6EE",
+      "use": "Rahmen um das Benutzerbild: Fläche",
+      "status": "ungeprueft"
+    },
+    "startmenu.picture.border": {
+      "value": "#5B7FC4",
+      "use": "Rahmen um das Benutzerbild: Kante",
+      "status": "ungeprueft"
+    },
+    "tree.box.shade": {
+      "value": "#C6C5B8",
+      "use": "Baum-Kästchen: Verlauf unten rechts",
+      "status": "ungeprueft"
     }
   },
   "gradients": {
@@ -1700,6 +1805,44 @@
           "color": "#3C6AD6"
         }
       ]
+    },
+    "window.inactive.title": {
+      "direction": "vertical",
+      "status": "ungeprueft",
+      "stops": [
+        {
+          "offset": 0.0,
+          "color": "#7DB2F0"
+        },
+        {
+          "offset": 0.08,
+          "color": "#7BA0EC"
+        },
+        {
+          "offset": 0.4,
+          "color": "#7B9FEC"
+        },
+        {
+          "offset": 0.88,
+          "color": "#7BA5F0"
+        },
+        {
+          "offset": 0.93,
+          "color": "#7BA5F0"
+        },
+        {
+          "offset": 0.95,
+          "color": "#7BA2F0"
+        },
+        {
+          "offset": 0.96,
+          "color": "#7B9AE6"
+        },
+        {
+          "offset": 1.0,
+          "color": "#7B9AE6"
+        }
+      ]
     }
   },
   "metrics": {
@@ -1807,6 +1950,12 @@
       "value": 32,
       "use": "Fensterwechsler: Symbolgröße",
       "status": "ungeprueft"
+    },
+    "titlebutton.gradient": {
+      "value": 1,
+      "unit": "Art",
+      "use": "Verlauf der Titelknöpfe: 1 = schräg (Blau, Oliv), 2 = senkrecht (Silber)",
+      "status": "abgeglichen"
     }
   },
   "fonts": {
@@ -1845,72 +1994,654 @@
     "olive": {
       "label": "Olivgrün",
       "colors": {
+        "window.border": {
+          "value": "#758D5E",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "window.frame.light.2": {
+          "value": "#8BA169",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "window.frame.light.3": {
+          "value": "#ABBD85",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "window.frame.dark.1": {
+          "value": "#5E764F",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "window.border.dark": {
+          "value": "#899B6D",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "window.frame.dark.3": {
+          "value": "#BDC891",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "titlebar.edge.right": {
+          "value": "#5E764F",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "titlebar.text.shadow": {
+          "value": "#41400A",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "titlebar.text.inactive": {
+          "value": "#FFFFFF",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "window.inactive.light.1": {
+          "value": "#C8D0B7",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "window.inactive.light.2": {
+          "value": "#D0D6BD",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "window.inactive.light.3": {
+          "value": "#E0E2C8",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "window.inactive.dark.1": {
+          "value": "#B6BDAB",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "window.inactive.dark.2": {
+          "value": "#C0C5B1",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "window.inactive.dark.3": {
+          "value": "#D8DCC2",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "window.inactive.edge.right": {
+          "value": "#B2B6A5",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "window.inactive.base": {
+          "value": "#DADCBF",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "titlebutton.normal.ring.light": {
+          "value": "#96A577",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "titlebutton.normal.ring.dark": {
+          "value": "#768753",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "titlebutton.normal.tl": {
+          "value": "#AAB68F",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "titlebutton.normal.mid": {
+          "value": "#8F9E6A",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "titlebutton.normal.br": {
+          "value": "#7C8D4F",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "closebutton.normal.ring.light": {
+          "value": "#D36947",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "closebutton.normal.ring.dark": {
+          "value": "#9F3F1E",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "closebutton.normal.tl": {
+          "value": "#DB876C",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "closebutton.normal.mid": {
+          "value": "#D57354",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "closebutton.normal.br": {
+          "value": "#CB4B16",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
         "selection.background": {
           "value": "#93A070",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "selection.text": {
+          "value": "#FFFFFF",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "button.border": {
+          "value": "#376206",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "button.disabled.border": {
+          "value": "#CAC4B8",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "button.disabled.background": {
+          "value": "#F6F2E9",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "button.hover.1": {
+          "value": "#FCC595",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "button.hover.2": {
+          "value": "#EDBE96",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "button.hover.3": {
+          "value": "#EAB07D",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "button.hover.4": {
+          "value": "#CF7225",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "button.hover.glow": {
+          "value": "#E3914F",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "button.focus.1": {
+          "value": "#C2D18F",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "button.focus.2": {
+          "value": "#A0C767",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "button.focus.3": {
+          "value": "#B1CB80",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "button.focus.4": {
+          "value": "#90C154",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "button.focus.glow": {
+          "value": "#A0C767",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "input.border": {
+          "value": "#A4B97F",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "dropdown.chevron": {
+          "value": "#FFFFFF",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "dropdown.normal.tl": {
+          "value": "#A2B38D",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "dropdown.normal.br": {
+          "value": "#96A871",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "dropdown.normal.edge": {
+          "value": "#8E997D",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "dropdown.hover.tl": {
+          "value": "#C9D5AA",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "dropdown.hover.br": {
+          "value": "#C3D096",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "dropdown.hover.edge": {
+          "value": "#9DAB77",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "dropdown.pressed.tl": {
+          "value": "#879770",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "dropdown.pressed.br": {
+          "value": "#99AC7C",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "dropdown.pressed.edge": {
+          "value": "#768361",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "scrollbutton.normal.tl": {
+          "value": "#A2B38D",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "scrollbutton.normal.mid": {
+          "value": "#9BAD81",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "scrollbutton.normal.br": {
+          "value": "#95A775",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "scrollbutton.normal.bottom": {
+          "value": "#83AB5A",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "scrollbutton.normal.right": {
+          "value": "#9BB181",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "scrollbar.thumb": {
+          "value": "#A4B48B",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "scrollbar.thumb.shade": {
+          "value": "#95A775",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "scrollbar.thumb.edge": {
+          "value": "#8C9D73",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "scrollbar.grip.light": {
+          "value": "#D0DFAC",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "scrollbar.grip.dark": {
+          "value": "#8C9D73",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "tab.border.inactive": {
+          "value": "#A6A1A6",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "tab.hot.edge": {
+          "value": "#CF7225",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "tab.hot.glow": {
+          "value": "#E39658",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "groupbox.title": {
+          "value": "#99540A",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "tree.box.border": {
+          "value": "#8E997D",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "tree.box.shade": {
+          "value": "#C0B7A6",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss"
+        },
+        "titlebutton.hover.ring.light": {
+          "value": "#A9B989",
           "status": "ungeprueft"
         },
-        "window.border": {
-          "value": "#8BA169",
+        "titlebutton.hover.ring.dark": {
+          "value": "#869862",
+          "status": "ungeprueft"
+        },
+        "titlebutton.hover.tl": {
+          "value": "#C0CCA4",
+          "status": "ungeprueft"
+        },
+        "titlebutton.hover.mid": {
+          "value": "#A6B67F",
+          "status": "ungeprueft"
+        },
+        "titlebutton.hover.br": {
+          "value": "#94A663",
+          "status": "ungeprueft"
+        },
+        "titlebutton.pressed.ring.light": {
+          "value": "#55643A",
+          "status": "ungeprueft"
+        },
+        "titlebutton.pressed.ring.dark": {
+          "value": "#6C7C4B",
+          "status": "ungeprueft"
+        },
+        "titlebutton.pressed.tl": {
+          "value": "#5C6B40",
+          "status": "ungeprueft"
+        },
+        "titlebutton.pressed.mid": {
+          "value": "#6C7C47",
+          "status": "ungeprueft"
+        },
+        "titlebutton.pressed.br": {
+          "value": "#778850",
+          "status": "ungeprueft"
+        },
+        "closebutton.hover.ring.light": {
+          "value": "#E67F5E",
+          "status": "ungeprueft"
+        },
+        "closebutton.hover.ring.dark": {
+          "value": "#B95231",
+          "status": "ungeprueft"
+        },
+        "closebutton.hover.tl": {
+          "value": "#EDA38B",
+          "status": "ungeprueft"
+        },
+        "closebutton.hover.mid": {
+          "value": "#E88B6D",
+          "status": "ungeprueft"
+        },
+        "closebutton.hover.br": {
+          "value": "#DE6632",
+          "status": "ungeprueft"
+        },
+        "closebutton.pressed.ring.light": {
+          "value": "#742B12",
+          "status": "ungeprueft"
+        },
+        "closebutton.pressed.ring.dark": {
+          "value": "#A84420",
+          "status": "ungeprueft"
+        },
+        "closebutton.pressed.tl": {
+          "value": "#8A3617",
+          "status": "ungeprueft"
+        },
+        "closebutton.pressed.mid": {
+          "value": "#A84520",
+          "status": "ungeprueft"
+        },
+        "closebutton.pressed.br": {
+          "value": "#B84D22",
+          "status": "ungeprueft"
+        },
+        "dropdown.chevron.disabled": {
+          "value": "#B9BFA9",
+          "status": "ungeprueft"
+        },
+        "glyph.flat": {
+          "value": "#5D6B45",
+          "status": "ungeprueft"
+        },
+        "taskbar.edge.light": {
+          "value": "#AEB796",
+          "status": "ungeprueft"
+        },
+        "taskbar.edge.dark": {
+          "value": "#6B7D48",
+          "status": "ungeprueft"
+        },
+        "task.border": {
+          "value": "#56663A",
+          "status": "ungeprueft"
+        },
+        "task.focus.border": {
+          "value": "#3F4D27",
+          "status": "ungeprueft"
+        },
+        "dialog.border": {
+          "value": "#4D5C33",
+          "status": "ungeprueft"
+        },
+        "tray.edge.dark": {
+          "value": "#67794A",
+          "status": "ungeprueft"
+        },
+        "tray.edge.light": {
+          "value": "#B5C48F",
+          "status": "ungeprueft"
+        },
+        "tray.glow": {
+          "value": "#9BAB72",
           "status": "ungeprueft"
         },
         "startmenu.right.background": {
           "value": "#E5EBD3",
           "status": "ungeprueft"
         },
-        "selection.text": {
-          "value": "#000000",
-          "status": "ungeprueft",
-          "_hinweis": "schwarz statt weiß: weiß auf #93A070 hätte nur Kontrast 2,8"
+        "startmenu.right.text": {
+          "value": "#3A4A1C",
+          "status": "ungeprueft"
+        },
+        "startmenu.right.separator": {
+          "value": "#C2CDA4",
+          "status": "ungeprueft"
+        },
+        "startmenu.divider": {
+          "value": "#C6CFB2",
+          "status": "ungeprueft"
+        },
+        "startmenu.border": {
+          "value": "#5E764F",
+          "status": "ungeprueft"
+        },
+        "startmenu.border.light": {
+          "value": "#ABBD85",
+          "status": "ungeprueft"
+        },
+        "startmenu.picture.background": {
+          "value": "#DCE3C6",
+          "status": "ungeprueft"
+        },
+        "startmenu.picture.border": {
+          "value": "#758D5E",
+          "status": "ungeprueft"
+        },
+        "startmenu.header.shadow": {
+          "value": "#41400A",
+          "status": "ungeprueft"
         }
       },
       "gradients": {
         "titlebar.active": {
           "direction": "vertical",
-          "status": "ungeprueft",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss; abgedunkelt, weil KWin-Titel keinen Schatten haben",
           "stops": [
             {
-              "offset": 0.0,
-              "color": "#A2B67C"
+              "offset": 0,
+              "color": "#B9C29F"
             },
             {
-              "offset": 0.5,
-              "color": "#849860"
+              "offset": 0.054,
+              "color": "#B9C29F"
             },
             {
-              "offset": 1.0,
-              "color": "#77894F"
+              "offset": 0.089,
+              "color": "#B1B691"
+            },
+            {
+              "offset": 0.125,
+              "color": "#919B6F"
+            },
+            {
+              "offset": 0.268,
+              "color": "#869167"
+            },
+            {
+              "offset": 0.518,
+              "color": "#899569"
+            },
+            {
+              "offset": 0.807,
+              "color": "#99A276"
+            },
+            {
+              "offset": 0.904,
+              "color": "#99A276"
+            },
+            {
+              "offset": 0.946,
+              "color": "#818D64"
+            },
+            {
+              "offset": 0.982,
+              "color": "#768551"
+            },
+            {
+              "offset": 1,
+              "color": "#768551"
             }
           ]
         },
         "titlebar.inactive": {
           "direction": "vertical",
-          "status": "ungeprueft",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss",
           "stops": [
             {
-              "offset": 0.0,
-              "color": "#D6DCC2"
+              "offset": 0,
+              "color": "#D4D7BB"
             },
             {
-              "offset": 1.0,
-              "color": "#E2E6D1"
+              "offset": 1,
+              "color": "#E0E1C3"
+            }
+          ]
+        },
+        "window.inactive.title": {
+          "direction": "vertical",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F1F1DA"
+            },
+            {
+              "offset": 0.054,
+              "color": "#F1F1DA"
+            },
+            {
+              "offset": 0.089,
+              "color": "#EDEBD3"
+            },
+            {
+              "offset": 0.125,
+              "color": "#D4D7BB"
+            },
+            {
+              "offset": 0.4,
+              "color": "#D8DBBE"
+            },
+            {
+              "offset": 0.9,
+              "color": "#E0E1C3"
+            },
+            {
+              "offset": 0.946,
+              "color": "#D3D6BA"
+            },
+            {
+              "offset": 0.982,
+              "color": "#CBCEB6"
+            },
+            {
+              "offset": 1,
+              "color": "#CBCEB6"
             }
           ]
         },
         "taskbar.background": {
           "direction": "vertical",
           "status": "ungeprueft",
+          "quelle": "geschätzt: aus der Titelleiste abgeleitet, abgedunkelt für lesbaren Text",
           "stops": [
             {
-              "offset": 0.0,
-              "color": "#8DA060"
+              "offset": 0,
+              "color": "#AEB796"
+            },
+            {
+              "offset": 0.05,
+              "color": "#AEB796"
+            },
+            {
+              "offset": 0.1,
+              "color": "#91996F"
+            },
+            {
+              "offset": 0.2,
+              "color": "#7D885F"
             },
             {
               "offset": 0.5,
-              "color": "#B9C78E"
+              "color": "#818D63"
             },
             {
-              "offset": 1.0,
-              "color": "#8DA060"
+              "offset": 0.8,
+              "color": "#91996F"
+            },
+            {
+              "offset": 0.95,
+              "color": "#8B966B"
+            },
+            {
+              "offset": 1,
+              "color": "#7C885F"
             }
           ]
         },
@@ -1920,11 +2651,331 @@
           "stops": [
             {
               "offset": 0.0,
-              "color": "#DCE3C3"
+              "color": "#85A051"
+            },
+            {
+              "offset": 0.05,
+              "color": "#85A051"
+            },
+            {
+              "offset": 0.083,
+              "color": "#8CA855"
+            },
+            {
+              "offset": 0.117,
+              "color": "#89A452"
+            },
+            {
+              "offset": 0.15,
+              "color": "#829C4F"
+            },
+            {
+              "offset": 0.183,
+              "color": "#7F994D"
+            },
+            {
+              "offset": 0.25,
+              "color": "#7F994D"
+            },
+            {
+              "offset": 0.317,
+              "color": "#7F984D"
+            },
+            {
+              "offset": 0.45,
+              "color": "#80994D"
+            },
+            {
+              "offset": 0.583,
+              "color": "#809A4D"
+            },
+            {
+              "offset": 0.717,
+              "color": "#829B4E"
+            },
+            {
+              "offset": 0.783,
+              "color": "#849E4F"
+            },
+            {
+              "offset": 0.85,
+              "color": "#849E50"
+            },
+            {
+              "offset": 0.883,
+              "color": "#819B4E"
+            },
+            {
+              "offset": 0.917,
+              "color": "#7D964C"
+            },
+            {
+              "offset": 0.95,
+              "color": "#778F48"
+            },
+            {
+              "offset": 0.983,
+              "color": "#748B46"
             },
             {
               "offset": 1.0,
-              "color": "#C3CEA4"
+              "color": "#748B46"
+            }
+          ]
+        },
+        "task.normal": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#98A861"
+            },
+            {
+              "offset": 0.1,
+              "color": "#7D8B4D"
+            },
+            {
+              "offset": 0.22,
+              "color": "#6E7B44"
+            },
+            {
+              "offset": 1.0,
+              "color": "#636F3D"
+            }
+          ]
+        },
+        "task.hover": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#99A963"
+            },
+            {
+              "offset": 0.15,
+              "color": "#829150"
+            },
+            {
+              "offset": 1.0,
+              "color": "#6E7A43"
+            }
+          ]
+        },
+        "task.focus": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#464E2B"
+            },
+            {
+              "offset": 0.12,
+              "color": "#545E34"
+            },
+            {
+              "offset": 1.0,
+              "color": "#5E693A"
+            }
+          ]
+        },
+        "dialog.background": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#7A894B"
+            },
+            {
+              "offset": 0.08,
+              "color": "#707D45"
+            },
+            {
+              "offset": 1.0,
+              "color": "#606C3B"
+            }
+          ]
+        },
+        "startmenu.header": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#8A9B50"
+            },
+            {
+              "offset": 0.047,
+              "color": "#A1B26A"
+            },
+            {
+              "offset": 0.093,
+              "color": "#778645"
+            },
+            {
+              "offset": 0.186,
+              "color": "#728042"
+            },
+            {
+              "offset": 0.279,
+              "color": "#728142"
+            },
+            {
+              "offset": 0.372,
+              "color": "#788746"
+            },
+            {
+              "offset": 0.465,
+              "color": "#7C8C48"
+            },
+            {
+              "offset": 0.558,
+              "color": "#80914A"
+            },
+            {
+              "offset": 0.651,
+              "color": "#85964D"
+            },
+            {
+              "offset": 0.744,
+              "color": "#8B9D51"
+            },
+            {
+              "offset": 0.837,
+              "color": "#93A555"
+            },
+            {
+              "offset": 0.93,
+              "color": "#96A958"
+            },
+            {
+              "offset": 1.0,
+              "color": "#96A958"
+            }
+          ]
+        },
+        "startmenu.footer": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#899A4F"
+            },
+            {
+              "offset": 0.167,
+              "color": "#889A4F"
+            },
+            {
+              "offset": 0.333,
+              "color": "#85964E"
+            },
+            {
+              "offset": 0.5,
+              "color": "#7D8D49"
+            },
+            {
+              "offset": 0.667,
+              "color": "#758444"
+            },
+            {
+              "offset": 0.833,
+              "color": "#707E41"
+            },
+            {
+              "offset": 1.0,
+              "color": "#6B793E"
+            }
+          ]
+        },
+        "button.background": {
+          "direction": "vertical",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FFFFF6"
+            },
+            {
+              "offset": 0.5,
+              "color": "#F9F6E5"
+            },
+            {
+              "offset": 0.86,
+              "color": "#F3EEDB"
+            },
+            {
+              "offset": 0.95,
+              "color": "#EBE0C8"
+            },
+            {
+              "offset": 1,
+              "color": "#E2D0B6"
+            }
+          ]
+        },
+        "button.pressed": {
+          "direction": "vertical",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#DECCB2"
+            },
+            {
+              "offset": 0.08,
+              "color": "#EADEC8"
+            },
+            {
+              "offset": 0.16,
+              "color": "#EEE9D5"
+            },
+            {
+              "offset": 0.9,
+              "color": "#ECE4CE"
+            },
+            {
+              "offset": 1,
+              "color": "#F8F4E4"
+            }
+          ]
+        },
+        "tab.background": {
+          "direction": "vertical",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/olive-green.scss",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FFFFF6"
+            },
+            {
+              "offset": 1,
+              "color": "#F5F2E0"
+            }
+          ]
+        },
+        "progressbar.chunk": {
+          "direction": "vertical",
+          "status": "abgeglichen",
+          "quelle": "dotnet/wpf (MIT), PresentationFramework.Luna/Themes/Luna.HomeStead.xaml",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#EBB593"
+            },
+            {
+              "offset": 0.3,
+              "color": "#E48245"
+            },
+            {
+              "offset": 1,
+              "color": "#ECC7AE"
             }
           ]
         }
@@ -1935,81 +2986,755 @@
       "colors": {
         "window.background": {
           "value": "#E0DFE3",
-          "status": "ungeprueft"
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
         },
-        "selection.background": {
-          "value": "#B2B4BF",
-          "status": "ungeprueft"
+        "window.border": {
+          "value": "#66667E",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "window.frame.light.2": {
+          "value": "#FBFCFD",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "window.frame.light.3": {
+          "value": "#A8A9BB",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "window.frame.dark.1": {
+          "value": "#66667E",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "window.border.dark": {
+          "value": "#FBFCFD",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "window.frame.dark.3": {
+          "value": "#A8A9BB",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebar.edge.right": {
+          "value": "#66667E",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
         },
         "titlebar.text": {
           "value": "#000000",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebar.text.inactive": {
+          "value": "#A2A1A1",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "window.inactive.light.1": {
+          "value": "#C9C9D7",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "window.inactive.light.2": {
+          "value": "#FDFFFC",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "window.inactive.light.3": {
+          "value": "#E6E9E4",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "window.inactive.dark.1": {
+          "value": "#C9C9D7",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "window.inactive.dark.2": {
+          "value": "#FBFCFD",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "window.inactive.dark.3": {
+          "value": "#E6E9E4",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "window.inactive.edge.right": {
+          "value": "#BABAC5",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "window.inactive.base": {
+          "value": "#EAEAF1",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.border": {
+          "value": "#6B758F",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.glyph": {
+          "value": "#252536",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.normal.ring.light": {
+          "value": "#E9E8F1",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.normal.ring.dark": {
+          "value": "#8589B0",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.normal.tl": {
+          "value": "#E9E8F1",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.normal.mid": {
+          "value": "#CBCBDB",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.normal.br": {
+          "value": "#A7A8C2",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.hover.ring.light": {
+          "value": "#F1F1FD",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.hover.ring.dark": {
+          "value": "#8488B1",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.hover.tl": {
+          "value": "#F5F5FD",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.hover.mid": {
+          "value": "#D8D8E9",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.hover.br": {
+          "value": "#B0B1CD",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.pressed.ring.light": {
+          "value": "#8D90AE",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.pressed.ring.dark": {
+          "value": "#ECE9F8",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.pressed.tl": {
+          "value": "#9C9EB5",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.pressed.mid": {
+          "value": "#BBBBD0",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "titlebutton.pressed.br": {
+          "value": "#D8D7E9",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "closebutton.border": {
+          "value": "#A63944",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "closebutton.normal.ring.light": {
+          "value": "#F0B79A",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "closebutton.normal.ring.dark": {
+          "value": "#AA3C55",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "closebutton.normal.tl": {
+          "value": "#EA9984",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "closebutton.normal.mid": {
+          "value": "#DC6B69",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "closebutton.normal.br": {
+          "value": "#CD595E",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "closebutton.hover.ring.light": {
+          "value": "#FAC9A6",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "closebutton.hover.ring.dark": {
+          "value": "#C23F4B",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "closebutton.hover.tl": {
+          "value": "#FDAD8D",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "closebutton.hover.mid": {
+          "value": "#F78772",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "closebutton.hover.br": {
+          "value": "#E7685C",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "closebutton.pressed.ring.light": {
+          "value": "#C23F4B",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "closebutton.pressed.ring.dark": {
+          "value": "#FAE9B6",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "closebutton.pressed.tl": {
+          "value": "#CF5650",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "closebutton.pressed.mid": {
+          "value": "#E0665A",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "closebutton.pressed.br": {
+          "value": "#F08A72",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "selection.background": {
+          "value": "#B2B4BF",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "selection.text": {
+          "value": "#000000",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "button.disabled.border": {
+          "value": "#C4C3BF",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "button.disabled.background": {
+          "value": "#F1F1ED",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "button.hover.3": {
+          "value": "#FCCA69",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "button.hover.4": {
+          "value": "#E59700",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "button.hover.glow": {
+          "value": "#F8B330",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "button.focus.2": {
+          "value": "#A1BEEC",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "button.focus.glow": {
+          "value": "#A1BEEC",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "menu.border": {
+          "value": "#9D9DA1",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "groupbox.border": {
+          "value": "#BFB8BF",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "tree.box.border": {
+          "value": "#9495A2",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "tree.box.shade": {
+          "value": "#C5CFD9",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "dropdown.chevron": {
+          "value": "#3F3D3D",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "glyph.flat": {
+          "value": "#3F3D3D",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "dropdown.normal.tl": {
+          "value": "#FFFFFF",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "dropdown.normal.br": {
+          "value": "#CBCCDA",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "dropdown.normal.edge": {
+          "value": "#9495A2",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "dropdown.hover.tl": {
+          "value": "#FFFFFF",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "dropdown.hover.br": {
+          "value": "#CFD1E3",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "dropdown.hover.edge": {
+          "value": "#5B6665",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "dropdown.hover.outer": {
+          "value": "#5B6665",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "dropdown.pressed.tl": {
+          "value": "#BFC2DB",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "dropdown.pressed.br": {
+          "value": "#FFFFFF",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "dropdown.pressed.edge": {
+          "value": "#434848",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "scrollbutton.normal.tl": {
+          "value": "#FFFFFF",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "scrollbutton.normal.mid": {
+          "value": "#E5E6ED",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "scrollbutton.normal.br": {
+          "value": "#CBCCDA",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "scrollbutton.normal.bottom": {
+          "value": "#9D9EAB",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "scrollbutton.normal.right": {
+          "value": "#9495A2",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "scrollbutton.normal.outer": {
+          "value": "#B4B4BD",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "scrollbar.thumb": {
+          "value": "#EFF0F5",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "scrollbar.thumb.shade": {
+          "value": "#CBCCDA",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "scrollbar.thumb.edge": {
+          "value": "#FFFFFF",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "scrollbar.thumb.outer": {
+          "value": "#9495A2",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "scrollbar.grip.light": {
+          "value": "#FFFFFF",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "scrollbar.grip.dark": {
+          "value": "#8E95A2",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "slider.handle": {
+          "value": "#EDEDF3",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "slider.handle.shade": {
+          "value": "#C6C6D2",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "header.background.bottom": {
+          "value": "#F9FAFD",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "header.shade.1": {
+          "value": "#E6E7EF",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "header.shade.2": {
+          "value": "#D1D2DE",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "header.shade.3": {
+          "value": "#BDBECE",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "header.separator": {
+          "value": "#B5B6C8",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
+        },
+        "input.border": {
+          "value": "#A5ACB2",
+          "status": "abgeglichen",
+          "quelle": "dotnet/wpf (MIT), PresentationFramework.Luna/Themes/Luna.Metallic.xaml"
+        },
+        "dropdown.chevron.disabled": {
+          "value": "#B4B4B8",
           "status": "ungeprueft"
         },
-        "window.border": {
-          "value": "#B6B5C4",
+        "view.background.alternate": {
+          "value": "#F5F5F8",
+          "status": "ungeprueft"
+        },
+        "toolbutton.hover.border": {
+          "value": "#B9B9C8",
+          "status": "ungeprueft"
+        },
+        "toolbutton.pressed.border": {
+          "value": "#808099",
+          "status": "ungeprueft"
+        },
+        "frame.light": {
+          "value": "#F1F0F4",
+          "status": "ungeprueft"
+        },
+        "slider.groove": {
+          "value": "#E5E6EE",
+          "status": "ungeprueft"
+        },
+        "check.border.disabled": {
+          "value": "#C4C3C8",
+          "status": "ungeprueft"
+        },
+        "taskbar.text": {
+          "value": "#000000",
+          "status": "ungeprueft"
+        },
+        "taskbar.edge.light": {
+          "value": "#DADCE8",
+          "status": "ungeprueft"
+        },
+        "taskbar.edge.dark": {
+          "value": "#5B5B67",
+          "status": "ungeprueft"
+        },
+        "task.border": {
+          "value": "#83829D",
+          "status": "ungeprueft"
+        },
+        "task.focus.border": {
+          "value": "#66667E",
+          "status": "ungeprueft"
+        },
+        "dialog.border": {
+          "value": "#83829D",
+          "status": "ungeprueft"
+        },
+        "popup.highlight": {
+          "value": "#66667E",
+          "status": "ungeprueft"
+        },
+        "tray.edge.dark": {
+          "value": "#83829D",
+          "status": "ungeprueft"
+        },
+        "tray.edge.light": {
+          "value": "#FFFFFF",
+          "status": "ungeprueft"
+        },
+        "tray.glow": {
+          "value": "#F0F0F6",
           "status": "ungeprueft"
         },
         "startmenu.right.background": {
           "value": "#EEF0F6",
           "status": "ungeprueft"
         },
-        "titlebar.text.inactive": {
-          "value": "#808080",
+        "startmenu.right.text": {
+          "value": "#2C2C44",
           "status": "ungeprueft"
         },
-        "selection.text": {
-          "value": "#000000",
+        "startmenu.right.separator": {
+          "value": "#C9CAD8",
+          "status": "ungeprueft"
+        },
+        "startmenu.divider": {
+          "value": "#CBCCDA",
+          "status": "ungeprueft"
+        },
+        "startmenu.border": {
+          "value": "#66667E",
+          "status": "ungeprueft"
+        },
+        "startmenu.border.light": {
+          "value": "#C6C6D6",
+          "status": "ungeprueft"
+        },
+        "startmenu.picture.background": {
+          "value": "#E6E6EE",
+          "status": "ungeprueft"
+        },
+        "startmenu.picture.border": {
+          "value": "#83829D",
+          "status": "ungeprueft"
+        },
+        "startmenu.header.shadow": {
+          "value": "#3C3C54",
           "status": "ungeprueft"
         }
       },
       "gradients": {
         "titlebar.active": {
           "direction": "vertical",
-          "status": "ungeprueft",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss",
           "stops": [
             {
-              "offset": 0.0,
-              "color": "#C7C6D2"
+              "offset": 0,
+              "color": "#A8A7BF"
             },
             {
-              "offset": 0.5,
-              "color": "#FAFAFB"
+              "offset": 0.054,
+              "color": "#A8A7BF"
             },
             {
-              "offset": 1.0,
-              "color": "#BBBAC8"
+              "offset": 0.089,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 0.125,
+              "color": "#CACAD9"
+            },
+            {
+              "offset": 0.161,
+              "color": "#B2B2C7"
+            },
+            {
+              "offset": 0.196,
+              "color": "#A8A7BF"
+            },
+            {
+              "offset": 0.25,
+              "color": "#A8A7BF"
+            },
+            {
+              "offset": 0.86,
+              "color": "#F7F7F9"
+            },
+            {
+              "offset": 0.911,
+              "color": "#E4E3E3"
+            },
+            {
+              "offset": 0.946,
+              "color": "#BCBDCD"
+            },
+            {
+              "offset": 0.982,
+              "color": "#777792"
+            },
+            {
+              "offset": 1,
+              "color": "#777792"
             }
           ]
         },
         "titlebar.inactive": {
           "direction": "vertical",
-          "status": "ungeprueft",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss",
           "stops": [
             {
-              "offset": 0.0,
-              "color": "#E7E7EC"
+              "offset": 0,
+              "color": "#D7D7E3"
             },
             {
-              "offset": 1.0,
-              "color": "#F4F4F6"
+              "offset": 1,
+              "color": "#F4F3F5"
+            }
+          ]
+        },
+        "window.inactive.title": {
+          "direction": "vertical",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#ECEEF5"
+            },
+            {
+              "offset": 0.054,
+              "color": "#ECEEF5"
+            },
+            {
+              "offset": 0.089,
+              "color": "#FDFDFD"
+            },
+            {
+              "offset": 0.125,
+              "color": "#E8E9F1"
+            },
+            {
+              "offset": 0.196,
+              "color": "#D7D7E3"
+            },
+            {
+              "offset": 0.4,
+              "color": "#DFDFE8"
+            },
+            {
+              "offset": 0.9,
+              "color": "#F4F3F5"
+            },
+            {
+              "offset": 0.946,
+              "color": "#EAEDF5"
+            },
+            {
+              "offset": 0.982,
+              "color": "#CCCBD9"
+            },
+            {
+              "offset": 1,
+              "color": "#CCCBD9"
             }
           ]
         },
         "taskbar.background": {
           "direction": "vertical",
-          "status": "ungeprueft",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss",
           "stops": [
             {
-              "offset": 0.0,
-              "color": "#C6C5D2"
+              "offset": 0,
+              "color": "#DADCE8"
             },
             {
-              "offset": 0.5,
-              "color": "#F2F2F5"
+              "offset": 0.06,
+              "color": "#DADCE8"
             },
             {
-              "offset": 1.0,
-              "color": "#C6C5D2"
+              "offset": 0.09,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 0.12,
+              "color": "#B3B6C5"
+            },
+            {
+              "offset": 0.2,
+              "color": "#9A99B1"
+            },
+            {
+              "offset": 0.267,
+              "color": "#9A99B1"
+            },
+            {
+              "offset": 0.8,
+              "color": "#DBDBDC"
+            },
+            {
+              "offset": 0.93,
+              "color": "#ECEBEC"
+            },
+            {
+              "offset": 0.96,
+              "color": "#E4EFE3"
+            },
+            {
+              "offset": 0.985,
+              "color": "#BFC4D4"
+            },
+            {
+              "offset": 1,
+              "color": "#BFC4D4"
             }
           ]
         },
@@ -2018,14 +3743,324 @@
           "status": "ungeprueft",
           "stops": [
             {
+              "offset": 0,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 0.1,
+              "color": "#F4F4F8"
+            },
+            {
+              "offset": 0.3,
+              "color": "#DCDCE6"
+            },
+            {
+              "offset": 0.8,
+              "color": "#ECECF2"
+            },
+            {
+              "offset": 0.95,
+              "color": "#F6F6F9"
+            },
+            {
+              "offset": 1,
+              "color": "#CFD0DE"
+            }
+          ]
+        },
+        "task.normal": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 0.12,
+              "color": "#F2F2F7"
+            },
+            {
+              "offset": 0.6,
+              "color": "#DCDCE7"
+            },
+            {
+              "offset": 1,
+              "color": "#C9CAD9"
+            }
+          ]
+        },
+        "task.hover": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 0.15,
+              "color": "#FAFAFD"
+            },
+            {
+              "offset": 1,
+              "color": "#DDDEEA"
+            }
+          ]
+        },
+        "task.focus": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#8D8DA6"
+            },
+            {
+              "offset": 0.12,
+              "color": "#A3A3BA"
+            },
+            {
+              "offset": 1,
+              "color": "#B9B9CC"
+            }
+          ]
+        },
+        "dialog.background": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 0.08,
+              "color": "#F2F2F7"
+            },
+            {
+              "offset": 1,
+              "color": "#D7D8E3"
+            }
+          ]
+        },
+        "startmenu.header": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
               "offset": 0.0,
-              "color": "#F7F7F9"
+              "color": "#9292A9"
+            },
+            {
+              "offset": 0.047,
+              "color": "#ADADBF"
+            },
+            {
+              "offset": 0.093,
+              "color": "#7F7F9B"
+            },
+            {
+              "offset": 0.186,
+              "color": "#7B7B97"
+            },
+            {
+              "offset": 0.279,
+              "color": "#7B7B97"
+            },
+            {
+              "offset": 0.372,
+              "color": "#81819C"
+            },
+            {
+              "offset": 0.465,
+              "color": "#84849F"
+            },
+            {
+              "offset": 0.558,
+              "color": "#8989A2"
+            },
+            {
+              "offset": 0.651,
+              "color": "#8D8DA6"
+            },
+            {
+              "offset": 0.744,
+              "color": "#9393AA"
+            },
+            {
+              "offset": 0.837,
+              "color": "#9A9AB0"
+            },
+            {
+              "offset": 0.93,
+              "color": "#9E9EB3"
             },
             {
               "offset": 1.0,
-              "color": "#DCDCE4"
+              "color": "#9E9EB3"
             }
           ]
+        },
+        "startmenu.footer": {
+          "direction": "vertical",
+          "status": "ungeprueft",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#9090A7"
+            },
+            {
+              "offset": 0.167,
+              "color": "#8F8FA7"
+            },
+            {
+              "offset": 0.333,
+              "color": "#8C8CA5"
+            },
+            {
+              "offset": 0.5,
+              "color": "#85859F"
+            },
+            {
+              "offset": 0.667,
+              "color": "#7C7C98"
+            },
+            {
+              "offset": 0.833,
+              "color": "#787895"
+            },
+            {
+              "offset": 1.0,
+              "color": "#747491"
+            }
+          ]
+        },
+        "button.background": {
+          "direction": "vertical",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FDFDFD"
+            },
+            {
+              "offset": 0.4,
+              "color": "#F3F3F4"
+            },
+            {
+              "offset": 1,
+              "color": "#C6C5D7"
+            }
+          ]
+        },
+        "button.pressed": {
+          "direction": "vertical",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#ACABBD"
+            },
+            {
+              "offset": 0.6,
+              "color": "#EEEFF6"
+            },
+            {
+              "offset": 0.65,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 1,
+              "color": "#FFFFFF"
+            }
+          ]
+        },
+        "scrollbar.track": {
+          "direction": "horizontal",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#ECEEF3"
+            },
+            {
+              "offset": 1,
+              "color": "#FBFBFE"
+            }
+          ]
+        },
+        "tab.background": {
+          "direction": "vertical",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FDFDFD"
+            },
+            {
+              "offset": 0.4,
+              "color": "#F3F3F4"
+            },
+            {
+              "offset": 1,
+              "color": "#C6C5D7"
+            }
+          ]
+        },
+        "tab.panel": {
+          "direction": "vertical",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FCFCFE"
+            },
+            {
+              "offset": 1,
+              "color": "#F6F7F3"
+            }
+          ]
+        },
+        "progressbar.chunk": {
+          "direction": "vertical",
+          "status": "abgeglichen",
+          "quelle": "dotnet/wpf (MIT), PresentationFramework.Luna/Themes/Luna.Metallic.xaml",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#95B38E"
+            },
+            {
+              "offset": 0.14,
+              "color": "#A4D498"
+            },
+            {
+              "offset": 0.43,
+              "color": "#A4D498"
+            },
+            {
+              "offset": 0.43,
+              "color": "#76A66A"
+            },
+            {
+              "offset": 1,
+              "color": "#98C88C"
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "titlebutton.gradient": {
+          "value": 2,
+          "unit": "Art",
+          "status": "abgeglichen",
+          "quelle": "classic-stylesheets 2.1.3 (MIT), themes/winxp/skins/silver.scss"
         }
       }
     }

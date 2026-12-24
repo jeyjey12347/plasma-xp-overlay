@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-plasma-style.py, nicht von Hand bearbeiten -->
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="63" viewBox="0 0 80 63">
+<defs>
+<linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" y1="8.143" x2="0" y2="36"><stop offset="0" stop-color="#AEB796"/><stop offset="0.05" stop-color="#AEB796"/><stop offset="0.1" stop-color="#91996F"/><stop offset="0.2" stop-color="#7D885F"/><stop offset="0.5" stop-color="#818D63"/><stop offset="0.8" stop-color="#91996F"/><stop offset="0.95" stop-color="#8B966B"/><stop offset="1" stop-color="#7C885F"/></linearGradient>
+</defs>
+<g id="topleft"><rect x="8" y="8" width="2" height="2" fill="#000000" fill-opacity="0"/><path d="M8,10 L8,8 L10,8 L10,10 Z" fill="url(#g1)"/><path d="M8,9 L8,8 L10,8 L10,9 Z" fill="#6B7D48"/><path d="M8,10 L8,9 L10,9 L10,10 Z" fill="#AEB796"/><path d="M8,10 L8,8 L9,8 L9,10 Z" fill="#6B7D48"/><path d="M9,10 L9,8 L10,8 L10,10 Z" fill="#AEB796" fill-opacity="0.6"/></g>
+<g id="top"><rect x="10" y="8" width="60" height="2" fill="#000000" fill-opacity="0"/><path d="M10,10 L10,8 L70,8 L70,10 Z" fill="url(#g1)"/><path d="M10,9 L10,8 L70,8 L70,9 Z" fill="#6B7D48"/><path d="M10,10 L10,9 L70,9 L70,10 Z" fill="#AEB796"/></g>
+<g id="topright"><rect x="70" y="8" width="2" height="2" fill="#000000" fill-opacity="0"/><path d="M70,10 L70,8 L72,8 L72,10 Z" fill="url(#g1)"/><path d="M70,9 L70,8 L72,8 L72,9 Z" fill="#6B7D48"/><path d="M70,10 L70,9 L72,9 L72,10 Z" fill="#AEB796"/><path d="M71,10 L71,8 L72,8 L72,10 Z" fill="#6B7D48"/><path d="M70,10 L70,8 L71,8 L71,10 Z" fill="#AEB796" fill-opacity="0.6"/></g>
+<g id="left"><rect x="8" y="10" width="2" height="26" fill="#000000" fill-opacity="0"/><path d="M8,36 L8,10 L10,10 L10,36 Z" fill="url(#g1)"/><path d="M8,36 L8,10 L9,10 L9,36 Z" fill="#6B7D48"/><path d="M9,36 L9,10 L10,10 L10,36 Z" fill="#AEB796" fill-opacity="0.6"/></g>
+<g id="center"><rect x="10" y="10" width="60" height="26" fill="#000000" fill-opacity="0"/><path d="M10,36 L10,10 L70,10 L70,36 Z" fill="url(#g1)"/></g>
+<g id="right"><rect x="70" y="10" width="2" height="26" fill="#000000" fill-opacity="0"/><path d="M70,36 L70,10 L72,10 L72,36 Z" fill="url(#g1)"/><path d="M71,36 L71,10 L72,10 L72,36 Z" fill="#6B7D48"/><path d="M70,36 L70,10 L71,10 L71,36 Z" fill="#AEB796" fill-opacity="0.6"/></g>
+<g id="bottomleft"><rect x="8" y="36" width="2" height="2" fill="#000000" fill-opacity="0"/><path d="M8,36 L10,36 L10,38 L8,38 Z" fill="url(#g1)"/><path d="M8,37 L10,37 L10,38 L8,38 Z" fill="#6B7D48"/><path d="M8,37 L8,36 L10,36 L10,37 Z" fill="#AEB796" fill-opacity="0.6"/><path d="M8,36 L9,36 L9,38 L8,38 Z" fill="#6B7D48"/><path d="M9,36 L10,36 L10,38 L9,38 Z" fill="#AEB796" fill-opacity="0.6"/></g>
+<g id="bottom"><rect x="10" y="36" width="60" height="2" fill="#000000" fill-opacity="0"/><path d="M10,36 L70,36 L70,38 L10,38 Z" fill="url(#g1)"/><path d="M10,37 L70,37 L70,38 L10,38 Z" fill="#6B7D48"/><path d="M10,37 L10,36 L70,36 L70,37 Z" fill="#AEB796" fill-opacity="0.6"/></g>
+<g id="bottomright"><rect x="70" y="36" width="2" height="2" fill="#000000" fill-opacity="0"/><path d="M70,36 L72,36 L72,38 L70,38 Z" fill="url(#g1)"/><path d="M70,37 L72,37 L72,38 L70,38 Z" fill="#6B7D48"/><path d="M70,37 L70,36 L72,36 L72,37 Z" fill="#AEB796" fill-opacity="0.6"/><path d="M71,36 L72,36 L72,38 L71,38 Z" fill="#6B7D48"/><path d="M70,36 L71,36 L71,38 L70,38 Z" fill="#AEB796" fill-opacity="0.6"/></g>
+<rect id="hint-top-margin" x="2" y="40" width="1" height="2" fill="#000000" fill-opacity="0"/>
+<rect id="hint-right-margin" x="2" y="44" width="2" height="1" fill="#000000" fill-opacity="0"/>
+<rect id="hint-bottom-margin" x="2" y="47" width="1" height="2" fill="#000000" fill-opacity="0"/>
+<rect id="hint-left-margin" x="2" y="51" width="2" height="1" fill="#000000" fill-opacity="0"/>
+<rect id="hint-stretch-borders" x="2" y="54" width="1" height="1" fill="#000000" fill-opacity="0"/>
+</svg>

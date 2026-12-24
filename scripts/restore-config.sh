@@ -128,7 +128,7 @@ if command -v gsettings >/dev/null 2>&1; then
             [[ "$key" == gtk-theme || "$key" == icon-theme || "$key" == overlay-scrolling ]] || die "Unzulässiger gsettings-Schlüssel in der Sicherung: $key"
             add_gsetting "$key" "$value"
         done < "$target/GSETTINGS.tsv"
-    elif [[ "$(gsettings get "$G_SCHEMA" gtk-theme 2>/dev/null)" == "'Luna'" ]]; then
+    elif [[ "$(gsettings get "$G_SCHEMA" gtk-theme 2>/dev/null)" =~ ^\'Luna(Olive|Silver)?\'$ ]]; then
         old_theme="$(sed -n 's/^gtk-theme-name=//p' "$target/files/.config/gtk-3.0/settings.ini" 2>/dev/null | head -n1 | tr -cd 'A-Za-z0-9 ._-')" || true
         add_gsetting gtk-theme "'${old_theme:-Breeze}'"
         add_gsetting overlay-scrolling true

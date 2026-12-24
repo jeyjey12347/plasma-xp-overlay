@@ -2,6 +2,20 @@
 
 Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 
+## Olivgrün und Silber vollständig – 2026-12-24
+
+**Wunsch des Nutzers:** „Oliv und Silber bauen“. Abnahme auf dem Zielrechner steht aus.
+
+- **Farbquellen:** `classic-stylesheets` 2.1.3 (nielssp, MIT) und die WPF-Themes „Luna“ aus `dotnet/wpf` (MIT). Übernommen wurden nur Farbwerte. In `tokens/luna.json` steht bei jedem Wert `abgeglichen` mit `quelle` oder `ungeprueft`.
+- **Geschätzt (`ungeprueft`):** Task-Knöpfe, Popups, Systemabschnitt und Startmenü in beiden Farben, dazu in Oliv die Leiste (aus der Titelleiste abgeleitet) und die Knopfzustände „Maus darüber“ und „gedrückt“. Oliv und der Startmenü-Kopf in Silber behalten die Form der gemessenen blauen Verläufe, nur Farbton und Helligkeit sind anders. Ein XP-Bildschirmfoto in Oliv oder Silber würde diese Teile prüfbar machen.
+- **Oliv, Titel und Leiste dunkler als die Quelle:** XP legte einen Schatten unter die weiße Schrift, Aurorae und die Fensterliste können das nicht. Der Verlauf ist deshalb nur so weit abgedunkelt, bis Weiß 3:1 erreicht.
+- **Oliv, Markierung weiß auf `#93A070` (2,8:1) wie im Original.** Das ersetzt die Entscheidung aus Phase 1 (schwarze Schrift), weil der Nutzer „1 zu 1“ möchte. Die Tests haben dafür genau diese eine Ausnahme.
+- **Silber, dunkle Schrift** in Titel, Leiste und Popups; Minimieren/Maximieren mit dunklem Zeichen und weißer Kante, Schließen weiß.
+- **Namen:** Blau behält alle bisherigen Namen (`Luna`, `luna-switcher`, `org.xpoverlay.luna`), damit ein Upgrade nichts umbenennt. Neu sind `LunaOlive`/`LunaSilver` und die Zusätze `-olive`/`-silver`.
+- **Startmenü:** ein Widget für alle Farben. Die Stile `luna-olive` und `luna-silver` tragen in `xp-startbutton.svg` eine unsichtbare Marke, an der das Menü seine Farben erkennt (`KSvg.Svg.hasElement`). So folgt es dem Plasma-Stil auch, wenn man ihn in den Systemeinstellungen wechselt.
+- **Blau ist unverändert:** Alle erzeugten blauen Dateien sind Byte für Byte gleich geblieben; nur `XpTheme.qml` enthält jetzt alle drei Farben.
+- **Ungeprüft:** das Umschalten in einer echten Plasma-Sitzung.
+
 ## Phase 9 – Paket, README, Deinstallationstest – 2026-12-24
 
 - **Das Paket legt nur bereit** (`/usr/share/plasma-xp-overlay`, Befehl `plasma-xp-overlay`) und installiert die Themes nicht systemweit. So bleibt es ein Overlay: Jeder Benutzer aktiviert selbst, Sicherung und Rücknahme laufen über dieselben Skripte wie aus dem Projektordner.
@@ -10,7 +24,7 @@ Neueste oben. Jeder Eintrag: was, warum, welche Alternative verworfen wurde.
 - **Deinstallationstest** vergleicht das ganze Home vorher und nachher. Übrig bleiben die Sicherungen und leere Standardordner (z. B. `~/.config/gtk-4.0`), die auch Plasma anlegt.
 - **Geprüft:** mit `makepkg` gebaut (Ubuntu-Container, `-d`, weil die Arch-Pakete dort fehlen), mit `pacman` in einen Testordner installiert und entfernt; der Test läuft auch mit dem Inhalt dieses Pakets.
 - **Ungeprüft:** Bauen mit Abhängigkeiten auf CachyOS und die Abnahme in einem frischen Plasma-Konto. Plasma-Befehle waren im Test Attrappen.
-- **Offen:** Rahmen, Plasma-Stil, Startmenü, Qt- und GTK-Theme in Olivgrün und Silber.
+- **Damals offen:** Olivgrün und Silber (seitdem ergänzt, siehe oben).
 
 ## Phase 8 – Anmeldebildschirm für SDDM – 2026-12-24
 
@@ -350,7 +364,7 @@ Alle drei Teile entstehen aus Skripten, damit die drei Farbvarianten nicht ausei
 
 ### Farbschema: Lesbarkeit hat Vorrang
 `tests/test-gen-colors.py` prüft WCAG-Kontraste. Das hat drei Schätzfehler aufgedeckt:
-- **Oliv:** weißer Markierungstext auf `#93A070` hatte Kontrast 2,8 → schwarzer Text (7,5).
+- **Oliv:** weißer Markierungstext auf `#93A070` hatte Kontrast 2,8 → schwarzer Text (7,5). Später wieder weiß, siehe „Olivgrün und Silber vollständig“.
 - **Silber:** weißer Markierungstext auf `#B2B4BF` hatte Kontrast 2,1 → schwarzer Text.
 - **Oliv-Titelleiste:** zu hell für weißen Text (1,8) → Verlauf dunkler geschätzt.
 Zusätzlich mischt der Generator Link- und Statusfarben automatisch Richtung Textfarbe, bis sie auf jedem Hintergrund lesbar sind, und dunkelt den „Complementary“-Bereich (Sperrbildschirm, Abmelden) bis Kontrast 4,5 ab. **Ob Oliv und Silber so „nach XP“ aussehen, beurteilt der Nutzer am Bildschirm.**

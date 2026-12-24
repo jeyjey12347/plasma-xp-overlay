@@ -7,7 +7,7 @@ gestartet und keine Sitzung beendet. Ob es im echten Plasma genauso läuft, zeig
 Abnahme auf dem Zielrechner (docs/TESTING.md, Phase 5).
 
 Aufruf: python3 tests/test-startmenu.py              (QT_PYTHON=… für ein Python mit PySide6)
-        … --preview DATEI.png [--search|--programs]  zeichnet das Menü, statt zu prüfen
+        … --preview DATEI.png [--search|--programs] [--variant olive|silver]  zeichnet das Menü, statt zu prüfen
           Symbole aus XP_TEST_ICONS=<Icon-Theme>[:<Ersatz-Theme>], weitere Schriften aus XP_TEST_FONTS=<Ordner>,
           Größe über QT_SCALE_FACTOR
 """
@@ -15,6 +15,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -394,7 +395,7 @@ def test_configuration(d):
     mocks.INSTALLED.update(saved)
 
 
-def test_look(d):
+def test_look(d, variant="blue"):
     d.open()
     image = d.window.grabWindow()
     ratio = d.window.devicePixelRatio()
@@ -406,7 +407,7 @@ def test_look(d):
 
     sys.path.insert(0, str(ROOT / "tools"))
     from luna_tokens import load_variant
-    t = load_variant("blue")
+    t = load_variant(variant)
     w, h = d.js("menu.width"), d.js("menu.height")
     near(6, 74, t.color("startmenu.left.background"), "linke Spalte")
     near(w - 12, 74, t.color("startmenu.right.background"), "rechte Spalte")
@@ -432,6 +433,28 @@ def test_look(d):
         near(x, 4, t.color("selection.background"), f"Untermenü: Markierung bis zum Rand (x={x})")
     near(w // 2, h - 3, t.color("menu.background"), "Untermenü: weiß")
     d.open(False)
+
+
+def set_variant(engine, name):
+    """So wie Plasma, wenn ein anderer Stil aktiv wird: xp-startbutton.svg bringt andere Marken mit."""
+    svg = ET.parse(ROOT / f"src/plasma-style/luna-{name}/widgets/xp-startbutton.svg").getroot()
+    ids = [e.get("id") for e in svg.iter() if (e.get("id") or "").startswith("hint-variant-")]
+    component = QQmlComponent(engine)
+    component.setData(b"import QtQml; import org.kde.ksvg; QtObject { function set(ids) { ElementStore.ids = ids } }", QUrl())
+    setter = component.create()
+    engine.globalObject().setProperty("xpSetter", engine.newQObject(setter))
+    engine.evaluate(f"xpSetter.set({ids!r})")
+    QTest.qWait(20)
+
+
+def test_variants(d):
+    for variant in ("olive", "silver", "blue"):     # Blau am Schluss: auch der Weg zurück
+        set_variant(d.engine, variant)
+        same(d.js("XpTheme.variant"), variant, "Startmenü folgt dem Plasma-Stil")
+        test_look(d, variant)
+    # Pfeile auf der Markierung sind nur weiß, wenn auch die Schrift dort weiß ist
+    for name in ("XpMenuEntry.qml", "ItemListDelegate.qml"):
+        ok('&& Qt.colorEqual(XpTheme.highlightText, "#FFFFFF") ? "../images/arrow-selected.svg"' in (PKG / "ui" / name).read_text(), f"{name}: Pfeilfarbe")
 
 
 def make_engine(locale):
@@ -489,12 +512,14 @@ def main():
     engine = make_engine("de_DE")
     plasmoid = mocks.install(engine, PKG / "config/main.xml", os.environ.get("XP_TEST_ICONS"))
     desk = Desk(engine, plasmoid)
+    if "--variant" in args:
+        set_variant(engine, args[args.index("--variant") + 1])
     if "--preview" in args:
         preview(desk, args[args.index("--preview") + 1], args)
         code = 0
     else:
         for test in (test_content, test_open_close, test_keyboard, test_submenus, test_mouse, test_context_menu, test_search,
-                     test_look, test_configuration):
+                     test_look, test_variants, test_configuration):
             try:
                 test(desk)
             except Exception as error:

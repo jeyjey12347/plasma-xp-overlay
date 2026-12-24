@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-plasma-style.py, nicht von Hand bearbeiten
+# Deckend wie im XP-Original: keine Unschärfe, kein Kontrasteffekt, keine adaptive Transparenz.
+[ContrastEffect]
+enabled=false
+
+[BlurBehindEffect]
+enabled=false
+
+[AdaptiveTransparency]
+enabled=false

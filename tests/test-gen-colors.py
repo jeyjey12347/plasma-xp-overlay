@@ -84,7 +84,9 @@ for path in files:
             ok(False, f"{label}: [{sec}] ungültiger Farbwert")
             continue
         c = contrast(values["ForegroundNormal"], values["BackgroundNormal"])
-        ok(c >= 4.5, f"{label}: [{sec}] Text/Hintergrund-Kontrast {c:.2f} < 4.5")
+        # Oliv: weiße Schrift auf #93A070 ist das XP-Original (2,8), siehe DECISIONS
+        low = 2.7 if "Olive" in label and sec == "Colors:Selection" else 4.5
+        ok(c >= low, f"{label}: [{sec}] Text/Hintergrund-Kontrast {c:.2f} < {low}")
         c = contrast(values["ForegroundLink"], values["BackgroundNormal"])
         ok(c >= 3.0, f"{label}: [{sec}] Link-Kontrast {c:.2f} < 3.0")
 

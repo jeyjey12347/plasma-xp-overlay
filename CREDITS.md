@@ -5,6 +5,8 @@ Jede übernommene Datei oder jeder abgeleitete Code wird hier eingetragen, **bev
 | Was | Quelle | Lizenz | Wo im Repo | geprüft am |
 |---|---|---|---|---|
 | Farbwerte, Verlaufsstopps und Maße als Referenz (nur Zahlen, keine Dateien übernommen; die Knopfbilder `themes/XP/icon/*.svg` nur ausgemessen, nicht nachgezeichnet) | XP.css 0.2.6 von Adam Hammad und Jordan Scales (npm `xp.css`, github.com/botoxparty/XP.css), `themes/XP/` | MIT | `tokens/luna.json` (Status `abgeglichen`) | 2026-12-21, Knöpfe/Rahmen 2026-12-22, Bedienelemente 2026-12-24 |
+| Farbwerte und Verlaufsstopps für Olivgrün und Silber (nur Zahlen, keine Dateien übernommen) | classic-stylesheets 2.1.3 von nielssp (npm `classic-stylesheets`, github.com/nielssp/classic-stylesheets), `themes/winxp/skins/` | MIT | `tokens/luna.json` (`variants`) | 2026-12-24 |
+| Farbwerte für Fortschrittsbalken (Oliv, Silber) und Eingaberahmen (Silber), nur Zahlen | WPF von der .NET Foundation (github.com/dotnet/wpf), `PresentationFramework.Luna/Themes/` | MIT | `tokens/luna.json` (`variants`) | 2026-12-24 |
 | Lizenztexte GPL-2.0-or-later, CC-BY-SA-4.0 | SPDX License List Data (github.com/spdx/license-list-data) | jeweilige Lizenztexte | `LICENSES/` | 2026-12-21 |
 | Leiste `org.xpoverlay.panel` (Abzweig, Änderungen mit `XP-Overlay:` markiert) | plasma-desktop v6.8.4, `containments/panel/` – Marco Martin, Niccolò Venerandi, ivan tkachenko u. a. (KDE) | GPL-2.0-or-later; `LayoutManager.js` LGPL-2.0-or-later (laut Dateiköpfen) | `src/plasmoids/org.xpoverlay.panel/` | 2026-12-22 |
 | Startmenü `org.xpoverlay.startmenu` (Abzweig von Kicker; eigener Start-Knopf in `CompactRepresentation.qml`, eigenes Menü in `Xp*.qml` und `KickerModel.qml`) | plasma-desktop v6.8.4, `applets/kicker/` – Eike Hein, Aurélien Gâteau, ivan tkachenko u. a. (KDE) | GPL-2.0-or-later (laut Dateiköpfen) | `src/plasmoids/org.xpoverlay.startmenu/` | 2026-12-22 |
@@ -21,15 +23,15 @@ Jede übernommene Datei oder jeder abgeleitete Code wird hier eingetragen, **bev
 | Hintergrundbild „Luna-Wiese“ (prozedural, eigene Komposition) | `tools/make-wallpaper.py`, `src/wallpaper/XP-Meadow/` | CC-BY-SA-4.0 |
 | Mauszeiger „Luna-Zeiger“ (eigene Zeichnungen) | `tools/make-cursors.py` | CC-BY-SA-4.0 |
 | Farbschemata | `tools/gen-colors.py`, `src/colors/` | GPL-2.0-or-later |
-| Plasma-Stil „Luna Blau“ (eigene Zeichnungen, inkl. Start-Knopf mit eigenem Zeichen und Systemabschnitt) | `tools/make-plasma-style.py`, `src/plasma-style/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
+| Plasma-Stil „Luna“ in Blau, Oliv, Silber (eigene Zeichnungen, inkl. Start-Knopf mit eigenem Zeichen und Systemabschnitt) | `tools/make-plasma-style.py`, `src/plasma-style/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
 | Taskleisten-Layout | `src/layout/xp-panel.js`, `scripts/apply-layout.sh` | GPL-2.0-or-later |
-| Fensterdekoration „Luna Blau“ (eigene Zeichnungen: Rahmen, Titelleiste, vier Knöpfe) | `tools/make-aurorae.py`, `src/aurorae/LunaBlue/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
-| Kvantum-Theme „Luna“ (eigene Zeichnungen aller Qt-Bedienelemente) | `tools/make-kvantum.py`, `src/kvantum/Luna/` | CC-BY-SA-4.0 (Grafik und Konfiguration), Generator GPL-2.0-or-later |
-| GTK-Theme „Luna“ (eigene Zeichnungen, eigenes CSS) | `tools/make-gtk.py`, `src/gtk/Luna/` | CC-BY-SA-4.0 (Grafik und CSS), Generator GPL-2.0-or-later |
+| Fensterdekoration „Luna“ in Blau, Oliv, Silber (eigene Zeichnungen: Rahmen, Titelleiste, vier Knöpfe) | `tools/make-aurorae.py`, `src/aurorae/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
+| Kvantum-Theme „Luna“ (eigene Zeichnungen aller Qt-Bedienelemente) | `tools/make-kvantum.py`, `src/kvantum/` | CC-BY-SA-4.0 (Grafik und Konfiguration), Generator GPL-2.0-or-later |
+| GTK-Theme „Luna“ (eigene Zeichnungen, eigenes CSS) | `tools/make-gtk.py`, `src/gtk/` | CC-BY-SA-4.0 (Grafik und CSS), Generator GPL-2.0-or-later |
 | Startmenü-Symbole und Farben (eigene Zeichnungen: Schlüssel, Ein/Aus-Zeichen, Pfeile, Margerite als Benutzerbild) | `tools/make-startmenu.py`, `src/plasmoids/org.xpoverlay.startmenu/contents/images/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
 | Icon-Theme „Luna“ (eigene Zeichnungen: Ordner, Geräte, Programme, Aktionen, Dateitypen, Meldungen, Infobereich) | `tools/make-icons.py`, `src/icons/luna-icons/` | CC-BY-SA-4.0 (Grafik), Generator GPL-2.0-or-later |
 | Firefox-Stil „Luna“ (eigenes CSS, eigene Symbole) | `tools/make-firefox.py`, `src/firefox/`, `scripts/firefox-theme.py` | CC-BY-SA-4.0 (CSS und Grafik), Skripte GPL-2.0-or-later |
-| Fensterwechsler, Willkommen-Bildschirm und globales Design (eigenes QML, eigene Vorschaubilder) | `tools/make-lookandfeel.py`, `src/kwin/tabbox/luna-switcher/`, `src/look-and-feel/org.xpoverlay.luna/` | GPL-2.0-or-later, Vorschaubilder CC-BY-SA-4.0 |
+| Fensterwechsler, Willkommen-Bildschirm und globales Design (eigenes QML, eigene Vorschaubilder) | `tools/make-lookandfeel.py`, `src/kwin/tabbox/`, `src/look-and-feel/` | GPL-2.0-or-later, Vorschaubilder CC-BY-SA-4.0 |
 | Anmelde-Theme „Luna (XP)“ für SDDM (eigenes QML, eigene Zeichnungen und Texte; enthält den Tahoma-Nachbau aus Wine, LGPL-2.1-or-later) | `tools/make-sddm.py`, `src/sddm/luna-sddm/` | GPL-2.0-or-later, Grafik CC-BY-SA-4.0 |
 | Klang-Theme „Luna“ (synthetisiert, eigene Tonfolgen, keine Microsoft-Klänge) | `tools/make-sounds.py` | Klänge CC-BY-SA-4.0, Generator GPL-2.0-or-later |
 | Paket und Startbefehl | `packaging/` | GPL-2.0-or-later |

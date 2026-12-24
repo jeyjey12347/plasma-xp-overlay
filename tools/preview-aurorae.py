@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Vorschau der Fensterdekoration „Luna Blau“ ohne KWin.
+"""Vorschau der Fensterdekoration (alle Varianten) ohne KWin.
 
 Baut die Anordnung von Aurorae v6.8.4 (v2/decoration.cpp) nach: Rahmen per KSvg-Neunteilung,
 Knöpfe rechts (Minimieren, Maximieren, Schließen), links das Programmsymbol, dazwischen der
-Titel in der Fenstertitel-Schrift. Maße kommen aus src/aurorae/LunaBlue/LunaBluerc.
+Titel in der Fenstertitel-Schrift. Maße kommen aus src/aurorae/Luna<Variante>/.
 
 Aufruf (braucht PySide6):
   python3 tools/preview-aurorae.py [--out tests/screenshots/phase3] [--scale 1.2]
@@ -25,16 +25,19 @@ from PySide6.QtSvg import QSvgRenderer  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 THEME = ROOT / "src" / "aurorae" / "LunaBlue"
+WINDOW = "#ECE9D8"
 _spec = importlib.util.spec_from_file_location("pps", ROOT / "tools" / "preview-plasma-style.py")
 pps = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(pps)
 Frame = pps.Frame
+sys.path.insert(0, str(ROOT / "tools"))
+from luna_tokens import load_variant  # noqa: E402
 
 
 def layout():
     cp = configparser.ConfigParser()
     cp.optionxform = str
-    cp.read(THEME / "LunaBluerc", encoding="utf-8")
+    cp.read(THEME / f"{THEME.name}rc", encoding="utf-8")
     g, lay = cp["General"], {k: float(v) for k, v in cp["Layout"].items()}
 
     def col(v):
@@ -81,7 +84,7 @@ def draw_window(p, rect, title, active, lay, colors, font, maximized=False, hove
     # Fensterinhalt (beige wie XP-Fenster) über der Dekoration
     client = QRectF(rect.x() + borders[0], rect.y() + borders[1],
                     rect.width() - borders[0] - borders[2], rect.height() - borders[1] - borders[3])
-    p.fillRect(client, QColor("#ECE9D8"))
+    p.fillRect(client, QColor(WINDOW))
     p.setPen(QColor("#000000"))
     f = QFont(font)
     f.setPixelSize(11)
@@ -127,7 +130,12 @@ def main(argv):
     ap.add_argument("--out", default=str(ROOT / "tests" / "screenshots" / "phase3"))
     ap.add_argument("--scale", type=float, default=1.2)
     ap.add_argument("--title-font-file", help="Schriftdatei für die Titel (Standard: installierte „Fira Sans“ Fett)")
+    ap.add_argument("--variant", choices=("blue", "olive", "silver"), default="blue")
     args = ap.parse_args(argv)
+    global THEME, WINDOW
+    THEME = ROOT / "src" / "aurorae" / f"Luna{args.variant.capitalize()}"
+    colors = load_variant(args.variant)
+    WINDOW = colors.color("window.background")
     QGuiApplication(sys.argv[:1])
     fid = QFontDatabase.addApplicationFont(str(ROOT / "src/fonts/wine-tahoma/tahoma.ttf"))
     QFontDatabase.addApplicationFont(str(ROOT / "src/fonts/wine-tahoma/tahomabd.ttf"))
@@ -157,14 +165,14 @@ def main(argv):
     draw_window(p, QRectF(300, 130, 420, 240), "Unbenannt – Editor", True, lay, (act, inact), family,
                 hover="close", title_font=title_family)
     p.end()
-    img.save(str(out / "fenster-blue.png"))
+    img.save(str(out / f"fenster-{args.variant}.png"))
 
     # 2) Knopf-Zustände groß
     states = ["active", "hover", "pressed", "inactive", "hover-inactive", "pressed-inactive", "deactivated"]
     names = ["minimize", "maximize", "restore", "close"]
     z = 4
     img = QImage((len(states) * 26 + 10) * z, (len(names) * 26 + 10) * z, QImage.Format_ARGB32_Premultiplied)
-    img.fill(QColor("#0054E3"))
+    img.fill(QColor(colors.gradient_at("titlebar.active", 0.5)))
     p = QPainter(img)
     p.setRenderHint(QPainter.Antialiasing)
     p.scale(z, z)
@@ -172,11 +180,11 @@ def main(argv):
         for c, st in enumerate(states):
             Button(n).paint(p, QRectF(8 + c * 26, 8 + r * 26, 21, 21), st)
     p.end()
-    img.save(str(out / "knoepfe-blue.png"))
+    img.save(str(out / f"knoepfe-{args.variant}.png"))
 
     # 3) Maximiert, oben am Bildschirm
     img = QImage(round(lw * s), round(80 * s), QImage.Format_ARGB32_Premultiplied)
-    img.fill(QColor("#ECE9D8"))
+    img.fill(QColor(WINDOW))
     p = QPainter(img)
     p.setRenderHint(QPainter.Antialiasing)
     p.setRenderHint(QPainter.TextAntialiasing)
@@ -184,7 +192,7 @@ def main(argv):
     draw_window(p, QRectF(0, 0, lw, 80), "Maximiertes Fenster – Firefox", True, lay, (act, inact), family,
                 maximized=True, title_font=title_family)
     p.end()
-    img.save(str(out / "maximiert-blue.png"))
+    img.save(str(out / f"maximiert-{args.variant}.png"))
     print(f"Vorschau geschrieben nach {out}")
 
 

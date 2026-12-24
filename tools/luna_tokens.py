@@ -69,6 +69,34 @@ class Tokens:
         return self.data["fonts"][name]
 
 
+def sync(folders, check, tool, what):
+    """Schreibt {Ordner: {Datei: Inhalt}} oder prüft (check), ob alles aktuell ist. Liefert den Exit-Code."""
+    stale = []
+    for out, files in folders.items():
+        for p in sorted(out.rglob("*")) if out.exists() else ():
+            if p.is_file() and p not in {out / rel for rel in files}:
+                stale.append(f"{p.relative_to(ROOT)} (überzählig)")
+                if not check:
+                    p.unlink()
+        for rel, content in files.items():
+            p = out / rel
+            if p.exists() and p.read_text(encoding="utf-8") == content:
+                continue
+            stale.append(str(p.relative_to(ROOT)))
+            if not check:
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(content, encoding="utf-8")
+    if not check:
+        print(f"Geschrieben: {len(stale)} Datei(en).")
+        return 0
+    if stale:
+        print(f"Veraltet – bitte tools/{tool} ausführen:")
+        print("\n".join(f"  {s}" for s in stale))
+        return 1
+    print(f"OK: {what} aktuell.")
+    return 0
+
+
 def load_raw(path=TOKENS_FILE):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 

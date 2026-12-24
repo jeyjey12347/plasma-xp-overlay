@@ -18,16 +18,21 @@ KDE Plasma 6 (CachyOS, Arch) im Stil von Windows XP „Luna“: Taskleiste mit g
 |---|---|
 | ![Taskleiste](tests/screenshots/phase2b/taskleiste-blue.png) | ![Eigene Symbole](tests/screenshots/phase6/symbole.png) |
 
+| Olivgrün | Silber |
+|---|---|
+| ![Olivgrün](tests/screenshots/varianten/desktop-olive.png) | ![Silber](tests/screenshots/varianten/desktop-silver.png) |
+
 Alle Bilder sind gezeichnete Vorschauen aus den echten Theme-Dateien, keine Bildschirmfotos einer Plasma-Sitzung.
 
 ## Was dabei ist
 
-| Teil | Blau | Olivgrün, Silber |
-|---|---|---|
-| Farbschema | ja | ja |
-| Taskleiste, Popups, Startmenü | ja | noch nicht |
-| Fensterrahmen, Qt- und GTK-Bedienelemente | ja | noch nicht |
-| Symbole, Mauszeiger, Klänge, Hintergrundbild, Alt-Tab, Willkommen- und Anmeldebildschirm | ja | wie Blau |
+| Teil | Blau, Olivgrün, Silber |
+|---|---|
+| Farbschema, Taskleiste, Popups, Startmenü | je Farbe eigen |
+| Fensterrahmen, Qt- und GTK-Bedienelemente, Alt-Tab, Firefox | je Farbe eigen |
+| Symbole, Mauszeiger, Klänge, Hintergrundbild, grüner Start-Knopf, Willkommen- und Anmeldebildschirm | in allen Farben gleich |
+
+In Olivgrün und Silber sind Startmenü, Popups, Fensterknöpfe in der Leiste und der Bereich um die Uhr geschätzt, dafür gab es keine frei lizenzierte Vorlage.
 
 **Grenzen:** Programme mit libadwaita (neuere GNOME-Programme) behalten ihr eigenes Aussehen. Schrift, Symbole und Klänge sind freie Nachbauten oder Eigenes und gleichen dem Original nur. Geprüft mit Plasma 6.8.4; ein Plasma-Update kann einzelne Teile verändern.
 
@@ -62,7 +67,17 @@ Benötigt `python`, `librsvg` und `xorg-xcursorgen`; für die Bedienelemente in 
 ./scripts/apply-layout.sh --apply --replace     # Taskleiste im XP-Aufbau; ersetzt vorhandene Leisten
 ```
 
-Danach einmal ab- und wieder anmelden. Vor jedem Aktivieren wird die aktuelle Konfiguration gesichert. Ohne `--apply` wird nur installiert bzw. nur gezeigt, was passieren würde. Mit `--variant olive` oder `silver` wechselt bisher nur das Farbschema.
+Danach einmal ab- und wieder anmelden. Vor jedem Aktivieren wird die aktuelle Konfiguration gesichert. Ohne `--apply` wird nur installiert bzw. nur gezeigt, was passieren würde.
+
+### Farbe wechseln
+
+```bash
+./scripts/install.sh --apply --variant olive     # Olivgrün
+./scripts/install.sh --apply --variant silver    # Silber
+./scripts/install.sh --apply --variant blue      # zurück zu Blau
+```
+
+Danach ab- und wieder anmelden. Firefox wird getrennt umgestellt: `./scripts/firefox-theme.py --apply --variant olive`. Im Paket heißen die Befehle `plasma-xp-overlay install` und `plasma-xp-overlay firefox` mit denselben Optionen.
 
 ### Firefox (freiwillig, Firefox vorher schließen)
 

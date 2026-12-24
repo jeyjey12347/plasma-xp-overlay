@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from luna_tokens import ROOT, load_variant, mix  # noqa: E402
+from luna_tokens import ROOT, load_variant, mix, sync  # noqa: E402
 from svgframe import _fmt  # noqa: E402
 
 
@@ -39,8 +39,7 @@ def _load(name, file):
 KV = _load("make_kvantum", "make-kvantum.py")
 AUR = _load("make_aurorae", "make-aurorae.py")
 
-THEME = "Luna"
-OUT = ROOT / "src" / "gtk" / THEME
+OUT = ROOT / "src" / "gtk"
 SPDX = "SPDX-License-Identifier: CC-BY-SA-4.0"
 NOTE = "erzeugt von tools/make-gtk.py, nicht von Hand bearbeiten"
 WHITE, BLACK = "#FFFFFF", "#000000"
@@ -92,7 +91,7 @@ def assets(t):
         out[f"tree-row-{sign}.svg"] = asset(t, 9, 13, lambda p, x, y, s=sign: KV.tree_box(p, x, y + 2, s))
     # Winkel 9 × 9 für Auswahlliste und Drehfeld (die Knopffläche zeichnet blue_css)
     chev = t.color("dropdown.chevron")
-    for st, colr in (("normal", chev), ("disabled", mix(chev, "#F4F3EE", 0.6))):
+    for st, colr in (("normal", chev), ("disabled", t.color("dropdown.chevron.disabled"))):
         for d in ("up", "down"):
             out[f"chevron-{d}-{st}.svg"] = asset(t, 9, 9, lambda p, x, y, d=d, colr=colr: KV.path(
                 KV._shift(KV.ARROWS[d], x, y), stroke=colr, width=1.6, extra=' stroke-linecap="square"'))
@@ -196,16 +195,21 @@ def css(t, gtk):
     chunk = grad(t.gradient("progressbar.chunk"))
     chunk_v = grad(t.gradient("progressbar.chunk"), "to right")
     track = t.gradient("scrollbar.track")
-    title_active = [(o, col) for o, col in t.gradient("titlebar.active")]
+    title_active, title_inactive = t.gradient("titlebar.active"), t.gradient("window.inactive.title")
+    title_mid, title_fg = t.gradient_at("titlebar.active", 0.4), c("titlebar.text")
     base = c("window.inactive.base")
-    title_inactive = [(o, mix(col, base, AUR.INACTIVE_AMOUNT)) for o, col in title_active]
 
     def tb(kind, st, inactive=False):
         """Verlauf eines Titelleistenknopfs aus den Tokens der Fensterdekoration."""
         def k(name):
             v = c(f"{kind}.{st}.{name}")
             return mix(v, base, AUR.INACTIVE_BUTTON_AMOUNT) if inactive else v
-        return grad([(0, mix(k("tl"), WHITE, 0.15)), (0.18, k("tl")), (0.5, k("mid")), (1, k("br"))], "135deg")
+        return grad([(0, mix(k("tl"), WHITE, 0.15)), (0.18, k("tl")), (0.5, k("mid")), (1, k("br"))], "to bottom" if t.metric("titlebutton.gradient") == 2 else "135deg")
+
+    # Silber hat dunklen Titeltext ohne Schatten und einen eigenen Rand um „Schließen“
+    title_shadow = f"1px 1px {c('titlebar.text.shadow')}" if title_fg == WHITE else "none"
+    same_close = (c("closebutton.border"), c("closebutton.glyph")) == (c("titlebutton.border"), c("titlebutton.glyph"))
+    close_extra = "" if same_close else f" border-color: {c('closebutton.border')}; color: {c('closebutton.glyph')};"
 
     def frame(inactive):
         pal = AUR.palette(t, inactive)
@@ -276,7 +280,7 @@ def css(t, gtk):
                     ("theme_tooltip_fg_color", c("tooltip.text")), ("link_color", c("link.text")),
                     ("accent_bg_color", sel), ("accent_fg_color", sel_fg), ("accent_color", sel),
                     ("window_bg_color", win), ("window_fg_color", text), ("view_bg_color", view),
-                    ("view_fg_color", text), ("headerbar_bg_color", "#0050EE"), ("headerbar_fg_color", WHITE),
+                    ("view_fg_color", text), ("headerbar_bg_color", title_mid), ("headerbar_fg_color", title_fg),
                     ("popover_bg_color", view), ("popover_fg_color", text), ("card_bg_color", view)):
         out.append(f"@define-color {name} {v};")
     out.append(f"""
@@ -392,7 +396,7 @@ scrollbar.vertical {{ background-image: {grad(track, "to right")}; }}
 scrollbar.horizontal {{ background-image: {grad(track, "to bottom")}; }}
 scrollbar trough {{ background: none; border: none; min-width: 17px; min-height: 17px; }}
 scrollbar slider {{
-  min-width: 15px; min-height: 15px; margin: 0; border: 1px solid {WHITE}; border-radius: 2px;
+  min-width: 15px; min-height: 15px; margin: 0; border: 1px solid {c('scrollbar.thumb.outer')}; border-radius: 2px;
   background-color: {c('scrollbar.thumb')}; background-repeat: no-repeat;
   background-image: {grip(t, "to bottom")}; background-size: 6px 100%; background-position: 4px 0;
   box-shadow: inset -3px 0 {c('scrollbar.thumb.shade')}, inset 1px 1px {c('scrollbar.thumb.edge')};
@@ -545,21 +549,21 @@ levelbar block.filled {{ background-color: {sel}; border-color: {c('button.borde
 
 /* ---- eigene Titelleisten (CSD): Luna-Blau wie die Fensterdekoration ---- */
 headerbar, .titlebar:not(headerbar) {{
-  min-height: 24px; padding: 2px 4px; color: {WHITE}; border: none; border-radius: 8px 7px 0 0;
-  background-color: #0050EE; background-image: {grad(title_active)}; box-shadow: none;
+  min-height: 24px; padding: 2px 4px; color: {title_fg}; border: none; border-radius: 8px 7px 0 0;
+  background-color: {title_mid}; background-image: {grad(title_active)}; box-shadow: none;
 }}
 headerbar:backdrop, .titlebar:not(headerbar):backdrop {{ background-image: {grad(title_inactive)}; }}
-headerbar .title, headerbar label.title {{ color: {WHITE}; font-weight: bold; text-shadow: 1px 1px {c('titlebar.text.shadow')}; }}
-headerbar .subtitle {{ color: {c('titlebar.text.inactive')}; }}
+headerbar .title, headerbar label.title {{ color: {title_fg}; font-weight: bold; text-shadow: {title_shadow}; }}
+headerbar .subtitle {{ color: {c('titlebar.text.inactive') if title_fg == WHITE else title_fg}; }}
 headerbar:backdrop .title {{ color: {c('titlebar.text.inactive')}; text-shadow: none; }}
 {titlebuttons} {{
-  min-width: 19px; min-height: 19px; padding: 0; margin: 0 1px; color: {WHITE};
-  border: 1px solid {WHITE}; border-radius: 3px; background-image: {tb('titlebutton', 'normal')}; box-shadow: none;
+  min-width: 19px; min-height: 19px; padding: 0; margin: 0 1px; color: {c('titlebutton.glyph')};
+  border: 1px solid {c('titlebutton.border')}; border-radius: 3px; background-image: {tb('titlebutton', 'normal')}; box-shadow: none;
   -gtk-icon-shadow: none;
 }}
 {titlebuttons}:hover {{ background-image: {tb('titlebutton', 'hover')}; box-shadow: none; }}
 {titlebuttons}:active {{ background-image: {tb('titlebutton', 'pressed')}; }}
-{titlebuttons}.close {{ background-image: {tb('closebutton', 'normal')}; }}
+{titlebuttons}.close {{ background-image: {tb('closebutton', 'normal')};{close_extra} }}
 {titlebuttons}.close:hover {{ background-image: {tb('closebutton', 'hover')}; }}
 {titlebuttons}.close:active {{ background-image: {tb('closebutton', 'pressed')}; }}
 {titlebuttons}:backdrop {{ background-image: {tb('titlebutton', 'normal', True)}; }}
@@ -620,22 +624,23 @@ def gtk_shadow_order(text):
     return re.sub(r"box-shadow: ([^;}]+);", turn, text)
 
 
-def index_theme():
+def index_theme(variant):
+    theme = KV.THEMES[variant]
     return f"""# {SPDX} – {NOTE}
 [Desktop Entry]
 Type=X-GNOME-Metatheme
-Name=Luna
-Comment=Bedienelemente im Stil von Luna (Blau), eigene Zeichnungen (plasma-xp-overlay)
+Name={theme}
+Comment=Bedienelemente im Stil von Luna ({KV.NAMES[variant]}), eigene Zeichnungen (plasma-xp-overlay)
 Encoding=UTF-8
 
 [X-GNOME-Metatheme]
-GtkTheme=Luna
+GtkTheme={theme}
 """
 
 
-def build():
-    t = load_variant("blue")
-    files = {"index.theme": index_theme(), "gtk-3.0/gtk.css": css(t, 3), "gtk-4.0/gtk.css": css(t, 4)}
+def build(variant):
+    t = load_variant(variant)
+    files = {"index.theme": index_theme(variant), "gtk-3.0/gtk.css": css(t, 3), "gtk-4.0/gtk.css": css(t, 4)}
     for name, content in assets(t).items():
         files[f"assets/{name}"] = content
         # doppelt große Fassung: gleiche Zeichnung (viewBox bleibt), nur width/height verdoppelt
@@ -646,34 +651,8 @@ def build():
 
 
 def main(argv):
-    check = "--check" in argv
-    files = build()
-    stale = []
-    expected = {OUT / rel for rel in files}
-    if OUT.exists():
-        for f in sorted(OUT.rglob("*")):
-            if f.is_file() and f not in expected:
-                stale.append(str(f.relative_to(ROOT)) + " (überzählig)")
-                if not check:
-                    f.unlink()
-    for rel, content in files.items():
-        f = OUT / rel
-        if f.exists() and f.read_text(encoding="utf-8") == content:
-            continue
-        stale.append(str(f.relative_to(ROOT)))
-        if not check:
-            f.parent.mkdir(parents=True, exist_ok=True)
-            f.write_text(content, encoding="utf-8")
-    if check:
-        if stale:
-            print("Veraltet – bitte tools/make-gtk.py ausführen:")
-            for s in stale:
-                print("  " + s)
-            return 1
-        print("OK: GTK-Theme ist aktuell.")
-        return 0
-    print(f"Geschrieben: {len(stale)} Datei(en).")
-    return 0
+    folders = {OUT / theme: build(variant) for variant, theme in KV.THEMES.items()}
+    return sync(folders, "--check" in argv, "make-gtk.py", "GTK-Theme ist")
 
 
 if __name__ == "__main__":

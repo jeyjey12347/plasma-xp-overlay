@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from luna_tokens import ROOT, load_variant  # noqa: E402
+from luna_tokens import ROOT, VARIANTS, load_variant  # noqa: E402
 
 PKG = ROOT / "src/plasmoids/org.xpoverlay.startmenu/contents"
 NOTE = "erzeugt von tools/make-startmenu.py, nicht von Hand bearbeiten"
@@ -27,6 +27,7 @@ COLORS = {
     "border": "startmenu.border", "borderLight": "startmenu.border.light",
     "headerText": "startmenu.header.text", "headerShadow": "startmenu.header.shadow",
     "highlight": "selection.background", "highlightText": "selection.text",
+    "pictureBackground": "startmenu.picture.background", "pictureBorder": "startmenu.picture.border",
     "menuBackground": "menu.background", "menuBorder": "menu.border", "inputBorder": "input.border",
 }
 METRICS = {
@@ -35,14 +36,38 @@ METRICS = {
 }
 
 
-def theme(t):
+def theme():
+    """Singleton mit allen Farbvarianten; welche gilt, verrät der aktive Plasma-Stil."""
+    variants = {v: load_variant(v) for v in VARIANTS}
+    blue = variants["blue"]
     out = ["/*", "    SPDX-FileCopyrightText: 2026 plasma-xp-overlay", "    SPDX-License-Identifier: GPL-2.0-or-later",
-           "", f"    {NOTE}", "*/", "pragma Singleton", "", "import QtQuick", "", "QtObject {"]
-    out += [f'    readonly property color {k}: "{t.color(v)}"' for k, v in COLORS.items()]
-    out += [""] + [f"    readonly property int {k}: {t.metric(v)}" for k, v in METRICS.items()]
+           "", f"    {NOTE}", "*/", "pragma Singleton", "", "import QtQuick", "import org.kde.ksvg as KSvg", "", "QtObject {",
+           "    id: theme", "",
+           "    // Die Plasma-Stile luna-olive und luna-silver tragen im Start-Knopf eine unsichtbare Marke",
+           '    property string variant: "blue"',
+           "    readonly property KSvg.Svg marker: KSvg.Svg {",
+           '        imagePath: "widgets/xp-startbutton"',
+           "        onRepaintNeeded: theme.detect()",
+           "    }",
+           "    Component.onCompleted: detect()", "",
+           "    function detect() {",
+           f"        variant = {[v for v in VARIANTS if v != 'blue']!r}.find(name => marker.hasElement(\"hint-variant-\" + name)) ?? \"blue\";".replace("'", '"'),
+           "    }", "", "    readonly property var palettes: ({"]
+    for v, t in variants.items():
+        out.append(f"        {v}: {{")
+        out += [f'            {k}: "{t.color(token)}",' for k, token in COLORS.items()]
+        for name in ("header", "footer"):
+            stops = t.gradient(f"startmenu.{name}")
+            assert [o for o, _ in stops] == [o for o, _ in blue.gradient(f"startmenu.{name}")], f"{v}: startmenu.{name} braucht dieselben Stellen wie Blau"
+            out.append(f"            {name}: [" + ", ".join(f'"{c}"' for _, c in stops) + "],")
+        out.append("        },")
+    out += ["    })", "    readonly property var palette: palettes[variant]", ""]
+    out += [f"    readonly property color {k}: palette.{k}" for k in COLORS]
+    out += [""] + [f"    readonly property int {k}: {blue.metric(v)}" for k, v in METRICS.items()]
     for name in ("header", "footer"):
         out += ["", f"    readonly property Gradient {name}Gradient: Gradient {{"]
-        out += [f'        GradientStop {{ position: {o}; color: "{c}" }}' for o, c in t.gradient(f"startmenu.{name}")]
+        out += [f"        GradientStop {{ position: {o}; color: theme.palette.{name}[{i}] }}"
+                for i, (o, _) in enumerate(blue.gradient(f"startmenu.{name}"))]
         out += ["    }"]
     return "\n".join(out + ["}", ""])
 
@@ -82,14 +107,13 @@ def daisy():
 
 
 def build():
-    t = load_variant("blue")
     power = ('<g fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round">'
              '<path d="M8.7 7.9A6 6 0 1 0 15.3 7.9"/><path d="M12 5.6V12"/></g>\n')
     key = ('<g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">'
            '<circle cx="14.8" cy="9.2" r="3.4" stroke-width="2.4"/>'
            '<path d="M12.2 11.8L6.4 17.6M8.6 15.4L10.6 17.4" stroke-width="2.2"/></g>\n')
     files = {
-        "ui/XpTheme.qml": theme(t),
+        "ui/XpTheme.qml": theme(),
         "images/logoff.svg": footer_icon([(0, "#F9D67A"), (0.5, "#EDA62E"), (1, "#CF7D0C")], "#8A5A14", key),
         "images/shutdown.svg": footer_icon([(0, "#F0977C"), (0.45, "#DD4B2B"), (1, "#B22A10")], "#7C2412", power),
         "images/all-programs.svg": svg(18, 24, f'<defs>{lin("g", [(0, "#8FE08A"), (0.45, "#3DB83B"), (1, "#1E8C22")])}</defs>\n'
@@ -97,8 +121,8 @@ def build():
                                        '<path d="M3.1 5V12.4L13.8 12Z" fill="#FFFFFF" fill-opacity="0.28"/>\n'),
         "images/user.svg": daisy(),
     }
-    files["images/arrow.svg"] = triangle(t.color("startmenu.left.text"))
-    files["images/arrow-selected.svg"] = triangle(t.color("selection.text"))
+    files["images/arrow.svg"] = triangle("#000000")
+    files["images/arrow-selected.svg"] = triangle("#FFFFFF")
     return files
 
 

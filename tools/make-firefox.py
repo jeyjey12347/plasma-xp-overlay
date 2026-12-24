@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from luna_tokens import ROOT, load_variant, mix  # noqa: E402
+from luna_tokens import ROOT, VARIANTS, load_variant, mix  # noqa: E402
 
 OUT = ROOT / "src" / "firefox"
 NOTE = "erzeugt von tools/make-firefox.py, nicht von Hand bearbeiten"
@@ -115,7 +115,7 @@ def build():
     icons = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(icons)
     catalog = icons.catalog()
-    files = {"luna.css": css(load_variant("blue"))}
+    files = {f"luna{'' if v == 'blue' else '-' + v}.css": css(load_variant(v)) for v in VARIANTS}
     for name, source in ICONS.items():
         c = icons.Icon(48)
         catalog[source]["48"](c)

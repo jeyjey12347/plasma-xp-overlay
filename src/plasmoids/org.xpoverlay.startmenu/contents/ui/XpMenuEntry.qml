@@ -106,7 +106,7 @@ Item {
         width: 4
         height: 7
         mirror: root.LayoutMirroring.enabled
-        source: root.selected ? "../images/arrow-selected.svg" : "../images/arrow.svg"
+        source: root.selected && Qt.colorEqual(XpTheme.highlightText, "#FFFFFF") ? "../images/arrow-selected.svg" : "../images/arrow.svg"
         sourceSize: Qt.size(16, 28)
     }
 

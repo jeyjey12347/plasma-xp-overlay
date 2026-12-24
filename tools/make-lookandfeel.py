@@ -5,8 +5,9 @@ Aufruf:
   python3 tools/make-lookandfeel.py           # schreibt src/kwin/… und src/look-and-feel/…
   python3 tools/make-lookandfeel.py --check   # prüft nur, ob die Dateien aktuell sind
 
-  src/kwin/tabbox/luna-switcher/             Paket KWin/WindowSwitcher
-  src/look-and-feel/org.xpoverlay.luna/      Paket Plasma/LookAndFeel (defaults, Splash.qml, Vorschau-SVG)
+  src/kwin/tabbox/luna-switcher[-olive|-silver]/          Paket KWin/WindowSwitcher
+  src/look-and-feel/org.xpoverlay.luna[-olive|-silver]/   Paket Plasma/LookAndFeel (defaults, Splash.qml, Vorschau-SVG)
+Der Willkommen-Bildschirm ist in allen Varianten blau wie in XP.
 
 tools/build.sh ergänzt daraus die Vorschaubilder (PNG) und das Leisten-Skript src/layout/xp-panel.js.
 Schnittstellen geprüft an KWin und plasma-workspace v6.8.4: tabbox/tabboxhandler.cpp,
@@ -17,10 +18,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from luna_tokens import ROOT, load_variant  # noqa: E402
+from luna_tokens import ROOT, VARIANTS, load_variant  # noqa: E402
 
-SWITCHER = "src/kwin/tabbox/luna-switcher"
-LNF = "src/look-and-feel/org.xpoverlay.luna"
+SUFFIX = {"blue": "", "olive": "-olive", "silver": "-silver"}   # Blau hat keinen Zusatz
+NAMES = {"blue": ("Luna (XP)", "Luna (XP)"), "olive": ("Luna Olive Green (XP)", "Luna Olivgrün (XP)"), "silver": ("Luna Silver (XP)", "Luna Silber (XP)")}
 NOTE = "erzeugt von tools/make-lookandfeel.py, nicht von Hand bearbeiten"
 HEAD = f"""/*
     SPDX-FileCopyrightText: 2026 plasma-xp-overlay
@@ -30,19 +31,23 @@ HEAD = f"""/*
 */
 """
 UI_FONT = "Tahoma,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
-# Werte wie in scripts/install.sh; tests/test-lookandfeel.py vergleicht beide
-DEFAULTS = [
-    ("kdeglobals", "KDE", {"widgetStyle": "kvantum"}),
-    ("kdeglobals", "General", {"ColorScheme": "LunaBlue", "font": UI_FONT, "menuFont": UI_FONT, "toolBarFont": UI_FONT,
-                               "smallestReadableFont": UI_FONT.replace("Tahoma,8", "Tahoma,7")}),
-    ("kdeglobals", "WM", {"activeFont": "Fira Sans,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1"}),
-    ("kdeglobals", "Icons", {"Theme": "luna-icons"}),
-    ("plasmarc", "Theme", {"name": "luna-blue"}),
-    ("kcminputrc", "Mouse", {"cursorTheme": "luna-cursors"}),
-    ("kwinrc", "org.kde.kdecoration2", {"library": "org.kde.kwin.aurorae.v2", "theme": "__aurorae__svg__LunaBlue", "BorderSize": "Tiny"}),
-    ("kwinrc", "WindowSwitcher", {"LayoutName": "luna-switcher"}),
-    ("ksplashrc", "KSplash", {"Theme": "org.xpoverlay.luna"}),
-]
+
+
+def defaults(variant):
+    """Werte wie in scripts/install.sh; tests/test-lookandfeel.py vergleicht beide."""
+    name, suffix = VARIANTS[variant], SUFFIX[variant]
+    return [
+        ("kdeglobals", "KDE", {"widgetStyle": "kvantum"}),
+        ("kdeglobals", "General", {"ColorScheme": f"Luna{name}", "font": UI_FONT, "menuFont": UI_FONT, "toolBarFont": UI_FONT,
+                                   "smallestReadableFont": UI_FONT.replace("Tahoma,8", "Tahoma,7")}),
+        ("kdeglobals", "WM", {"activeFont": "Fira Sans,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1"}),
+        ("kdeglobals", "Icons", {"Theme": "luna-icons"}),
+        ("plasmarc", "Theme", {"name": f"luna-{variant}"}),
+        ("kcminputrc", "Mouse", {"cursorTheme": "luna-cursors"}),
+        ("kwinrc", "org.kde.kdecoration2", {"library": "org.kde.kwin.aurorae.v2", "theme": f"__aurorae__svg__Luna{name}", "BorderSize": "Tiny"}),
+        ("kwinrc", "WindowSwitcher", {"LayoutName": f"luna-switcher{suffix}"}),
+        ("ksplashrc", "KSplash", {"Theme": f"org.xpoverlay.luna{suffix}"}),
+    ]
 
 
 def ini(sections):
@@ -393,31 +398,34 @@ def previews(t):
     return desk, hello
 
 
-def build():
-    t = load_variant("blue")
+def build(variant):
+    t = load_variant(variant)
     preview, preview_splash = previews(t)
+    suffix, (name, name_de) = SUFFIX[variant], NAMES[variant]
+    switcher_dir, lnf_dir = f"src/kwin/tabbox/luna-switcher{suffix}", f"src/look-and-feel/org.xpoverlay.luna{suffix}"
+    extra, extra_de = ("", "") if variant == "blue" else (f" ({name})", f" ({name_de})")
     return {
-        f"{SWITCHER}/metadata.json": metadata(
-            "KWin/WindowSwitcher", "luna-switcher", "XP Window Switcher", "XP-Fensterwechsler",
+        f"{switcher_dir}/metadata.json": metadata(
+            "KWin/WindowSwitcher", f"luna-switcher{suffix}", "XP Window Switcher" + extra, "XP-Fensterwechsler" + extra_de,
             "Row of icons with the window title below, in the style of Windows XP",
             "Symbolreihe mit Fenstertitel darunter im Stil von Windows XP"),
-        f"{SWITCHER}/contents/ui/main.qml": switcher(t),
-        f"{LNF}/metadata.json": metadata(
-            "Plasma/LookAndFeel", "org.xpoverlay.luna", "Luna (XP)", "Luna (XP)",
+        f"{switcher_dir}/contents/ui/main.qml": switcher(t),
+        f"{lnf_dir}/metadata.json": metadata(
+            "Plasma/LookAndFeel", f"org.xpoverlay.luna{suffix}", name, name_de,
             "Look in the style of Windows XP; own artwork, no Microsoft files",
             "Aussehen im Stil von Windows XP; eigene Grafiken, keine Microsoft-Dateien", **{"X-Plasma-APIVersion": "2"}),
-        f"{LNF}/contents/defaults": ini([*DEFAULTS, ("Wallpaper", "", {"Image": "XP-Meadow"})]),
-        f"{LNF}/contents/layouts/defaults": ini([("kwinrc", "org.kde.kdecoration2", {"ButtonsOnLeft": "M", "ButtonsOnRight": "IAX"})]),
-        f"{LNF}/contents/splash/Splash.qml": splash(t),
-        f"{LNF}/previews-src/preview.svg": preview,
-        f"{LNF}/previews-src/splash.svg": preview_splash,
+        f"{lnf_dir}/contents/defaults": ini([*defaults(variant), ("Wallpaper", "", {"Image": "XP-Meadow"})]),
+        f"{lnf_dir}/contents/layouts/defaults": ini([("kwinrc", "org.kde.kdecoration2", {"ButtonsOnLeft": "M", "ButtonsOnRight": "IAX"})]),
+        f"{lnf_dir}/contents/splash/Splash.qml": splash(t),
+        f"{lnf_dir}/previews-src/preview.svg": preview,
+        f"{lnf_dir}/previews-src/splash.svg": preview_splash,
     }
 
 
 def main(argv):
-    files = build()
+    files = {f: text for variant in VARIANTS for f, text in build(variant).items()}
     stale = [f for f, text in files.items() if not (ROOT / f).is_file() or (ROOT / f).read_text(encoding="utf-8") != text]
-    extra = [str(p.relative_to(ROOT)) for top in (SWITCHER, LNF) for p in (ROOT / top).rglob("*")
+    extra = [str(p.relative_to(ROOT)) for top in ("src/kwin/tabbox", "src/look-and-feel") for p in (ROOT / top).rglob("*")
              if p.is_file() and p.name != ".gitkeep" and str(p.relative_to(ROOT)) not in files]
     if "--check" in argv:
         if stale or extra:

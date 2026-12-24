@@ -55,6 +55,7 @@ while read -r kind path; do
     case "$HOME/$path" in
         "$DATA"/*|"$HOME/.icons/luna-cursors"|"$HOME/.icons/luna-cursors"/*) ;;
         "$KVANTUM_DIR/Luna"|"$KVANTUM_DIR/Luna"/*) ;;
+        "$KVANTUM_DIR/LunaOlive"|"$KVANTUM_DIR/LunaOlive"/*|"$KVANTUM_DIR/LunaSilver"|"$KVANTUM_DIR/LunaSilver"/*) ;;
         "$HOME/.icons"|"$KVANTUM_DIR") [[ "$kind" == d ]] || die "Ungültiger Eintrag im Manifest: $kind $path" ;;
         *) die "Eintrag liegt außerhalb der erlaubten Ordner: $path" ;;
     esac
@@ -73,15 +74,15 @@ if [[ $keep_active -eq 0 && $quiet -eq 0 ]] && command -v kreadconfig6 >/dev/nul
     [[ "$(kreadconfig6 --file kdeglobals --group Icons --key Theme 2>/dev/null)" == luna-icons ]] && active+=("Symbole")
     [[ "$(kreadconfig6 --file plasmarc --group Theme --key name 2>/dev/null)" == luna-* ]] && active+=("Plasma-Stil")
     [[ "$(kreadconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme 2>/dev/null)" == __aurorae__svg__Luna* ]] && active+=("Fensterdekoration")
-    [[ "$(kreadconfig6 --file kwinrc --group TabBox --key LayoutName 2>/dev/null)" == luna-switcher ]] && active+=("Fensterwechsler")
-    [[ "$(kreadconfig6 --file ksplashrc --group KSplash --key Theme 2>/dev/null)" == org.xpoverlay.luna ]] && active+=("Willkommen-Bildschirm")
+    [[ "$(kreadconfig6 --file kwinrc --group TabBox --key LayoutName 2>/dev/null)" =~ ^luna-switcher(-olive|-silver)?$ ]] && active+=("Fensterwechsler")
+    [[ "$(kreadconfig6 --file ksplashrc --group KSplash --key Theme 2>/dev/null)" =~ ^org\.xpoverlay\.luna(-olive|-silver)?$ ]] && active+=("Willkommen-Bildschirm")
     [[ "$(kreadconfig6 --file kdeglobals --group Sounds --key Theme 2>/dev/null)" == luna-sounds ]] && active+=("Klänge")
     if [[ "$(kreadconfig6 --file kdeglobals --group KDE --key widgetStyle 2>/dev/null)" == kvantum* ]] \
-       && [[ "$(kreadconfig6 --file "${XDG_CONFIG_HOME:-$HOME/.config}/Kvantum/kvantum.kvconfig" --group General --key theme 2>/dev/null)" == Luna ]]; then
+       && [[ "$(kreadconfig6 --file "${XDG_CONFIG_HOME:-$HOME/.config}/Kvantum/kvantum.kvconfig" --group General --key theme 2>/dev/null)" =~ ^Luna(Olive|Silver)?$ ]]; then
         active+=("Qt-Stil")
     fi
     if command -v gsettings >/dev/null 2>&1 \
-       && [[ "$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null)" == "'Luna'" ]]; then
+       && [[ "$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null)" =~ ^\'Luna(Olive|Silver)?\'$ ]]; then
         active+=("GTK-Theme")
     fi
     if [[ ${#active[@]} -gt 0 && $restore -eq 0 ]]; then

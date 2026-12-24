@@ -22,11 +22,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from luna_tokens import ROOT, load_variant, mix  # noqa: E402
+from luna_tokens import ROOT, load_variant, mix, sync  # noqa: E402
 from svgframe import Fill, Rect, Ring, SvgDoc, _fmt  # noqa: E402
 
-THEME = "Luna"
-OUT = ROOT / "src" / "kvantum" / THEME
+OUT = ROOT / "src" / "kvantum"
+# Blau heißt schlicht „Luna“ (so ist es seit Phase 4 installiert)
+THEMES = {"blue": "Luna", "olive": "LunaOlive", "silver": "LunaSilver"}
+NAMES = {"blue": "Blau", "olive": "Olivgrün", "silver": "Silber"}
 LICENSE_NOTE = "SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-kvantum.py, nicht von Hand bearbeiten"
 WHITE, BLACK = "#FFFFFF", "#000000"
 EDGES = ("topleft", "top", "topright", "left", "right", "bottomleft", "bottom", "bottomright")
@@ -186,8 +188,7 @@ def arrow_button(p, x, y, state, direction, track=False):
     Auch von tools/make-gtk.py benutzt."""
     t = p.t
     c = blue_states(t)[state]
-    chev = t.color("dropdown.chevron")
-    colr = mix(chev, "#F4F3EE", 0.6) if state == "disabled" else chev
+    colr = t.color("dropdown.chevron.disabled" if state == "disabled" else "dropdown.chevron")
     out = rect(x, y, 17, 17, p.hgrad(t.gradient("scrollbar.track"), x, 17)) if track else ""
     return (out + blue_button(p, x + 1, y, 16, 17, *c)
             + path(_shift(ARROWS[direction], x + 4.5, y + 4), stroke=colr, width=1.8, extra=' stroke-linecap="square"'))
@@ -201,7 +202,7 @@ def scroll_grip(p, x, y):
 
 def tree_box(p, x, y, sign):
     """Plus/Minus-Kästchen 9 × 9 in Baumansichten."""
-    g = p.dgrad([(0, WHITE), (1, "#C6C5B8")], x, y, 9, 9)
+    g = p.dgrad([(0, WHITE), (1, p.t.color("tree.box.shade"))], x, y, 9, 9)
     out = rect(x, y, 9, 9, p.t.color("tree.box.border")) + rect(x + 1, y + 1, 7, 7, g) + rect(x + 2, y + 4, 5, 1, BLACK)
     if sign == "plus":
         out += rect(x + 4, y + 2, 1, 5, BLACK)
@@ -210,10 +211,10 @@ def tree_box(p, x, y, sign):
 
 def blue_states(t):
     """Farben der hellblauen XP-Knöpfe (Bildlauf, Auswahl, Drehfeld) je Zustand."""
-    n = {k: t.color(f"scrollbutton.normal.{k}") for k in ("tl", "mid", "br", "bottom", "right")}
-    out = {"normal": (n["tl"], n["mid"], n["br"], WHITE, WHITE, n["bottom"], n["right"])}
-    hv = {k: t.color(f"dropdown.hover.{k}") for k in ("tl", "br", "edge")}
-    out["focused"] = (hv["tl"], mix(hv["tl"], hv["br"], 0.5), hv["br"], WHITE, WHITE, hv["edge"], hv["edge"])
+    n = {k: t.color(f"scrollbutton.normal.{k}") for k in ("tl", "mid", "br", "bottom", "right", "outer")}
+    out = {"normal": (n["tl"], n["mid"], n["br"], n["outer"], n["outer"], n["bottom"], n["right"])}
+    hv = {k: t.color(f"dropdown.hover.{k}") for k in ("tl", "br", "edge", "outer")}
+    out["focused"] = (hv["tl"], mix(hv["tl"], hv["br"], 0.5), hv["br"], hv["outer"], hv["outer"], hv["edge"], hv["edge"])
     pr = {k: t.color(f"dropdown.pressed.{k}") for k in ("tl", "br", "edge")}
     out["pressed"] = (pr["tl"], mix(pr["tl"], pr["br"], 0.5), pr["br"], pr["edge"], pr["edge"], pr["edge"], pr["edge"])
     out["toggled"] = out["pressed"]
@@ -236,7 +237,7 @@ def checkbox(p, x0, y0, state, checked, menu=False):
     checked: "", "checked", "tristate". Auch von tools/make-gtk.py benutzt."""
     t = p.t
     if menu:   # XP-Menüs zeigen nur das Häkchen, ohne Kästchen
-        colr = WHITE if state == "focused" else BLACK
+        colr = t.color("selection.text") if state == "focused" else BLACK
         return check_mark(x0, y0, colr) if checked == "checked" else (
             rect(x0 + 4, y0 + 5.5, 5, 2, colr) if checked == "tristate" else "")
     disabled = state == "disabled"
@@ -261,7 +262,7 @@ def radio(p, x0, y0, state, checked, menu=False):
     t = p.t
     cx, cy = x0 + 6.5, y0 + 6.5
     if menu:
-        colr = WHITE if state == "focused" else BLACK
+        colr = t.color("selection.text") if state == "focused" else BLACK
         return f'<circle cx="{_fmt(cx)}" cy="{_fmt(cy)}" r="2.5" fill="{colr}"/>' if checked else ""
     disabled = state == "disabled"
     border = t.color("check.border.disabled" if disabled else "check.border")
@@ -307,9 +308,8 @@ def inputs(p):
             p.framed(f"{name}-{state}", w, h, (2, 2, 2, 2), 0,
                      lambda x0, y0: [Fill(edge), Fill(view, inset=1)])
     # Pfeilknopf der Auswahlliste als eigenes Zeichen (blauer XP-Knopf mit Winkel)
-    chev = t.color("dropdown.chevron")
-    for state, c in blue_states(t).items():
-        colr = mix(chev, "#F4F3EE", 0.6) if state == "disabled" else chev
+    chev, chev_off = t.color("dropdown.chevron"), t.color("dropdown.chevron.disabled")
+    for state in blue_states(t):
         p.element(f"carrow-{state}", 17, 17, lambda x, y, st=state: arrow_button(p, x, y, st, "down"))
     # Drehfeld-Knöpfe: hellblau wie die Auswahl (Fläche + Rahmen)
     for state, c in blue_states(t).items():
@@ -321,11 +321,11 @@ def inputs(p):
                                       Fill(p.dgrad([(0, c[0]), (0.5, c[1]), (1, c[2])], x0, y0, 20, 20), inset=1),
                                       Rect(0, -1, None, 1, c[5]), Rect(-1, 0, 1, None, c[6])])
     chevrons(p, "sparrow", ("normal", "focused", "pressed", "toggled", "disabled"),
-             {"normal": chev, "disabled": mix(chev, "#F4F3EE", 0.6)}, width=1.6)
+             {"normal": chev, "disabled": chev_off}, width=1.6)
     # Drehfelder mit Plus/Minus statt Pfeilen (QAbstractSpinBox::PlusMinus)
     for sign, d in (("plus", "M1.5,4.5 L7.5,4.5 M4.5,1.5 L4.5,7.5"), ("minus", "M1.5,4.5 L7.5,4.5")):
         for st in ("normal", "focused", "pressed", "toggled", "disabled"):
-            colr = mix(chev, "#F4F3EE", 0.6) if st == "disabled" else chev
+            colr = chev_off if st == "disabled" else chev
             p.element(f"sparrow-{sign}-{st}", 9, 9,
                       lambda x, y, d=d, colr=colr: path(_shift(d, x, y), stroke=colr, width=1.6))
 
@@ -346,13 +346,14 @@ def scrollbar(p):
                       lambda x, y, st=state, d=direction: arrow_button(p, x, y, st, d, track=True))
     # Schieber: weißer Rand, Fläche, rechts 3 px Schatten, oben/links 1 px Kante
     thumb, shade, edge = t.color("scrollbar.thumb"), t.color("scrollbar.thumb.shade"), t.color("scrollbar.thumb.edge")
+    outer, dip = t.color("scrollbar.thumb.outer"), t.color("scrollbar.grip.dark")
     states = {"normal": (thumb, shade, edge),
               "focused": (mix(thumb, WHITE, 0.3), mix(shade, WHITE, 0.3), mix(edge, WHITE, 0.2)),
-              "pressed": (mix(thumb, "#8CB0F8", 0.35), mix(shade, "#8CB0F8", 0.35), mix(edge, "#8CB0F8", 0.35))}
+              "pressed": (mix(thumb, dip, 0.35), mix(shade, dip, 0.35), mix(edge, dip, 0.35))}
     w, h = 17, 40
     for state, (f, s, e) in states.items():
         p.framed(f"sslider-{state}", w, h, (3, 5, 3, 3), 2,
-                 lambda x0, y0, f=f, s=s, e=e: [Fill(WHITE), Fill(e, inset=1), Rect(2, 2, w - 3, h - 3, f),
+                 lambda x0, y0, f=f, s=s, e=e: [Fill(outer), Fill(e, inset=1), Rect(2, 2, w - 3, h - 3, f),
                                                 Rect(w - 4, 2, 3, h - 3, s)])
     for state in ("normal", "focused", "pressed"):
         p.element(f"sgrip-{state}", 8, 8, lambda x, y: scroll_grip(p, x, y))
@@ -445,7 +446,7 @@ def menus_views(p):
     p.element("mitem-tearoff-normal", 20, 8, lambda x, y: rect(x, y + 4, 10, 1, t.color("menu.border")))
     p.element("mitem-tearoff-focused", 20, 8, lambda x, y: rect(x, y + 4, 10, 1, sel))
     for direction in ("left", "right"):
-        for st, colr in (("normal", BLACK), ("focused", WHITE), ("disabled", t.color("disabled.text"))):
+        for st, colr in (("normal", BLACK), ("focused", t.color("selection.text")), ("disabled", t.color("disabled.text"))):
             p.element(f"mitem-{direction}-{st}", 9, 9,
                       lambda x, y, d=TRIANGLES[direction], colr=colr: path(_shift(d, x, y), fill=colr))
     # Listen: Auswahl in Markierungsblau, kein Hover (wie XP)
@@ -501,7 +502,7 @@ def misc(p):
             p.element(f"sizegrip-{st}", 12, 12,
                       lambda x, y: "".join(rect(x + 9 - 3 * i, y + 9 - 3 * j, 2, 2, dot_d)
                                            for i in range(4) for j in range(4) if i + j <= 3))
-    glyph = t.color("dropdown.chevron")
+    glyph = t.color("glyph.flat")
     marks = {
         "close": "M3,3 L9,9 M9,3 L3,9",
         "maximize": "M2.5,2.5 L9.5,2.5 L9.5,9.5 L2.5,9.5 Z M2.5,3.5 L9.5,3.5",
@@ -532,7 +533,7 @@ def svg(t):
     return p.doc.render(LICENSE_NOTE), p.doc.ids
 
 
-def kvconfig(t):
+def kvconfig(t, name="Blau"):
     c = t.color
     black, white = BLACK, WHITE
     sel = c("selection.background")
@@ -541,7 +542,7 @@ def kvconfig(t):
 # aus dem eingebauten (dunklen) Standard-Theme durchschlägt.
 [%General]
 author=plasma-xp-overlay
-comment=Bedienelemente im Stil von Luna (Blau), eigene Zeichnungen
+comment=Bedienelemente im Stil von Luna ({name}), eigene Zeichnungen
 x11drag=menubar_and_primary_toolbar
 alt_mnemonic=true
 left_tabs=true
@@ -1079,41 +1080,16 @@ frame=false
 """
 
 
-def build():
-    t = load_variant("blue")
+def build(variant):
+    t = load_variant(variant)
     image, _ids = svg(t)
-    return {f"{THEME}.kvconfig": kvconfig(t), f"{THEME}.svg": image}
+    theme = THEMES[variant]
+    return {f"{theme}.kvconfig": kvconfig(t, NAMES[variant]), f"{theme}.svg": image}
 
 
 def main(argv):
-    check = "--check" in argv
-    files = build()
-    stale = []
-    expected = {OUT / rel for rel in files}
-    if OUT.exists():
-        for f in OUT.rglob("*"):
-            if f.is_file() and f not in expected:
-                stale.append(str(f.relative_to(ROOT)) + " (überzählig)")
-                if not check:
-                    f.unlink()
-    for rel, content in files.items():
-        f = OUT / rel
-        if f.exists() and f.read_text(encoding="utf-8") == content:
-            continue
-        stale.append(str(f.relative_to(ROOT)))
-        if not check:
-            f.parent.mkdir(parents=True, exist_ok=True)
-            f.write_text(content, encoding="utf-8")
-    if check:
-        if stale:
-            print("Veraltet – bitte tools/make-kvantum.py ausführen:")
-            for s in stale:
-                print("  " + s)
-            return 1
-        print("OK: Kvantum-Theme ist aktuell.")
-        return 0
-    print(f"Geschrieben: {len(stale)} Datei(en).")
-    return 0
+    folders = {OUT / theme: build(variant) for variant, theme in THEMES.items()}
+    return sync(folders, "--check" in argv, "make-kvantum.py", "Kvantum-Theme ist")
 
 
 if __name__ == "__main__":

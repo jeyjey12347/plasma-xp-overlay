@@ -1,0 +1,327 @@
+/* SPDX-License-Identifier: CC-BY-SA-4.0
+ * GTK-4-Theme „Luna“ (plasma-xp-overlay), erzeugt von tools/make-gtk.py, nicht von Hand bearbeiten.
+ * Grundlage: eingebautes GTK-Theme, zur Laufzeit geladen. */
+@import url("resource:///org/gtk/libgtk/theme/Default/Default-light.css");
+
+/* Farben für Programme, die die üblichen Namen abfragen */
+@define-color theme_bg_color #ECE9D8;
+@define-color theme_fg_color #000000;
+@define-color theme_base_color #FFFFFF;
+@define-color theme_text_color #000000;
+@define-color theme_selected_bg_color #93A070;
+@define-color theme_selected_fg_color #FFFFFF;
+@define-color insensitive_fg_color #ACA899;
+@define-color insensitive_bg_color #ECE9D8;
+@define-color theme_unfocused_bg_color #ECE9D8;
+@define-color theme_unfocused_fg_color #000000;
+@define-color theme_unfocused_selected_bg_color #93A070;
+@define-color theme_unfocused_selected_fg_color #FFFFFF;
+@define-color borders #ACA899;
+@define-color unfocused_borders #ACA899;
+@define-color theme_tooltip_bg_color #FFFFE1;
+@define-color theme_tooltip_fg_color #000000;
+@define-color link_color #0000FF;
+@define-color accent_bg_color #93A070;
+@define-color accent_fg_color #FFFFFF;
+@define-color accent_color #93A070;
+@define-color window_bg_color #ECE9D8;
+@define-color window_fg_color #000000;
+@define-color view_bg_color #FFFFFF;
+@define-color view_fg_color #000000;
+@define-color headerbar_bg_color #889368;
+@define-color headerbar_fg_color #FFFFFF;
+@define-color popover_bg_color #FFFFFF;
+@define-color popover_fg_color #000000;
+@define-color card_bg_color #FFFFFF;
+
+/* ---- keine Überblendungen (XP schaltet Zustände sofort um) ---- */
+*:not(#luna-xp) { transition: none; }
+
+/* ---- Grundfläche, Markierung, Links ---- */
+.background:not(#luna-xp), window.background:not(#luna-xp) { background-color: #ECE9D8; color: #000000; }
+*:disabled:not(#luna-xp), label:disabled:not(#luna-xp) { color: #ACA899; }
+.view:selected:not(#luna-xp), iconview:selected:not(#luna-xp), row:selected:not(#luna-xp), flowboxchild:selected:not(#luna-xp), selection:not(#luna-xp) { background-color: #93A070; color: #FFFFFF; }
+row:selected:not(#luna-xp) label, .view:selected:not(#luna-xp) label { color: #FFFFFF; }
+*:link:not(#luna-xp), button:link:not(#luna-xp), button:visited:not(#luna-xp) { color: #0000FF; }
+*:visited:not(#luna-xp) { color: #800080; }
+.view:not(#luna-xp), iconview:not(#luna-xp), textview:not(#luna-xp) text, textview:not(#luna-xp) > text { background-color: #FFFFFF; color: #000000; }
+
+/* ---- Schaltflächen (XP.css: Rand #003C74, Verlauf, oranger Hover, blauer Fokus) ---- */
+button:not(#luna-xp) {
+  min-height: 17px; padding: 2px 8px; color: #000000;
+  border: 1px solid #376206; border-radius: 3px;
+  background-color: #376206; background-image: linear-gradient(to bottom, #FFFFF6 0%, #F9F6E5 50%, #F3EEDB 86%, #EBE0C8 95%, #E2D0B6 100%);
+  box-shadow: none; text-shadow: none; -gtk-icon-shadow: none; outline-color: rgba(0, 0, 0, 0.6);
+}
+button:hover:not(#luna-xp) { background-image: linear-gradient(to bottom, #FFFFF6 0%, #F9F6E5 50%, #F3EEDB 86%, #EBE0C8 95%, #E2D0B6 100%); box-shadow: inset 2px -2px #CF7225, inset -2px 2px #EAB07D, inset 1px 2px #EDBE96, inset -1px 1px #FCC595; }
+button:focus:not(#luna-xp), button.default:not(#luna-xp), button.suggested-action:not(#luna-xp) { box-shadow: inset 2px -2px #90C154, inset 1px -1px #90C154, inset -2px 2px #B1CB80, inset 1px 2px #A0C767, inset -1px 1px #C2D18F; }
+button:active:not(#luna-xp), button:checked:not(#luna-xp), button:hover:active:not(#luna-xp), button:checked:hover:not(#luna-xp) { background-image: linear-gradient(to bottom, #DECCB2 0%, #EADEC8 8%, #EEE9D5 16%, #ECE4CE 90%, #F8F4E4 100%); box-shadow: none; }
+button:disabled:not(#luna-xp), button:disabled:checked:not(#luna-xp) {
+  border-color: #CAC4B8; background-image: none;
+  background-color: #F6F2E9; box-shadow: none; color: #ACA899;
+}
+button.destructive-action:not(#luna-xp) { color: #C00000; }
+button:not(#luna-xp) label, button:hover:not(#luna-xp) label, button:active:not(#luna-xp) label { color: inherit; }
+
+toolbar:not(#luna-xp), .toolbar:not(#luna-xp) { background-color: #ECE9D8; background-image: none; border: none; box-shadow: none; }
+/* flache Knöpfe (Werkzeugleisten): erst unter der Maus ein Knopf */
+button.flat:not(#luna-xp), toolbar:not(#luna-xp) button, .toolbar:not(#luna-xp) button { border-color: transparent; background-image: none; background-color: transparent; box-shadow: none; }
+button.flat:hover:not(#luna-xp), toolbar:not(#luna-xp) button:hover, .toolbar:not(#luna-xp) button:hover {
+  border-color: #CECEC3; background-image: linear-gradient(to bottom, #FFFFF6 0%, #F9F6E5 50%, #F3EEDB 86%, #EBE0C8 95%, #E2D0B6 100%); box-shadow: none; }
+button.flat:active:not(#luna-xp), button.flat:checked:not(#luna-xp), toolbar:not(#luna-xp) button:active, toolbar:not(#luna-xp) button:checked, .toolbar:not(#luna-xp) button:active, .toolbar:not(#luna-xp) button:checked {
+  border-color: #9D9D92; background-image: linear-gradient(to bottom, #DECCB2 0%, #EADEC8 8%, #EEE9D5 16%, #ECE4CE 90%, #F8F4E4 100%); box-shadow: none; }
+button.flat:disabled:not(#luna-xp), toolbar:not(#luna-xp) button:disabled { border-color: transparent; background-color: transparent; }
+
+/* ---- Kontrollkästchen und Optionsfelder (eigene Bilder, 13 px) ---- */
+check:not(#luna-xp), radio:not(#luna-xp) {
+  min-width: 13px; min-height: 13px; margin: 0 4px 0 0; padding: 0;
+  border: none; border-radius: 0; background-color: transparent; background-image: none;
+  box-shadow: none; -gtk-icon-shadow: none; outline: none;
+  -gtk-icon-transform: none;  /* Adwaita blendet gedrückte Kästchen mit scale(0) aus */
+}
+check:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/check-unchecked-normal.svg"), url("../assets/check-unchecked-normal@2.svg")); }
+check:hover:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/check-unchecked-hover.svg"), url("../assets/check-unchecked-hover@2.svg")); }
+check:active:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/check-unchecked-active.svg"), url("../assets/check-unchecked-active@2.svg")); }
+check:disabled:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/check-unchecked-disabled.svg"), url("../assets/check-unchecked-disabled@2.svg")); }
+check:checked:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/check-checked-normal.svg"), url("../assets/check-checked-normal@2.svg")); }
+check:checked:hover:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/check-checked-hover.svg"), url("../assets/check-checked-hover@2.svg")); }
+check:checked:active:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/check-checked-active.svg"), url("../assets/check-checked-active@2.svg")); }
+check:checked:disabled:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/check-checked-disabled.svg"), url("../assets/check-checked-disabled@2.svg")); }
+check:indeterminate:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/check-mixed-normal.svg"), url("../assets/check-mixed-normal@2.svg")); }
+check:indeterminate:hover:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/check-mixed-hover.svg"), url("../assets/check-mixed-hover@2.svg")); }
+check:indeterminate:active:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/check-mixed-active.svg"), url("../assets/check-mixed-active@2.svg")); }
+check:indeterminate:disabled:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/check-mixed-disabled.svg"), url("../assets/check-mixed-disabled@2.svg")); }
+radio:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/radio-unchecked-normal.svg"), url("../assets/radio-unchecked-normal@2.svg")); }
+radio:hover:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/radio-unchecked-hover.svg"), url("../assets/radio-unchecked-hover@2.svg")); }
+radio:active:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/radio-unchecked-active.svg"), url("../assets/radio-unchecked-active@2.svg")); }
+radio:disabled:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/radio-unchecked-disabled.svg"), url("../assets/radio-unchecked-disabled@2.svg")); }
+radio:checked:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/radio-checked-normal.svg"), url("../assets/radio-checked-normal@2.svg")); }
+radio:checked:hover:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/radio-checked-hover.svg"), url("../assets/radio-checked-hover@2.svg")); }
+radio:checked:active:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/radio-checked-active.svg"), url("../assets/radio-checked-active@2.svg")); }
+radio:checked:disabled:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/radio-checked-disabled.svg"), url("../assets/radio-checked-disabled@2.svg")); }
+radio:indeterminate:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/radio-checked-normal.svg"), url("../assets/radio-checked-normal@2.svg")); }
+radio:indeterminate:hover:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/radio-checked-hover.svg"), url("../assets/radio-checked-hover@2.svg")); }
+radio:indeterminate:active:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/radio-checked-active.svg"), url("../assets/radio-checked-active@2.svg")); }
+radio:indeterminate:disabled:not(#luna-xp) { -gtk-icon-source: -gtk-scaled(url("../assets/radio-checked-disabled.svg"), url("../assets/radio-checked-disabled@2.svg")); }
+
+/* ---- Eingabefelder (1 px #7F9DB9, eckig) ---- */
+entry:not(#luna-xp) {
+  min-height: 19px; padding: 0 3px; color: #000000; caret-color: #000000;
+  border: 1px solid #A4B97F; border-radius: 0;
+  background-color: #FFFFFF; background-image: none; box-shadow: none; outline: none;
+}
+entry:focus:not(#luna-xp), entry:focus-within:not(#luna-xp) { border-color: #A4B97F; box-shadow: none; outline: none; }
+entry:disabled:not(#luna-xp) { background-color: #ECE9D8; color: #ACA899; }
+entry:not(#luna-xp) selection, entry:not(#luna-xp) > text > selection { background-color: #93A070; color: #FFFFFF; }
+
+/* ---- Auswahllisten: weißes Feld, hellblauer Pfeilknopf ---- */
+combobox:not(#luna-xp) button.combo, dropdown:not(#luna-xp) > button {
+  min-height: 19px; padding: 0 1px 0 3px; color: #000000;
+  border: 1px solid #A4B97F; border-radius: 0;
+  background-color: #FFFFFF; background-image: none; box-shadow: none;
+}
+combobox:not(#luna-xp) button.combo:hover, combobox:not(#luna-xp) button.combo:active, combobox:not(#luna-xp) button.combo:checked, dropdown:not(#luna-xp) > button:hover, dropdown:not(#luna-xp) > button:active, dropdown:not(#luna-xp) > button:checked {
+  background-color: #FFFFFF; background-image: none; box-shadow: none; }
+combobox:not(#luna-xp) arrow, dropdown:not(#luna-xp) arrow { min-width: 14px; min-height: 15px; padding: 0; margin: 1px 0; -gtk-icon-source: none; border: 1px solid; border-radius: 2px; box-shadow: none; background-color: transparent; background-repeat: no-repeat, no-repeat; background-position: center, 0 0; background-size: 9px 9px, auto; background-image: -gtk-scaled(url("../assets/chevron-down-normal.svg"), url("../assets/chevron-down-normal@2.svg")), linear-gradient(135deg, #A2B38D 0%, #9BAD81 50%, #95A775 100%); border-color: #FFFFFF #9BB181 #83AB5A #FFFFFF; }
+
+check:not(#luna-xp), radio:not(#luna-xp) { -gtk-icon-size: 13px; }
+combobox:not(#luna-xp) arrow, dropdown:not(#luna-xp) arrow { -gtk-icon-size: 9px; }
+treeexpander:not(#luna-xp) > expander, expander-widget:not(#luna-xp) > box > title > expander { -gtk-icon-size: 9px; margin-right: 4px; }
+checkbutton:not(#luna-xp) { padding: 2px 0; border-spacing: 0; }
+spinbutton:not(#luna-xp) > button > image { opacity: 0; }
+listview:not(#luna-xp) > row, columnview:not(#luna-xp) > listview > row { min-height: 0; padding: 1px 2px; }
+columnview:not(#luna-xp) > listview > row > cell { padding: 0 4px; }
+
+combobox:not(#luna-xp) button.combo:hover arrow, dropdown:not(#luna-xp) > button:hover arrow { background-image: -gtk-scaled(url("../assets/chevron-down-normal.svg"), url("../assets/chevron-down-normal@2.svg")), linear-gradient(135deg, #C9D5AA 0%, #C6D2A0 50%, #C3D096 100%); border-color: #FFFFFF #9DAB77 #9DAB77 #FFFFFF; }
+combobox:not(#luna-xp) button.combo:active arrow, combobox:not(#luna-xp) button.combo:checked arrow, dropdown:not(#luna-xp) > button:active arrow, dropdown:not(#luna-xp) > button:checked arrow { background-image: -gtk-scaled(url("../assets/chevron-down-normal.svg"), url("../assets/chevron-down-normal@2.svg")), linear-gradient(135deg, #879770 0%, #90A276 50%, #99AC7C 100%); border-color: #768361 #768361 #768361 #768361; }
+combobox:not(#luna-xp) button.combo:disabled arrow, dropdown:not(#luna-xp) > button:disabled arrow { background-image: -gtk-scaled(url("../assets/chevron-down-disabled.svg"), url("../assets/chevron-down-disabled@2.svg")), linear-gradient(135deg, #E0E3D6 0%, #DEE2D3 50%, #DCE0D0 100%); border-color: #F7F6F2 #DEE2D3 #D8E1C9 #F7F6F2; }
+/* ---- Drehfelder: Feld wie Eingabe, Knöpfe hellblau ---- */
+spinbutton:not(.vertical):not(#luna-xp) { min-height: 0; border: 1px solid #A4B97F; border-radius: 0; background-color: #FFFFFF; box-shadow: none; padding: 0; }
+spinbutton:not(.vertical):not(#luna-xp) > text { border: none; box-shadow: none; min-height: 19px; padding: 0 3px; }
+/* Knöpfe nebeneinander (GTK ordnet sie so an), Winkel ab/auf wie im Kvantum-Theme;
+   das Plus/Minus-Symbol von GTK wird auf 0 verkleinert und durch eigene Winkel ersetzt */
+spinbutton:not(.vertical):not(#luna-xp) button {
+  min-width: 15px; min-height: 0; padding: 0; margin: 0; color: #FFFFFF;
+  -gtk-icon-transform: scale(0); border: 1px solid; border-radius: 2px; box-shadow: none; background-color: transparent; background-repeat: no-repeat, no-repeat; background-position: center, 0 0; background-size: 9px 9px, auto;
+}
+spinbutton:not(.vertical):not(#luna-xp) button.up { background-image: -gtk-scaled(url("../assets/chevron-up-normal.svg"), url("../assets/chevron-up-normal@2.svg")), linear-gradient(135deg, #A2B38D 0%, #9BAD81 50%, #95A775 100%); border-color: #FFFFFF #9BB181 #83AB5A #FFFFFF; box-shadow: none; }
+spinbutton:not(.vertical):not(#luna-xp) button.down { background-image: -gtk-scaled(url("../assets/chevron-down-normal.svg"), url("../assets/chevron-down-normal@2.svg")), linear-gradient(135deg, #A2B38D 0%, #9BAD81 50%, #95A775 100%); border-color: #FFFFFF #9BB181 #83AB5A #FFFFFF; box-shadow: none; }
+spinbutton:not(.vertical):not(#luna-xp) button.up:hover { background-image: -gtk-scaled(url("../assets/chevron-up-normal.svg"), url("../assets/chevron-up-normal@2.svg")), linear-gradient(135deg, #C9D5AA 0%, #C6D2A0 50%, #C3D096 100%); border-color: #FFFFFF #9DAB77 #9DAB77 #FFFFFF; box-shadow: none; }
+spinbutton:not(.vertical):not(#luna-xp) button.down:hover { background-image: -gtk-scaled(url("../assets/chevron-down-normal.svg"), url("../assets/chevron-down-normal@2.svg")), linear-gradient(135deg, #C9D5AA 0%, #C6D2A0 50%, #C3D096 100%); border-color: #FFFFFF #9DAB77 #9DAB77 #FFFFFF; box-shadow: none; }
+spinbutton:not(.vertical):not(#luna-xp) button.up:active { background-image: -gtk-scaled(url("../assets/chevron-up-normal.svg"), url("../assets/chevron-up-normal@2.svg")), linear-gradient(135deg, #879770 0%, #90A276 50%, #99AC7C 100%); border-color: #768361 #768361 #768361 #768361; box-shadow: none; }
+spinbutton:not(.vertical):not(#luna-xp) button.down:active { background-image: -gtk-scaled(url("../assets/chevron-down-normal.svg"), url("../assets/chevron-down-normal@2.svg")), linear-gradient(135deg, #879770 0%, #90A276 50%, #99AC7C 100%); border-color: #768361 #768361 #768361 #768361; box-shadow: none; }
+spinbutton:not(.vertical):not(#luna-xp) button.up:disabled { background-image: -gtk-scaled(url("../assets/chevron-up-disabled.svg"), url("../assets/chevron-up-disabled@2.svg")), linear-gradient(135deg, #E0E3D6 0%, #DEE2D3 50%, #DCE0D0 100%); border-color: #F7F6F2 #DEE2D3 #D8E1C9 #F7F6F2; box-shadow: none; }
+spinbutton:not(.vertical):not(#luna-xp) button.down:disabled { background-image: -gtk-scaled(url("../assets/chevron-down-disabled.svg"), url("../assets/chevron-down-disabled@2.svg")), linear-gradient(135deg, #E0E3D6 0%, #DEE2D3 50%, #DCE0D0 100%); border-color: #F7F6F2 #DEE2D3 #D8E1C9 #F7F6F2; box-shadow: none; }
+
+/* ---- Bildlaufleisten: 17 px, hellblau ---- */
+scrollbar:not(#luna-xp) { background-color: #ECE9D8; border: none; box-shadow: none; }
+scrollbar.vertical:not(#luna-xp) { background-image: linear-gradient(to right, #EEEDE5 0%, #F3F1EC 6%, #F9F9F7 50%, #FEFEFB 88%, #FEFEFB 94%, #EEEDE5 100%); }
+scrollbar.horizontal:not(#luna-xp) { background-image: linear-gradient(to bottom, #EEEDE5 0%, #F3F1EC 6%, #F9F9F7 50%, #FEFEFB 88%, #FEFEFB 94%, #EEEDE5 100%); }
+scrollbar:not(#luna-xp) trough { background: none; border: none; min-width: 17px; min-height: 17px; }
+scrollbar:not(#luna-xp) slider {
+  min-width: 15px; min-height: 15px; margin: 0; border: 1px solid #FFFFFF; border-radius: 2px;
+  background-color: #A4B48B; background-repeat: no-repeat;
+  background-image: linear-gradient(to bottom, transparent calc(50% - 4.25px), #D0DFAC calc(50% - 4.25px), #D0DFAC calc(50% - 3.25px), #8C9D73 calc(50% - 3.25px), #8C9D73 calc(50% - 2.25px), #D0DFAC calc(50% - 2.25px), #D0DFAC calc(50% - 1.25px), #8C9D73 calc(50% - 1.25px), #8C9D73 calc(50% - 0.25px), #D0DFAC calc(50% - 0.25px), #D0DFAC calc(50% + 0.75px), #8C9D73 calc(50% + 0.75px), #8C9D73 calc(50% + 1.75px), #D0DFAC calc(50% + 1.75px), #D0DFAC calc(50% + 2.75px), #8C9D73 calc(50% + 2.75px), #8C9D73 calc(50% + 3.75px), transparent calc(50% + 3.75px)); background-size: 6px 100%; background-position: 4px 0;
+  box-shadow: inset 1px 1px #8C9D73, inset -3px 0 #95A775;
+}
+scrollbar.horizontal:not(#luna-xp) slider {
+  background-image: linear-gradient(to right, transparent calc(50% - 4.25px), #D0DFAC calc(50% - 4.25px), #D0DFAC calc(50% - 3.25px), #8C9D73 calc(50% - 3.25px), #8C9D73 calc(50% - 2.25px), #D0DFAC calc(50% - 2.25px), #D0DFAC calc(50% - 1.25px), #8C9D73 calc(50% - 1.25px), #8C9D73 calc(50% - 0.25px), #D0DFAC calc(50% - 0.25px), #D0DFAC calc(50% + 0.75px), #8C9D73 calc(50% + 0.75px), #8C9D73 calc(50% + 1.75px), #D0DFAC calc(50% + 1.75px), #D0DFAC calc(50% + 2.75px), #8C9D73 calc(50% + 2.75px), #8C9D73 calc(50% + 3.75px), transparent calc(50% + 3.75px)); background-size: 100% 6px; background-position: 0 4px;
+  box-shadow: inset 1px 1px #8C9D73, inset 0 -3px #95A775; }
+scrollbar:not(#luna-xp) slider:hover { background-color: #BFCAAE; }
+scrollbar:not(#luna-xp) slider:active { background-color: #9CAC83; }
+scrollbar:not(#luna-xp) slider:disabled { background-color: #ECE9D8; background-image: none; box-shadow: none; }
+
+/* ---- Reiter ---- */
+notebook:not(#luna-xp) > header { background: none; border: none; box-shadow: none; padding: 0; }
+notebook:not(#luna-xp) > header tab {
+  min-height: 16px; min-width: 0; color: #000000; outline: none; background-color: #ECE9D8;
+  background-image: linear-gradient(to bottom, #FFFFF6 0%, #F5F2E0 100%); border: 1px solid #A6A1A6; box-shadow: none; }
+notebook:not(#luna-xp) > header tab:checked { background-image: none; background-color: #FCFCFE; border-color: #919B9C; }
+notebook:not(#luna-xp) > header.top { box-shadow: inset 0 -1px #919B9C; }
+notebook:not(#luna-xp) > header.top tab { margin: 0; margin-top: 2px; padding: 2px 8px; border-radius: 3px 3px 0 0; border-bottom-color: #919B9C; }
+notebook:not(#luna-xp) > header.top tab:hover { box-shadow: inset 0 3px #E39658, inset 0 1px #CF7225; }
+notebook:not(#luna-xp) > header.top tab:checked { margin-top: 0; padding-top: 4px; border-bottom-color: #FCFCFE; box-shadow: inset 0 3px #E39658, inset 0 1px #CF7225; }
+notebook:not(#luna-xp) > header.bottom { box-shadow: inset 0 1px #919B9C; }
+notebook:not(#luna-xp) > header.bottom tab { margin: 0; margin-bottom: 2px; padding: 2px 8px; border-radius: 0 0 3px 3px; border-top-color: #919B9C; }
+notebook:not(#luna-xp) > header.bottom tab:hover { box-shadow: inset 0 -3px #E39658, inset 0 -1px #CF7225; }
+notebook:not(#luna-xp) > header.bottom tab:checked { margin-bottom: 0; padding-bottom: 4px; border-top-color: #FCFCFE; box-shadow: inset 0 -3px #E39658, inset 0 -1px #CF7225; }
+notebook:not(#luna-xp) > header.left { box-shadow: inset -1px 0 #919B9C; }
+notebook:not(#luna-xp) > header.left tab { margin: 0; margin-left: 2px; padding: 2px 8px; border-radius: 3px 0 0 3px; border-right-color: #919B9C; }
+notebook:not(#luna-xp) > header.left tab:hover { box-shadow: inset 3px 0 #E39658, inset 1px 0 #CF7225; }
+notebook:not(#luna-xp) > header.left tab:checked { margin-left: 0; padding-left: 10px; border-right-color: #FCFCFE; box-shadow: inset 3px 0 #E39658, inset 1px 0 #CF7225; }
+notebook:not(#luna-xp) > header.right { box-shadow: inset 1px 0 #919B9C; }
+notebook:not(#luna-xp) > header.right tab { margin: 0; margin-right: 2px; padding: 2px 8px; border-radius: 0 3px 3px 0; border-left-color: #919B9C; }
+notebook:not(#luna-xp) > header.right tab:hover { box-shadow: inset -3px 0 #E39658, inset -1px 0 #CF7225; }
+notebook:not(#luna-xp) > header.right tab:checked { margin-right: 0; padding-right: 10px; border-left-color: #FCFCFE; box-shadow: inset -3px 0 #E39658, inset -1px 0 #CF7225; }
+notebook:not(#luna-xp) > header tab label { color: #000000; }
+notebook:not(#luna-xp) > stack:not(:only-child) { background-color: #FCFCFE; background-image: linear-gradient(to bottom, #FCFCFE 0%, #F4F3EE 100%); border: none; }
+/* Rand ums ganze Blatt; die Kante zu den Reitern zeichnet die Reiterleiste */
+notebook.frame:not(#luna-xp) { border: 1px solid #919B9C; }
+
+/* ---- Menüs: weiß, grauer Rand, blaue Markierung ---- */
+menubar:not(#luna-xp) { background-color: #ECE9D8; background-image: none; box-shadow: none; padding: 0; }
+menubar:not(#luna-xp) > item { padding: 2px 6px; min-height: 16px; color: #000000; box-shadow: none; }
+menubar:not(#luna-xp) > item:hover, menubar:not(#luna-xp) > item:selected { background-color: #93A070; color: #FFFFFF; box-shadow: none; }
+popover.menu:not(#luna-xp) > contents { background-color: #FFFFFF; border: 1px solid #ACA899; border-radius: 0; padding: 2px; margin: 0; box-shadow: none; }
+popover.menu:not(#luna-xp) modelbutton { min-height: 17px; padding: 2px 6px; color: #000000; border-radius: 0; text-shadow: none; }
+popover.menu:not(#luna-xp) modelbutton:hover, popover.menu:not(#luna-xp) modelbutton:selected { background-color: #93A070; color: #FFFFFF; }
+popover.menu:not(#luna-xp) modelbutton:hover label, popover.menu:not(#luna-xp) modelbutton:hover accelerator { color: #FFFFFF; }
+popover.menu:not(#luna-xp) modelbutton:disabled, popover.menu:not(#luna-xp) modelbutton:disabled label { color: #ACA899; }
+popover.menu:not(#luna-xp) modelbutton accelerator { color: inherit; }
+
+popover.menu:not(#luna-xp) separator { background-color: #ACA899; min-height: 1px; margin: 3px 1px; }
+popover:not(#luna-xp) { box-shadow: none; }
+popover.menu:not(#luna-xp) > arrow { background: none; border: none; min-height: 0; min-width: 0; }
+popover:not(#luna-xp) > contents, popover:not(#luna-xp) > arrow { background-color: #FFFFFF; border: 1px solid #ACA899; border-radius: 0; box-shadow: none; }
+popover.menu:not(#luna-xp) modelbutton check, popover.menu:not(#luna-xp) modelbutton radio { -gtk-icon-source: none; }
+popover.menu:not(#luna-xp) modelbutton check:checked { -gtk-icon-source: -gtk-scaled(url("../assets/menu-check-checked-normal.svg"), url("../assets/menu-check-checked-normal@2.svg")); }
+popover.menu:not(#luna-xp) modelbutton radio:checked { -gtk-icon-source: -gtk-scaled(url("../assets/menu-radio-checked-normal.svg"), url("../assets/menu-radio-checked-normal@2.svg")); }
+popover.menu:not(#luna-xp) modelbutton:hover check:checked { -gtk-icon-source: -gtk-scaled(url("../assets/menu-check-checked-hover.svg"), url("../assets/menu-check-checked-hover@2.svg")); }
+popover.menu:not(#luna-xp) modelbutton:hover radio:checked { -gtk-icon-source: -gtk-scaled(url("../assets/menu-radio-checked-hover.svg"), url("../assets/menu-radio-checked-hover@2.svg")); }
+
+/* ---- Tooltips: hellgelb, schwarzer Rand ---- */
+tooltip:not(#luna-xp), tooltip.background:not(#luna-xp) {
+  background-color: #FFFFE1; background-image: none; color: #000000;
+  border: 1px solid #000000; border-radius: 0; box-shadow: none; padding: 1px 2px; text-shadow: none;
+}
+tooltip:not(#luna-xp) decoration { background-color: transparent; box-shadow: none; }
+tooltip:not(#luna-xp) *, tooltip:not(#luna-xp) label { color: #000000; padding: 0; background-color: transparent; }
+
+/* ---- Listen, Bäume, Spaltenköpfe ---- */
+treeview.view:not(#luna-xp) { background-color: #FFFFFF; color: #000000; }
+treeview.view:selected:not(#luna-xp), treeview.view:selected:focus:not(#luna-xp), list:not(#luna-xp) row:selected, listview:not(#luna-xp) > row:selected, columnview:not(#luna-xp) > listview > row:selected { background-color: #93A070; color: #FFFFFF; }
+treeview.view:not(#luna-xp) header button, columnview:not(#luna-xp) > header > button, header:not(#luna-xp) button {
+  padding: 2px 6px; min-height: 0; color: #000000; border: none; border-right: 1px solid #C7C5B2;
+  border-radius: 0; background-color: #FFFFFF; background-image: linear-gradient(to bottom, #FFFFFF 0%, #EBEAE4 100%);
+  box-shadow: inset 0 -3px #E2DECD, inset 0 -2px #D6D2C2, inset 0 -1px #CBC7B8;
+}
+treeview.view:not(#luna-xp) header button:hover, columnview:not(#luna-xp) > header > button:hover, header:not(#luna-xp) button:hover { box-shadow: inset 0 -3px #EDBE96, inset 0 -2px #EAB07D, inset 0 -1px #CF7225; }
+treeview.view:not(#luna-xp) header button:active, columnview:not(#luna-xp) > header > button:active { background-image: none; background-color: #EBEAE4; }
+
+expander-widget:not(#luna-xp) > box > title > expander, treeexpander:not(#luna-xp) > expander { min-width: 9px; min-height: 9px; -gtk-icon-source: -gtk-scaled(url("../assets/tree-plus.svg"), url("../assets/tree-plus@2.svg")); }
+treeexpander:not(#luna-xp) > expander:checked { -gtk-icon-source: -gtk-scaled(url("../assets/tree-minus.svg"), url("../assets/tree-minus@2.svg")); }
+
+/* ---- Fortschritt: grüne Blöcke ---- */
+progressbar:not(#luna-xp) trough {
+  min-height: 12px; min-width: 12px; padding: 1px 2px 1px 1px; border: 1px solid #686868;
+  border-radius: 4px; background-color: #FFFFFF; background-image: none; box-shadow: none; }
+progressbar:not(#luna-xp) progress {
+  min-height: 12px; min-width: 12px; border: none; border-radius: 0; box-shadow: none; background-color: transparent;
+  background-image: repeating-linear-gradient(to right, transparent 0px, transparent 8px, #FFFFFF 8px, #FFFFFF 10px), linear-gradient(to bottom, #EBB593 0%, #E48245 30%, #ECC7AE 100%);
+}
+progressbar.vertical:not(#luna-xp) progress {
+  background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 8px, #FFFFFF 8px, #FFFFFF 10px), linear-gradient(to right, #EBB593 0%, #E48245 30%, #ECC7AE 100%); }
+progressbar:not(#luna-xp) text { color: #000000; }
+
+/* ---- Schieberegler ---- */
+scale:not(#luna-xp) trough {
+  min-height: 2px; min-width: 2px; border: 1px solid; border-color: #9D9C99 #FFFFFF #FFFFFF #9D9C99;
+  border-radius: 0; background-color: #ECEBE4; background-image: none; box-shadow: none; outline: none; }
+scale:not(#luna-xp) highlight, scale:not(#luna-xp) fill { background: none; border: none; box-shadow: none; margin: 0; }
+scale:not(#luna-xp) slider { border: none; border-radius: 0; background-color: transparent; box-shadow: none; outline: none; background-repeat: no-repeat; background-position: center; }
+scale.horizontal:not(#luna-xp) slider { min-width: 11px; min-height: 21px; margin: -10px 0; background-image: -gtk-scaled(url("../assets/slider-h-normal.svg"), url("../assets/slider-h-normal@2.svg")); }
+scale.vertical:not(#luna-xp) slider { min-width: 21px; min-height: 11px; margin: 0 -10px; background-image: -gtk-scaled(url("../assets/slider-v-normal.svg"), url("../assets/slider-v-normal@2.svg")); }
+
+scale.horizontal:not(#luna-xp) slider:hover { background-image: -gtk-scaled(url("../assets/slider-h-hover.svg"), url("../assets/slider-h-hover@2.svg")); }
+scale.horizontal:not(#luna-xp) slider:active { background-image: -gtk-scaled(url("../assets/slider-h-active.svg"), url("../assets/slider-h-active@2.svg")); }
+scale.horizontal:not(#luna-xp) slider:disabled { background-image: -gtk-scaled(url("../assets/slider-h-disabled.svg"), url("../assets/slider-h-disabled@2.svg")); }
+scale.vertical:not(#luna-xp) slider:hover { background-image: -gtk-scaled(url("../assets/slider-v-hover.svg"), url("../assets/slider-v-hover@2.svg")); }
+scale.vertical:not(#luna-xp) slider:active { background-image: -gtk-scaled(url("../assets/slider-v-active.svg"), url("../assets/slider-v-active@2.svg")); }
+scale.vertical:not(#luna-xp) slider:disabled { background-image: -gtk-scaled(url("../assets/slider-v-disabled.svg"), url("../assets/slider-v-disabled@2.svg")); }
+scale:not(#luna-xp) marks indicator { background-color: #716F64; min-height: 4px; min-width: 1px; }
+
+/* ---- Rahmen: Gruppenfeld rund und hellgrau, Listenrahmen blaugrau ---- */
+frame:not(#luna-xp) > border, frame.frame:not(#luna-xp) > border { border: 1px solid #D0D0BF; border-radius: 4px; box-shadow: none; }
+frame:not(#luna-xp) > label { color: #99540A; }
+scrolledwindow.frame:not(#luna-xp), .frame:not(frame):not(#luna-xp) { border: 1px solid #A4B97F; border-radius: 0; }
+
+/* ---- Fokus: gepunktete Linie wie XP.css (button:focus → outline 1px dotted, -4px) ---- */
+button:focus-visible:not(#luna-xp) { outline: 1px dotted #000000; outline-offset: -4px; }
+checkbutton:focus-visible:not(#luna-xp) { outline: 1px dotted #000000; outline-offset: 0; border-radius: 0; }
+entry:focus-within:not(#luna-xp), spinbutton:focus-within:not(#luna-xp), entry:not(#luna-xp) > text:focus-visible, dropdown:not(#luna-xp) > button:focus-visible, scale:focus-visible:not(#luna-xp), notebook:focus-visible:not(#luna-xp), notebook:not(#luna-xp) > header > tabs:focus-visible, check:focus-visible:not(#luna-xp), radio:focus-visible:not(#luna-xp) { outline: none; }
+
+/* ---- keine Über-/Unterlauf-Schatten an Listenrändern (gab es in XP nicht) ---- */
+scrolledwindow:not(#luna-xp) overshoot.top, scrolledwindow:not(#luna-xp) overshoot.bottom, scrolledwindow:not(#luna-xp) overshoot.left, scrolledwindow:not(#luna-xp) overshoot.right, scrolledwindow:not(#luna-xp) undershoot.top, scrolledwindow:not(#luna-xp) undershoot.bottom, scrolledwindow:not(#luna-xp) undershoot.left, scrolledwindow:not(#luna-xp) undershoot.right {
+  background: none; box-shadow: none; }
+
+/* ---- Hinweisleiste hellgelb, Dialogknöpfe mit Abstand ---- */
+infobar:not(#luna-xp), infobar:not(#luna-xp) > revealer > box { background-color: #FFFFE1; background-image: none; color: #000000;
+  border: none; box-shadow: none; }
+infobar:not(#luna-xp) label { color: #000000; }
+.dialog-action-area:not(#luna-xp) > button { margin: 0 4px 8px 4px; }
+
+/* ---- Schalter, Pegel (kein XP-Vorbild: in XP-Farben) ---- */
+switch:not(#luna-xp) { border: 1px solid #376206; border-radius: 3px; background-color: #ECE9D8; background-image: none; box-shadow: none; }
+switch:checked:not(#luna-xp) { background-color: #93A070; }
+switch:not(#luna-xp) slider { border: 1px solid #376206; border-radius: 3px; background-image: linear-gradient(to bottom, #FFFFF6 0%, #F9F6E5 50%, #F3EEDB 86%, #EBE0C8 95%, #E2D0B6 100%); box-shadow: none; }
+levelbar:not(#luna-xp) block.filled { background-color: #93A070; border-color: #376206; }
+
+/* ---- eigene Titelleisten (CSD): Luna-Blau wie die Fensterdekoration ---- */
+headerbar:not(#luna-xp), .titlebar:not(headerbar):not(#luna-xp) {
+  min-height: 24px; padding: 2px 4px; color: #FFFFFF; border: none; border-radius: 8px 7px 0 0;
+  background-color: #889368; background-image: linear-gradient(to bottom, #B9C29F 0%, #B9C29F 5.4%, #B1B691 8.9%, #919B6F 12.5%, #869167 26.8%, #899569 51.8%, #99A276 80.7%, #99A276 90.4%, #818D64 94.6%, #768551 98.2%, #768551 100%); box-shadow: none;
+}
+headerbar:backdrop:not(#luna-xp), .titlebar:not(headerbar):backdrop:not(#luna-xp) { background-image: linear-gradient(to bottom, #F1F1DA 0%, #F1F1DA 5.4%, #EDEBD3 8.9%, #D4D7BB 12.5%, #D8DBBE 40%, #E0E1C3 90%, #D3D6BA 94.6%, #CBCEB6 98.2%, #CBCEB6 100%); }
+headerbar:not(#luna-xp) .title, headerbar:not(#luna-xp) label.title { color: #FFFFFF; font-weight: bold; text-shadow: 1px 1px #41400A; }
+headerbar:not(#luna-xp) .subtitle { color: #FFFFFF; }
+headerbar:backdrop:not(#luna-xp) .title { color: #FFFFFF; text-shadow: none; }
+windowcontrols:not(#luna-xp) > button {
+  min-width: 19px; min-height: 19px; padding: 0; margin: 0 1px; color: #FFFFFF;
+  border: 1px solid #FFFFFF; border-radius: 3px; background-image: linear-gradient(135deg, #B7C1A0 0%, #AAB68F 18%, #8F9E6A 50%, #7C8D4F 100%); box-shadow: none;
+  -gtk-icon-shadow: none;
+}
+windowcontrols:not(#luna-xp) > button:hover { background-image: linear-gradient(135deg, #C9D4B2 0%, #C0CCA4 18%, #A6B67F 50%, #94A663 100%); box-shadow: none; }
+windowcontrols:not(#luna-xp) > button:active { background-image: linear-gradient(135deg, #74815D 0%, #5C6B40 18%, #6C7C47 50%, #778850 100%); }
+windowcontrols:not(#luna-xp) > button.close { background-image: linear-gradient(135deg, #E09982 0%, #DB876C 18%, #D57354 50%, #CB4B16 100%); }
+windowcontrols:not(#luna-xp) > button.close:hover { background-image: linear-gradient(135deg, #F0B19C 0%, #EDA38B 18%, #E88B6D 50%, #DE6632 100%); }
+windowcontrols:not(#luna-xp) > button.close:active { background-image: linear-gradient(135deg, #9C543A 0%, #8A3617 18%, #A84520 50%, #B84D22 100%); }
+windowcontrols:not(#luna-xp) > button:backdrop { background-image: linear-gradient(135deg, #CDD3B6 0%, #C4CBA9 18%, #B8C099 50%, #B0B88D 100%); }
+windowcontrols:not(#luna-xp) > button.close:backdrop { background-image: linear-gradient(135deg, #E0C1A9 0%, #DAB69A 18%, #D8AD8F 50%, #D39B73 100%); }
+/* Fensterrahmen 4 px wie die Fensterdekoration (aurorae): links/unten/rechts als versetzte
+   Schatten ohne Unschärfe, oben schließt die Titelleiste ab. XP hatte keine weichen Schatten. */
+window.csd:not(.popup):not(#luna-xp) { border-radius: 8px 7px 0 0; box-shadow: 4px 4px #5E764F, -4px 4px #5E764F, 0 4px #5E764F, 4px 0 #5E764F, -4px 0 #758D5E, 0 3px #899B6D, 3px 0 #899B6D, -3px 0 #8BA169, 0 2px #BDC891, 2px 0 #BDC891, -2px 0 #ABBD85, 0 1px #BDC891, 1px 0 #BDC891, -1px 0 #ABBD85; }
+window.csd:not(.popup):backdrop:not(#luna-xp) { box-shadow: 4px 4px #B6BDAB, -4px 4px #B6BDAB, 0 4px #B6BDAB, 4px 0 #B6BDAB, -4px 0 #C8D0B7, 0 3px #C0C5B1, 3px 0 #C0C5B1, -3px 0 #D0D6BD, 0 2px #D8DCC2, 2px 0 #D8DCC2, -2px 0 #E0E2C8, 0 1px #D8DCC2, 1px 0 #D8DCC2, -1px 0 #E0E2C8; }
+window.csd.maximized:not(#luna-xp), window.csd.fullscreen:not(#luna-xp), window.csd.tiled:not(#luna-xp), window.csd.tiled-top:not(#luna-xp), window.csd.tiled-bottom:not(#luna-xp), window.csd.tiled-left:not(#luna-xp), window.csd.tiled-right:not(#luna-xp) { border-radius: 0; box-shadow: none; }
+window.solid-csd:not(#luna-xp) { border-radius: 0; margin: 0; padding: 4px 4px 4px 4px; box-shadow: inset 4px 4px #ABBD85, inset -4px -4px #BDC891, inset 3px 3px #ABBD85, inset -3px -3px #BDC891, inset 2px 2px #8BA169, inset -2px -2px #899B6D, inset 1px 1px #758D5E, inset -1px -1px #5E764F; }
+window.solid-csd:backdrop:not(#luna-xp) { box-shadow: inset 4px 4px #E0E2C8, inset -4px -4px #D8DCC2, inset 3px 3px #E0E2C8, inset -3px -3px #D8DCC2, inset 2px 2px #D0D6BD, inset -2px -2px #C0C5B1, inset 1px 1px #C8D0B7, inset -1px -1px #B6BDAB; }
+.maximized:not(#luna-xp) headerbar, .tiled:not(#luna-xp) headerbar, .tiled-top:not(#luna-xp) headerbar, .maximized:not(#luna-xp) .titlebar, .tiled:not(#luna-xp) .titlebar, .solid-csd:not(#luna-xp) headerbar, .solid-csd:not(#luna-xp) .titlebar { border-radius: 0; }

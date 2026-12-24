@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "plasma-xp-overlay"
+            }
+        ],
+        "Description": "Row of icons with the window title below, in the style of Windows XP",
+        "Description[de]": "Symbolreihe mit Fenstertitel darunter im Stil von Windows XP",
+        "Id": "luna-switcher-silver",
+        "License": "GPL-2.0-or-later",
+        "Name": "XP Window Switcher (Luna Silver (XP))",
+        "Name[de]": "XP-Fensterwechsler (Luna Silber (XP))",
+        "Version": "0.7",
+        "Website": "https://github.com/jeyjey12347/plasma-xp-overlay"
+    }
+}

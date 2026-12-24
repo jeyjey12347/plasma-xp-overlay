@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testet die erzeugte Fensterdekoration src/aurorae/LunaBlue/.
+"""Testet die erzeugte Fensterdekoration src/aurorae/Luna<Variante>/.
 
 Prüft: aktuell gegenüber tokens/luna.json, metadata.desktop (ohne lädt Aurorae das Theme
 nicht), rc-Schlüssel, die Aurorae v6.8.4 kennt, alle Rahmen- und Knopf-Elemente, die
@@ -18,9 +18,10 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-THEME = ROOT / "src" / "aurorae" / "LunaBlue"
+VARIANT = os.environ.get("XP_VARIANT", "blue")      # nur für die Qt-Prüfung im Unterprozess
+THEME = ROOT / "src" / "aurorae" / f"Luna{VARIANT.capitalize()}"
 sys.path.insert(0, str(ROOT / "tools"))
-from luna_tokens import load_variant  # noqa: E402
+from luna_tokens import VARIANTS, load_variant  # noqa: E402
 
 NS = "{http://www.w3.org/2000/svg}"
 PIECES = ("topleft", "top", "topright", "left", "center", "right", "bottomleft", "bottom", "bottomright")
@@ -97,17 +98,26 @@ def visible_children(el):
 def rc():
     cp = configparser.ConfigParser(interpolation=None)
     cp.optionxform = str
-    cp.read(THEME / "LunaBluerc", encoding="utf-8")
+    cp.read(THEME / f"{THEME.name}rc", encoding="utf-8")
     return cp
 
 
 def main():
-    t = load_variant("blue")
-
+    global VARIANT, THEME
     r = subprocess.run([sys.executable, str(ROOT / "tools/make-aurorae.py"), "--check"],
                        capture_output=True, text=True)
     ok(r.returncode == 0, "Fensterdekoration aktuell (tools/make-aurorae.py --check)\n" + r.stdout)
+    for VARIANT, name in VARIANTS.items():
+        THEME = ROOT / "src" / "aurorae" / f"Luna{name}"
+        before = failed
+        check_theme(load_variant(VARIANT))
+        if failed > before:
+            print(f"  ^ in {THEME.name}")
+    print(f"Ergebnis: {passed} bestanden, {failed} fehlgeschlagen")
+    return 1 if failed else 0
 
+
+def check_theme(t):
     # metadata.desktop
     md = configparser.ConfigParser(interpolation=None)
     md.optionxform = str
@@ -115,14 +125,14 @@ def main():
     ok(md.has_section("Desktop Entry"), "metadata.desktop: [Desktop Entry]")
     entry = md["Desktop Entry"] if md.has_section("Desktop Entry") else {}
     ok(entry.get("Name", "") != "", "metadata.desktop: Name")
-    ok(entry.get("X-KDE-PluginInfo-Name") == "LunaBlue", "metadata.desktop: Name = Ordnername (Theme-Id)")
+    ok(entry.get("X-KDE-PluginInfo-Name") == THEME.name, "metadata.desktop: Name = Ordnername (Theme-Id)")
     ok(entry.get("X-KDE-PluginInfo-License") == "CC-BY-SA-4.0", "metadata.desktop: Lizenz")
 
     # rc
     cp = rc()
-    ok(cp.has_section("General") and cp.has_section("Layout"), "LunaBluerc: [General] und [Layout]")
+    ok(cp.has_section("General") and cp.has_section("Layout"), "rc: [General] und [Layout]")
     unknown = (set(cp["General"]) - KNOWN_GENERAL) | (set(cp["Layout"]) - KNOWN_LAYOUT)
-    ok(not unknown, f"LunaBluerc: nur bekannte Schlüssel (unbekannt: {sorted(unknown)})")
+    ok(not unknown, f"rc: nur bekannte Schlüssel (unbekannt: {sorted(unknown)})")
     lay = {k: int(v) for k, v in cp["Layout"].items()}
     title_h = lay["TitleEdgeTop"] + lay["TitleHeight"] + lay["TitleEdgeBottom"]
     ok(title_h == t.metric("titlebar.height"), f"Titelleiste {title_h} px = Token titlebar.height")
@@ -166,8 +176,10 @@ def main():
                f"{prefix}-center hoch genug, dass sich bis 200 % nichts wiederholt")
 
     # Lesbarkeit des Titels (Mitte des Verlaufs, wo die Schrift steht)
+    # Oliv: XP legte einen Schatten unter die weiße Schrift, das kann Aurorae nicht; fett und groß → Grenze 3
+    minimum = 3.0 if VARIANT == "olive" else 4.5
     mid = hex_rgb(t.gradient_at("titlebar.active", 0.5))
-    ok(contrast(text_rgb, mid) >= 4.5, f"aktiver Titel lesbar ({contrast(text_rgb, mid):.2f} ≥ 4.5)")
+    ok(contrast(text_rgb, mid) >= minimum, f"aktiver Titel lesbar ({contrast(text_rgb, mid):.2f} ≥ {minimum})")
     sys.path.insert(0, str(ROOT / "tools"))
     import importlib.util
     spec = importlib.util.spec_from_file_location("mk", ROOT / "tools" / "make-aurorae.py")
@@ -206,16 +218,14 @@ def main():
         print("  (übersprungen: Qt-Prüfungen – PySide6 fehlt; QT_PYTHON=… setzen)")
     else:
         ok(r.returncode == 0, "Qt SVG zeichnet alle Dateien ohne Warnung\n" + r.stdout + r.stderr)
-        r = subprocess.run([python, str(Path(__file__).resolve()), "--qt-pixels"], capture_output=True, text=True)
+        r = subprocess.run([python, str(Path(__file__).resolve()), "--qt-pixels"], capture_output=True, text=True,
+                           env={**os.environ, "XP_VARIANT": VARIANT})
         for line in r.stdout.splitlines():
             if line.startswith("FAIL "):
                 ok(False, line[5:])
             elif line.startswith("OK "):
                 ok(True, line[3:])
         ok(r.returncode == 0, "Qt-Pixelprüfung lief durch\n" + r.stderr[-2000:])
-
-    print(f"Ergebnis: {passed} bestanden, {failed} fehlgeschlagen")
-    return 1 if failed else 0
 
 
 def qt_pixels():
@@ -225,6 +235,7 @@ def qt_pixels():
     from PySide6.QtGui import QColor, QGuiApplication, QImage, QPainter
     from PySide6.QtSvg import QSvgRenderer
     QGuiApplication(sys.argv[:1])
+    t = load_variant(VARIANT)
 
     def render(name, el):
         r = QSvgRenderer(str(THEME / f"{name}.svg"))
@@ -247,21 +258,31 @@ def qt_pixels():
         imgs = {st: render(name, f"{st}-center") for st in BUTTON_STATES}
         a = imgs["active"]
         report(px(a, 0, 0)[3] < 128, f"{name}: Ecke abgerundet (durchsichtig)")
-        report(min(px(a, 10, 0)[:3]) > 240 and min(px(a, 0, 10)[:3]) > 240, f"{name}: weißer Rand oben/links")
+        family = "closebutton" if name == "close" else "titlebutton"
+
+        def near(c, token):
+            return all(abs(v - w) <= 15 for v, w in zip(c, t.rgb(token)))
+        report(near(px(a, 10, 0), f"{family}.border") and near(px(a, 0, 10), f"{family}.border"), f"{name}: Rand oben/links")
         gx, gy = glyph_points[name]
-        report(min(px(a, gx, gy)[:3]) > 225, f"{name}: Zeichen weiß bei {gx},{gy}")
-        body = px(a, 17, 4) if name != "close" else px(a, 10, 3)
+        report(all(abs(v - w) <= 30 for v, w in zip(px(a, gx, gy), t.rgb(f"{family}.glyph"))), f"{name}: Zeichen bei {gx},{gy}")
+        body = px(a, 18, 4) if name != "close" else px(a, 10, 3)
         report(body[3] == 255 and max(body[:3]) < 250, f"{name}: Fläche farbig deckend")
         report(px(imgs["hover"], 17, 17) != px(a, 17, 17), f"{name}: Hover anders als normal")
-        report(sum(px(imgs["pressed"], 3, 18)[:3]) < sum(px(a, 3, 18)[:3]), f"{name}: gedrückt dunkler")
+        y = 3 if t.metric("titlebutton.gradient") == 2 else 18       # Silber: gedrückt liegt der Schatten oben
+        report(sum(px(imgs["pressed"], 3, y)[:3]) < sum(px(a, 3, y)[:3]), f"{name}: gedrückt dunkler")
         report(px(imgs["inactive"], 17, 17) != px(a, 17, 17), f"{name}: inaktiv anders als aktiv")
-        report(sum(px(imgs["deactivated"], gx, gy)[:3]) < sum(px(a, gx, gy)[:3]), f"{name}: abgeschaltet Zeichen blasser")
+        body = t.rgb(f"{family}.normal.mid")
+
+        def gap(img):
+            return sum(abs(v - w) for v, w in zip(px(img, gx, gy), body))
+        report(gap(imgs["deactivated"]) < gap(a), f"{name}: abgeschaltet Zeichen blasser")
     close = render("close", "active-center")
     mn = render("minimize", "active-center")
     cr, cg, cb, _ = px(close, 17, 17)
     report(cr > cb + 80, "Schließen-Knopf rot")
     mr, mg, mb, _ = px(mn, 17, 17)
-    report(mb > mr + 80, "Minimieren-Knopf blau")
+    right = {"blue": mb > mr + 80, "olive": mg > mb + 30, "silver": abs(mr - mg) < 20 and mb > mr}[VARIANT]
+    report(right, "Minimieren-Knopf in der Variantenfarbe")
     return 0
 
 

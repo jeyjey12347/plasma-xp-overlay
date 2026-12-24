@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Theme",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "plasma-xp-overlay"
+            }
+        ],
+        "Category": "",
+        "Description": "Taskbar and popups in the style of Windows XP Luna (own drawing, no Microsoft files)",
+        "Description[de]": "Taskleiste und Popups im Stil von Windows XP Luna (eigene Zeichnung, keine Microsoft-Dateien)",
+        "EnabledByDefault": true,
+        "Id": "luna-silver",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Luna Silver",
+        "Name[de]": "Luna Silber",
+        "Version": "0.2",
+        "Website": "https://github.com/jeyjey12347/plasma-xp-overlay"
+    },
+    "X-Plasma-API": "5.0"
+}

@@ -12,10 +12,10 @@ INSTALL="$ROOT/scripts/install.sh"
 UNINSTALL="$ROOT/scripts/uninstall.sh"
 
 need_build=0
-for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors icons/luna-icons plasma/desktoptheme/luna-blue \
+for part in color-schemes wallpapers/XP-Meadow icons/luna-cursors icons/luna-icons plasma/desktoptheme/luna-{blue,olive,silver} \
             plasma/plasmoids/org.xpoverlay.panel plasma/plasmoids/org.xpoverlay.startmenu \
-            fonts/plasma-xp-overlay aurorae/themes/LunaBlue kvantum/Luna themes/Luna \
-            kwin/tabbox/luna-switcher sounds/luna-sounds plasma/look-and-feel/org.xpoverlay.luna; do
+            fonts/plasma-xp-overlay aurorae/themes/Luna{Blue,Olive,Silver} {kvantum,themes}/Luna{,Olive,Silver} \
+            kwin/tabbox/luna-switcher{,-olive,-silver} sounds/luna-sounds plasma/look-and-feel/org.xpoverlay.luna{,-olive,-silver}; do
     [[ -e "$ROOT/build/$part" ]] || need_build=1
 done
 if [[ $need_build -eq 1 ]]; then
@@ -128,6 +128,7 @@ check "  … Ordner Kvantum als angelegt vermerkt" grep -qx "d .config/Kvantum" 
 check "GTK-Theme installiert (GTK 3, GTK 4, Bilder)" test -f "$DATA/themes/Luna/gtk-3.0/gtk.css" -a -f "$DATA/themes/Luna/gtk-4.0/gtk.css" -a -f "$DATA/themes/Luna/assets/check-checked-normal.svg"
 check "  … und im Manifest" grep -qx "f .local/share/themes/Luna/index.theme" "$M"
 check "  … GTK-Einstellung unverändert" grep -qx "'Breeze'" "$GSET/gtk-theme"
+check "alle Teile auch in Oliv und Silber" bash -c "cd '$DATA' && for v in Olive Silver; do l=\${v,,}; test -f aurorae/themes/Luna\$v/Luna\${v}rc -a -f '$KV'/Luna\$v/Luna\$v.kvconfig -a -f themes/Luna\$v/index.theme -a -f plasma/desktoptheme/luna-\$l/colors -a -f kwin/tabbox/luna-switcher-\$l/metadata.json -a -f plasma/look-and-feel/org.xpoverlay.luna-\$l/contents/defaults || exit 1; done"
 check "Fensterwechsler installiert" test -f "$DATA/kwin/tabbox/luna-switcher/contents/ui/main.qml" -a -f "$DATA/kwin/tabbox/luna-switcher/metadata.json"
 check "Klänge installiert (auch Zweitnamen)" test -f "$DATA/sounds/luna-sounds/index.theme" -a -f "$DATA/sounds/luna-sounds/stereo/desktop-login.wav" -a -f "$DATA/sounds/luna-sounds/stereo/dialog-error-serious.wav"
 LNF="$DATA/plasma/look-and-feel/org.xpoverlay.luna"
@@ -148,10 +149,25 @@ check "keine doppelten Einträge" test -z "$(grep -v '^#' "$M" | sort | uniq -d)
 echo "3) Aktivieren mit Variante olive"
 check "Aktivieren meldet Erfolg" bash -c "'$INSTALL' --no-build --apply --variant olive >/dev/null 2>&1"
 check "Sicherung vor dem Aktivieren angelegt" bash -c "ls -d '$DATA'/plasma-xp-overlay/backup-*-vor-install >/dev/null 2>&1"
-check "Farbschema LunaOlive aktiviert" grep -qx "plasma-apply-colorscheme LunaOlive" "$LOG"
 check "Zeiger aktiviert" grep -qx "plasma-apply-cursortheme luna-cursors" "$LOG"
 check "Wallpaper gesetzt" grep -qx "plasma-apply-wallpaperimage $DATA/wallpapers/XP-Meadow" "$LOG"
-check "Plasma-Style für olive noch nicht da → nicht aktiviert" bash -c "! grep -q plasma-apply-desktoptheme '$LOG'"
+# jeder Teil in der gewählten Farbe, keiner in Blau
+variant_applied() {   # variant_applied olive Olive
+    local v="$1" n="Luna$2" line
+    for line in "plasma-apply-colorscheme $n" "plasma-apply-desktoptheme luna-$v" "plasma-apply-lookandfeel --apply org.xpoverlay.luna-$v" \
+        "kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme __aurorae__svg__$n" \
+        "kwriteconfig6 --file $KV/kvantum.kvconfig --group General --key theme $n" \
+        "kwriteconfig6 --file kwinrc --group TabBox --key LayoutName luna-switcher-$v" \
+        "kwriteconfig6 --file ksplashrc --group KSplash --key Theme org.xpoverlay.luna-$v" \
+        "dbus-send --session --print-reply --dest=org.kde.GtkConfig /GtkConfig org.kde.GtkConfig.setGtkTheme string:$n"; do
+        check "$v: ${line%% *} … ${line##* }" grep -qxF "$line" "$LOG"
+    done
+    check "$v: nichts in Blau" bash -c "! grep -qE 'LunaBlue|luna-blue|org\.xpoverlay\.luna\$|luna-switcher\$|theme Luna\$|string:Luna\$' '$LOG'"
+}
+variant_applied olive Olive
+: > "$LOG"
+"$INSTALL" --no-build --apply --variant silver >/dev/null
+variant_applied silver Silver
 : > "$LOG"
 "$INSTALL" --no-build --apply >/dev/null
 check "Plasma-Style luna-blue aktiviert" grep -qx "plasma-apply-desktoptheme luna-blue" "$LOG"
@@ -228,7 +244,7 @@ check "Schriften entfernt" test ! -e "$DATA/fonts/plasma-xp-overlay"
 check "Fensterdekoration entfernt, leerer Ordner aurorae weg" test ! -e "$DATA/aurorae"
 check "Kvantum-Theme entfernt, leerer Ordner Kvantum weg" test ! -e "$KV"
 check "GTK-Theme entfernt, leerer Ordner themes weg" test ! -e "$DATA/themes"
-check "eigene Farbschemata entfernt" test ! -e "$DATA/color-schemes/LunaBlue.colors"
+check "eigene Farbschemata entfernt" test -z "$(find "$DATA/color-schemes" -name "Luna*")"
 check "fremdes Farbschema bleibt" test -f "$DATA/color-schemes/Fremd.colors"
 check "von uns angelegter leerer Ordner ~/.icons entfernt" test ! -e "$ICONS"
 check "Manifest entfernt" test ! -e "$M"

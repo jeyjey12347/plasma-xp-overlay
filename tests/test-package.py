@@ -189,6 +189,7 @@ def cycle(pkg, title, files, number):
         ok("unbekannt" not in manifest[1], "Fassung steht in der Liste")
         run("install", "--apply", "--variant", "silver")
         ok("ColorScheme=LunaSilver" in (home / ".config/kdeglobals").read_text(), "zweites Mal, andere Variante")
+        ok("theme=LunaSilver" in (home / ".config/Kvantum/kvantum.kvconfig").read_text(), "  … auch die Bedienelemente")
         run("uninstall", "--dry-run")
         out = run("uninstall", "--yes", "--restore")
         after = snapshot(home)

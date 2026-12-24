@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "plasma-xp-overlay"
+            }
+        ],
+        "Description": "Look in the style of Windows XP; own artwork, no Microsoft files",
+        "Description[de]": "Aussehen im Stil von Windows XP; eigene Grafiken, keine Microsoft-Dateien",
+        "Id": "org.xpoverlay.luna-silver",
+        "License": "GPL-2.0-or-later",
+        "Name": "Luna Silver (XP)",
+        "Name[de]": "Luna Silber (XP)",
+        "Version": "0.7",
+        "Website": "https://github.com/jeyjey12347/plasma-xp-overlay"
+    },
+    "X-Plasma-APIVersion": "2"
+}

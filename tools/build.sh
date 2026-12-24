@@ -81,33 +81,34 @@ cp "$ROOT"/src/fonts/wine-tahoma/*.ttf "$BUILD/fonts/plasma-xp-overlay/"
 
 echo "Fensterdekoration …"
 mkdir -p "$BUILD/aurorae/themes"
-cp -a "$ROOT"/src/aurorae/LunaBlue "$BUILD/aurorae/themes/"
+cp -a "$ROOT"/src/aurorae/Luna* "$BUILD/aurorae/themes/"
 
 echo "Kvantum-Theme …"
 mkdir -p "$BUILD/kvantum"
-cp -a "$ROOT"/src/kvantum/Luna "$BUILD/kvantum/"
+cp -a "$ROOT"/src/kvantum/Luna* "$BUILD/kvantum/"
 
 echo "GTK-Theme …"
 mkdir -p "$BUILD/themes"
-cp -a "$ROOT"/src/gtk/Luna "$BUILD/themes/"
+cp -a "$ROOT"/src/gtk/Luna* "$BUILD/themes/"
 
 echo "Fensterwechsler …"
 mkdir -p "$BUILD/kwin/tabbox"
-cp -a "$ROOT"/src/kwin/tabbox/luna-switcher "$BUILD/kwin/tabbox/"
+cp -a "$ROOT"/src/kwin/tabbox/luna-switcher* "$BUILD/kwin/tabbox/"
 
 echo "Klänge …"
 python3 "$ROOT/tools/make-sounds.py" --out "$BUILD/sounds/luna-sounds"
 
 echo "Globales Design …"
-lnf_src="$ROOT/src/look-and-feel/org.xpoverlay.luna"
-lnf_out="$BUILD/plasma/look-and-feel/org.xpoverlay.luna"
-mkdir -p "$lnf_out/contents/previews"
-cp "$lnf_src/metadata.json" "$lnf_out/"
-cp -a "$lnf_src"/contents/. "$lnf_out/contents/"
-# läuft nur, wenn jemand beim Anwenden ausdrücklich „Arbeitsflächen-Layout“ wählt bzw. --resetLayout angibt
-cp "$ROOT/src/layout/xp-panel.js" "$lnf_out/contents/layouts/org.kde.plasma.desktop-layout.js"
-for name in preview splash; do
-    rsvg-convert -w 600 -h 337 "$lnf_src/previews-src/$name.svg" -o "$lnf_out/contents/previews/$name.png"
+for lnf_src in "$ROOT"/src/look-and-feel/org.xpoverlay.luna*; do
+    lnf_out="$BUILD/plasma/look-and-feel/$(basename "$lnf_src")"
+    mkdir -p "$lnf_out/contents/previews"
+    cp "$lnf_src/metadata.json" "$lnf_out/"
+    cp -a "$lnf_src"/contents/. "$lnf_out/contents/"
+    # läuft nur, wenn jemand beim Anwenden ausdrücklich „Arbeitsflächen-Layout“ wählt bzw. --resetLayout angibt
+    cp "$ROOT/src/layout/xp-panel.js" "$lnf_out/contents/layouts/org.kde.plasma.desktop-layout.js"
+    for name in preview splash; do
+        rsvg-convert -w 600 -h 337 "$lnf_src/previews-src/$name.svg" -o "$lnf_out/contents/previews/$name.png"
+    done
 done
 
 echo "Anmelde-Theme …"

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0 – erzeugt von tools/make-aurorae.py, nicht von Hand bearbeiten
+[Desktop Entry]
+Name=Luna Silber (XP-Stil)
+Name[en]=Luna Silver (XP style)
+Comment=Fensterdekoration im Luna-Stil, eigene Nachzeichnung (plasma-xp-overlay)
+X-KDE-PluginInfo-Name=LunaSilver
+X-KDE-PluginInfo-Author=plasma-xp-overlay
+X-KDE-PluginInfo-License=CC-BY-SA-4.0
+X-KDE-PluginInfo-Version=1.0

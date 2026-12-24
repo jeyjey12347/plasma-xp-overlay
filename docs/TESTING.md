@@ -18,8 +18,8 @@ Nie zuerst im echten Profil. Erst im zweiten Benutzerkonto oder in einer VM, dan
 | Taskleisten-Layout | `./tests/test-layout.sh` | Plasma-Skript mit nachgebauter Skript-API (braucht `node`): Reihenfolge, 30 px, deckend, Schnellstart-Pfade, belegter Rand, `--replace`; `apply-layout.sh` mit `qdbus6`-Platzhalter: Probelauf ändert nichts, Sicherung vorher |
 | Fensterdekoration | `python3 tests/test-aurorae.py` | aktuell gegenüber den Tokens, `metadata.desktop`, nur Schlüssel, die Aurorae 6.8.4 liest, Titelhöhe/Rahmen/Knöpfe = Tokens, alle Rahmen- und Knopf-Elemente, keine 1-px-Streifen in gestreckten Teilen, unterer Teil hält 4 px aus, Kontrast des Titels; mit PySide6 zusätzlich Qt-SVG-Prüfung und Pixelprüfung der Knöpfe (weißer Rand, weißes Zeichen, Zustände verschieden, Schließen rot) |
 | Qt-Stil (Kvantum) | `python3 tests/test-kvantum.py` | aktuell gegenüber den Tokens, nur Sektionen und Schlüssel, die Kvantum 1.1.9 liest, jede Sektion selbst festgelegt, jedes angefragte Element vorhanden (sonst nimmt Kvantum die dunkle Standardgrafik), Palette = Farbschema LunaBlue, Kontraste; mit PySide6 zusätzlich Qt-SVG-Prüfung und Pixelprüfung (Knopfrand, oranger Hover, grünes Häkchen, Bildlaufknopf, Reiter, Menü, Tooltip) |
-| Vorschau Fensterdekoration | `python3 tools/preview-aurorae.py [--title-font-file …]` | zeichnet aktives und inaktives Fenster, alle Knopf-Zustände und ein maximiertes Fenster nach den Regeln von Aurorae v2 und KSvg (gezeichnete Vorschau, kein KWin-Screenshot) |
-| Vorschau Plasma-Style | `python3 tools/preview-plasma-style.py` | zeichnet Taskleiste, Popup, Tooltips und alle vier Ränder nach KSvg-Regeln mit Qt (PySide6) – gezeichnete Vorschau, kein Plasma-Screenshot |
+| Vorschau Fensterdekoration | `python3 tools/preview-aurorae.py [--variant …] [--title-font-file …]` | zeichnet aktives und inaktives Fenster, alle Knopf-Zustände und ein maximiertes Fenster nach den Regeln von Aurorae v2 und KSvg (gezeichnete Vorschau, kein KWin-Screenshot) |
+| Vorschau Plasma-Style | `python3 tools/preview-plasma-style.py [--variant …]` | zeichnet Taskleiste, Popup, Tooltips und alle vier Ränder nach KSvg-Regeln mit Qt (PySide6) – gezeichnete Vorschau, kein Plasma-Screenshot |
 | Qt-SVG | `python3 tools/qt-svg-check.py <ordner>` | rendert SVGs mit Qt (wie Plasma/KWin) und meldet Warnungen |
 | GTK-Theme | `python3 tests/test-gtk.py` | aktuell gegenüber den Tokens, alle Bilder da und benutzt, jede Regel mit Vorrang, Kontraste; mit PyGObject liest zusätzlich echtes GTK 3/4 die Dateien, mit Xvfb auch Pixelprüfung (Knopfhöhe, Rand, Hover, Häkchen, Fortschrittsblöcke) |
 | Symbole | `python3 tests/test-icons.py` | aktuell, `index.theme`, Aliase, alle Namen aus Plan, Startmenü, Dolphin-Seitenleiste und Infobereich, keine ungewollte Übernahme fremder Namen, nur Qt-sichere SVG-Mittel; mit PySide6 (`QT_PYTHON=…`) zeichnet und sucht zusätzlich Qt, mit PyGObject (`GI_PYTHON=…`) GTK 4 |
@@ -28,7 +28,7 @@ Nie zuerst im echten Profil. Erst im zweiten Benutzerkonto oder in einer VM, dan
 | Frische Installation und Deinstallation | `python3 tests/test-package.py` | Paketinhalt; einrichten, aktivieren, Variante wechseln, entfernen – einmal mit leerem Home, einmal mit vorhandener Konfiguration. Danach ist jede Datei wie vorher |
 | Vorschau Symbole | `python3 tools/preview-icons.py` | zeichnet eine Übersicht aller Symbole mit Qt (PySide6) |
 | Firefox | `python3 tests/test-firefox.py` | Stil aktuell, nur normale Fenster, Kontraste; `firefox-theme.py` in künstlichen Profilen: Probelauf, Einrichten, Upgrade, Zurücknehmen (Profil danach wie vorher), fremde Dateien, laufendes Firefox, mehrere Profile. Prüft **nicht**, ob Firefox jede Regel anwendet |
-| Vorschau Firefox | `node tools/preview-firefox.js` | nachgebautes Browserfenster in Chromium (braucht playwright), kein Firefox-Screenshot |
+| Vorschau Firefox | `node tools/preview-firefox.js [DATEI.png] [FARBE]` | nachgebautes Browserfenster in Chromium (braucht playwright), kein Firefox-Screenshot |
 | Installieren/Entfernen | `./tests/test-install.sh` | Manifest, Upgrade, Aktivieren (mit Platzhaltern statt Plasma-Befehlen; der Zeiger-Platzhalter sucht wie Plasma 6.8.4), Upgrade vom alten Zeiger-Ort, Kvantum-Theme und Qt-Stil (mit und ohne installiertes Kvantum), GTK-Theme (mit und ohne Plasmas Dienst), fremde Dateien bleiben, `--restore` |
 | Sichern/Zurückspielen | `./tests/test-backup-restore.sh` | Sicherung, Probelauf, Zurückspielen, Entfernen neu angelegter Dateien, Symlinks, `pre-restore`, Rückgängigmachen, abgelehnte Pfade mit `..` – alles in einem temporären Home, das echte Home bleibt unberührt |
 
@@ -212,6 +212,15 @@ Den Testbenutzer neu anlegen (root) oder `xptest` vorher mit `./scripts/uninstal
 2. Als Testbenutzer in Plasma: `plasma-xp-overlay install --apply`, dann `plasma-xp-overlay layout --apply --replace`, ab- und anmelden, umsehen.
 3. `plasma-xp-overlay uninstall --restore`, ab- und anmelden: Plasma sieht aus wie vorher, auch die Taskleiste.
 4. Im eigenen Konto: `sudo pacman -R plasma-xp-overlay-git`.
+
+## Abnahme Olivgrün und Silber
+
+1. `./scripts/install.sh --apply --variant olive`, dann ab- und wieder anmelden.
+2. Ansehen: Leiste, Kalender, Startmenü mit „Alle Programme“, aktives und inaktives Fenster, Dolphin, ein GTK-Programm, Alt-Tab. Alles in Oliv, nichts in Blau; Start-Knopf bleibt grün.
+3. Dasselbe mit `--variant silver`: Schrift in Titel und Leiste schwarz.
+4. Falls Firefox eingerichtet ist: Firefox schließen, `./scripts/firefox-theme.py --apply --variant silver`.
+5. Zurück zu Blau: `./scripts/install.sh --apply --variant blue`, ab- und wieder anmelden.
+6. Screenshots: `spectacle -b -n -o tests/screenshots/varianten/plasma-<farbe>.png`
 
 ## Testmatrix (ab Phase 1)
 

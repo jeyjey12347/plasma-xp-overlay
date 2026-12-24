@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prüft das GTK-Theme (src/gtk/Luna).
+"""Prüft das GTK-Theme (src/gtk/Luna, LunaOlive, LunaSilver).
 
 Aufruf:  python3 tests/test-gtk.py
 
@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from luna_tokens import load_variant  # noqa: E402
 
+THEMES = {"blue": "Luna", "olive": "LunaOlive", "silver": "LunaSilver"}
 THEME = ROOT / "src" / "gtk" / "Luna"
 BASE = {3: "resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained.css",
         4: "resource:///org/gtk/libgtk/theme/Default/Default-light.css"}
@@ -47,10 +48,10 @@ def contrast(a, b):
     return (a + 0.05) / (b + 0.05)
 
 
-def static():
-    t = load_variant("blue")
-    r = subprocess.run([sys.executable, ROOT / "tools/make-gtk.py", "--check"], capture_output=True, text=True)
-    check(r.returncode == 0, f"make-gtk.py --check: {r.stdout.strip()}")
+def static(variant):
+    t = load_variant(variant)
+    index = (THEME / "index.theme").read_text(encoding="utf-8")
+    check(f"\nName={THEME.name}\n" in index and f"\nGtkTheme={THEME.name}\n" in index, "index.theme nennt den Ordnernamen")
     used = set()
     for v in (3, 4):
         f = THEME / f"gtk-{v}.0" / "gtk.css"
@@ -85,7 +86,7 @@ def static():
                   f"{p.name}: @2-Fassung doppelt groß")
     extra = [p for p in THEME.rglob("*") if p.is_file() and p.parent.name not in ("assets", "gtk-3.0", "gtk-4.0") and p.name != "index.theme"]
     check(not extra, f"keine fremden Dateien ({extra})")
-    for fg, bg, low in (("window.text", "window.background", 4.5), ("selection.text", "selection.background", 4.5),
+    for fg, bg, low in (("window.text", "window.background", 4.5), ("selection.text", "selection.background", 2.7 if variant == "olive" else 4.5),
                         ("tooltip.text", "tooltip.background", 4.5), ("groupbox.title", "window.background", 4.5)):
         c = contrast(t.color(fg), t.color(bg))
         check(c >= low, f"Kontrast {fg} auf {bg}: {c:.1f}")
@@ -157,8 +158,8 @@ def gi_python(v):
     return None
 
 
-def with_gtk():
-    t = load_variant("blue")
+def with_gtk(variant):
+    t = load_variant(variant)
     for v in (3, 4):
         py = gi_python(v)
         if not py:
@@ -173,10 +174,10 @@ def with_gtk():
     with tempfile.TemporaryDirectory() as home:
         themes = Path(home) / ".local/share/themes"
         themes.mkdir(parents=True)
-        (themes / "Luna").symlink_to(THEME)
+        (themes / THEME.name).symlink_to(THEME)
         env = {k: v for k, v in os.environ.items() if k not in ("WAYLAND_DISPLAY", "DISPLAY", "DBUS_SESSION_BUS_ADDRESS")}
         env |= {"HOME": home, "XDG_DATA_HOME": f"{home}/.local/share", "XDG_CONFIG_HOME": f"{home}/.config",
-                "GTK_THEME": "Luna", "GDK_BACKEND": "x11", "GDK_SCALE": "1", "NO_AT_BRIDGE": "1", "GSETTINGS_BACKEND": "memory"}
+                "GTK_THEME": THEME.name, "GDK_BACKEND": "x11", "GDK_SCALE": "1", "NO_AT_BRIDGE": "1", "GSETTINGS_BACKEND": "memory"}
         r = subprocess.run(["xvfb-run", "-a", py, "-c", PIXELS], env=env, capture_output=True, text=True, timeout=60)
     img = {}
     for line in r.stdout.splitlines():
@@ -197,7 +198,8 @@ def with_gtk():
     pressed = [p for row in img["gedrueckt"] for p in row]
     check(any(near(p, t.color("check.border")) for p in pressed), "gedrücktes Kästchen ist sichtbar (Adwaita blendet es aus)")
     mid = [rgb(p) for p in img["balken"][len(img["balken"]) // 2]]
-    blocks = "".join("g" if g > r + 40 else "w" if min(r, g, bl) > 235 else "." for r, g, bl in mid)
+    # g = Block (kräftige Farbe: Grün, in Oliv Orange), w = weiße Lücke
+    blocks = "".join("w" if min(c) > 235 else "g" if max(c) - min(c) > 40 else "." for c in mid)
     check("gggggggg" in blocks and re.search(r"gwwg", blocks), f"Fortschritt: Blöcke 8 px mit 2 px Lücke ({blocks})")
 
 
@@ -207,7 +209,14 @@ def check_images(img, r):
     return ok
 
 
-static()
-with_gtk()
+r = subprocess.run([sys.executable, ROOT / "tools/make-gtk.py", "--check"], capture_output=True, text=True)
+check(r.returncode == 0, f"make-gtk.py --check: {r.stdout.strip()}")
+for name_, folder in THEMES.items():
+    THEME = ROOT / "src" / "gtk" / folder
+    before = failed
+    static(name_)
+    with_gtk(name_)
+    if failed > before:
+        print(f"  ^ in {folder}")
 print(f"Ergebnis: {passed} bestanden, {failed} fehlgeschlagen")
 sys.exit(1 if failed else 0)

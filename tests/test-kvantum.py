@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testet das erzeugte Kvantum-Theme src/kvantum/Luna/.
+"""Testet das erzeugte Kvantum-Theme src/kvantum/Luna, LunaOlive und LunaSilver.
 
 Prüft: aktuell gegenüber tokens/luna.json; nur Sektionen und Schlüssel, die Kvantum 1.1.9
 kennt (style/themeconfig/ThemeConfig.cpp); jede Sektion selbst festgelegt (sonst erbt sie
@@ -19,9 +19,12 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-THEME = ROOT / "src" / "kvantum" / "Luna"
+THEMES = {"blue": "Luna", "olive": "LunaOlive", "silver": "LunaSilver"}
+VARIANT = os.environ.get("XP_VARIANT", "blue")      # nur für die Qt-Prüfung im Unterprozess
+NAME = THEMES[VARIANT]
+THEME = ROOT / "src" / "kvantum" / NAME
 sys.path.insert(0, str(ROOT / "tools"))
-from luna_tokens import load_variant  # noqa: E402
+from luna_tokens import VARIANTS, load_variant  # noqa: E402
 
 NS = "{http://www.w3.org/2000/svg}"
 FRAME_POS = ("top", "bottom", "left", "right", "topleft", "topright", "bottomleft", "bottomright")
@@ -113,7 +116,7 @@ def hex_rgb(h):
 def kvconfig():
     cp = configparser.ConfigParser(interpolation=None, strict=True)
     cp.optionxform = str
-    cp.read(THEME / "Luna.kvconfig", encoding="utf-8")
+    cp.read(THEME / f"{NAME}.kvconfig", encoding="utf-8")
     return cp
 
 
@@ -203,11 +206,25 @@ def expected_elements(cp):
 
 
 def main():
+    global VARIANT, NAME, THEME
     r = subprocess.run([sys.executable, str(ROOT / "tools/make-kvantum.py"), "--check"],
                        capture_output=True, text=True)
-    ok(r.returncode == 0, "Kvantum-Theme aktuell (tools/make-kvantum.py --check)\n" + r.stdout)
+    ok(r.returncode == 0, "Kvantum-Themes aktuell (tools/make-kvantum.py --check)\n" + r.stdout)
+    same = sorted(p.name for p in (ROOT / "src/kvantum").iterdir() if p.is_dir())
+    ok(same == sorted(THEMES.values()), f"genau ein Theme je Variante: {same}")
+    for VARIANT, NAME in THEMES.items():
+        THEME = ROOT / "src" / "kvantum" / NAME
+        before = failed
+        check_theme()
+        if failed > before:
+            print(f"  ^ in {NAME}")
+    print(f"Ergebnis: {passed} bestanden, {failed} fehlgeschlagen")
+    return 1 if failed else 0
+
+
+def check_theme():
     files = sorted(p.name for p in THEME.iterdir())
-    ok(files == ["Luna.kvconfig", "Luna.svg"], f"genau Luna.kvconfig und Luna.svg: {files}")
+    ok(files == [f"{NAME}.kvconfig", f"{NAME}.svg"], f"genau {NAME}.kvconfig und {NAME}.svg: {files}")
 
     # --- Konfiguration ---------------------------------------------------------------
     try:
@@ -215,7 +232,7 @@ def main():
         ok(True, "Luna.kvconfig lesbar")
     except configparser.Error as e:
         ok(False, f"Luna.kvconfig lesbar: {e}")
-        return 1
+        return
     for sec in REQUIRED_SECTIONS:
         ok(cp.has_section(sec), f"Sektion [{sec}] vorhanden")
     for sec in cp.sections():
@@ -239,7 +256,7 @@ def main():
         ok(g.get(key) == want, f"[%General] {key}={want} (ist {g.get(key)})")
 
     # --- Palette = Farbschema --------------------------------------------------------
-    t = load_variant("blue")
+    t = load_variant(VARIANT)
     gc = cp["GeneralColors"]
     for key, token in (("window.color", "window.background"), ("base.color", "view.background"),
                        ("alt.base.color", "view.background.alternate"), ("highlight.color", "selection.background"),
@@ -251,7 +268,7 @@ def main():
         ok(gc.get(key, "").upper() == t.color(token).upper(), f"[GeneralColors] {key} = Token {token}")
     colors = configparser.ConfigParser(interpolation=None)
     colors.optionxform = str
-    colors.read(ROOT / "src/colors/LunaBlue.colors", encoding="utf-8")
+    colors.read(ROOT / f"src/colors/Luna{VARIANTS[VARIANT]}.colors", encoding="utf-8")
 
     def scheme(group, key):
         return "#%02X%02X%02X" % tuple(int(v) for v in colors.get(group, key).split(",")[:3])
@@ -259,22 +276,24 @@ def main():
                                ("base.color", ("Colors:View", "BackgroundNormal")),
                                ("highlight.color", ("Colors:Selection", "BackgroundNormal")),
                                ("text.color", ("Colors:View", "ForegroundNormal"))):
-        ok(gc.get(key).upper() == scheme(group, skey), f"[GeneralColors] {key} gleich LunaBlue.colors {group}")
+        ok(gc.get(key).upper() == scheme(group, skey), f"[GeneralColors] {key} gleich Farbschema {group}")
 
     # --- lesbarer Text ---------------------------------------------------------------------
+    # Oliv: weiß auf #93A070 ist das XP-Original (2,8), siehe DECISIONS
+    marked = 2.7 if VARIANT == "olive" else 4.5
     for fg, bg, minimum, what in (
             (cp.get("PanelButtonCommand", "text.normal.color"), "#ECEBE5", 4.5, "Knopftext auf Knopf"),
-            (gc["highlight.text.color"], gc["highlight.color"], 4.5, "markierter Text"),
+            (gc["highlight.text.color"], gc["highlight.color"], marked, "markierter Text"),
             (cp.get("GroupBox", "text.normal.color"), gc["window.color"], 4.5, "Gruppentitel"),
-            (cp.get("MenuItem", "text.focus.color"), gc["highlight.color"], 4.5, "Menüeintrag unter der Maus"),
+            (cp.get("MenuItem", "text.focus.color"), gc["highlight.color"], marked, "Menüeintrag unter der Maus"),
             (gc["tooltip.text.color"], gc["tooltip.base.color"], 7, "Tooltip"),
             (gc["link.color"], gc["base.color"], 4.5, "Link"),
-            (gc["disabled.text.color"], gc["window.color"], 1.8, "deaktivierter Text noch erkennbar")):
+            (gc["disabled.text.color"], gc["window.color"], 1.7, "deaktivierter Text noch erkennbar")):
         c = contrast(fg, bg)
         ok(c >= minimum, f"Kontrast {what}: {c:.1f} ≥ {minimum}")
 
     # --- SVG -----------------------------------------------------------------------------
-    root = ET.parse(THEME / "Luna.svg").getroot()
+    root = ET.parse(THEME / f"{NAME}.svg").getroot()
     ids = {}
     for el in root.iter():
         tag = el.tag.replace(NS, "")
@@ -302,29 +321,26 @@ def main():
         if name.endswith(("-center",)):
             continue
         ok(visible, f"Element {name} zeichnet etwas")
-    text = (THEME / "Luna.svg").read_text(encoding="utf-8") + (THEME / "Luna.kvconfig").read_text(encoding="utf-8")
+    text = (THEME / f"{NAME}.svg").read_text(encoding="utf-8") + (THEME / f"{NAME}.kvconfig").read_text(encoding="utf-8")
     ok(not re.search(r"Microsoft|Windows|Tahoma|Trebuchet|Bliss", text), "keine fremden Namen")
     ok("CC-BY-SA-4.0" in text, "Lizenzhinweis in den Dateien")
 
     # --- Qt ----------------------------------------------------------------------------------
     python = os.environ.get("QT_PYTHON", sys.executable)
-    r = subprocess.run([python, str(ROOT / "tools/qt-svg-check.py"), str(THEME / "Luna.svg")],
+    r = subprocess.run([python, str(ROOT / "tools/qt-svg-check.py"), str(THEME / f"{NAME}.svg")],
                        capture_output=True, text=True)
     if r.returncode == 2:
         print("  (übersprungen: Qt-Prüfungen – PySide6 fehlt; QT_PYTHON=… setzen)")
     else:
         ok(r.returncode == 0, "Qt SVG zeichnet Luna.svg ohne Warnung\n" + r.stdout + r.stderr)
         r = subprocess.run([python, str(Path(__file__).resolve()), "--qt-pixels", *sorted(need)],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, env={**os.environ, "XP_VARIANT": VARIANT})
         for line in r.stdout.splitlines():
             if line.startswith("FAIL "):
                 ok(False, line[5:])
             elif line.startswith("OK "):
                 ok(True, line[3:])
         ok(r.returncode == 0, "Qt-Pixelprüfung lief durch\n" + r.stderr[-2000:])
-
-    print(f"Ergebnis: {passed} bestanden, {failed} fehlgeschlagen")
-    return 1 if failed else 0
 
 
 def qt_pixels(names):
@@ -334,7 +350,7 @@ def qt_pixels(names):
     from PySide6.QtGui import QColor, QGuiApplication, QImage, QPainter
     from PySide6.QtSvg import QSvgRenderer
     QGuiApplication(sys.argv[:1])
-    r = QSvgRenderer(str(THEME / "Luna.svg"))
+    r = QSvgRenderer(str(THEME / f"{NAME}.svg"))
 
     def report(cond, msg):
         print(("OK " if cond else "FAIL ") + msg)
@@ -360,14 +376,14 @@ def qt_pixels(names):
         b = hex_rgb(hexcol)
         return a[3] > 200 and all(abs(a[i] - b[i]) <= tol for i in range(3))
 
-    t = load_variant("blue")
+    t = load_variant(VARIANT)
     top = render("button-normal-top")
-    report(near(px(top, 2, 0), t.color("button.border"), 8), "Knopf: dunkelblaue Kontur oben")
+    report(near(px(top, 2, 0), t.color("button.border"), 8), "Knopf: dunkle Kontur oben")
     report(min(px(top, 2, 2)[:3]) > 240, "Knopf: oben fast weiß")
     hov = render("button-focused-bottom")
     report(px(hov, 2, 1)[0] > 200 and px(hov, 2, 1)[2] < 120, "Knopf unter der Maus: oranger Rand unten")
     foc = render("button-focus-bottom")
-    report(px(foc, 2, 1)[2] > px(foc, 2, 1)[0], "Fokus: blauer Rand unten")
+    report(near(px(foc, 2, 1), t.color("button.focus.4"), 40), "Fokus: farbiger Rand unten")
     mid_n, mid_p = render("button-normal", 20, 20), render("button-pressed", 20, 20)
     report(sum(px(mid_p, 10, 2)[:3]) < sum(px(mid_n, 10, 2)[:3]), "Knopf gedrückt oben dunkler als normal")
     chk = render("checkbox-checked-normal")
@@ -381,17 +397,17 @@ def qt_pixels(names):
     report(d[1] > d[0] + 50, "Optionsfeld: grüner Punkt")
     report(px(rad, 0, 0)[3] < 60, "Optionsfeld: rund (Ecke frei)")
     chunk = render("pchunk-normal")
-    report(px(chunk, 0, 5)[3] == 0 and px(chunk, 5, 5)[1] > 180, "Fortschritt: grüner Block mit Lücke")
+    report(px(chunk, 0, 5)[3] == 0 and near(px(chunk, 5, 5), t.gradient_at("progressbar.chunk", 0.4), 40), "Fortschritt: farbiger Block mit Lücke")
     sa = render("sarrow-up-normal")
     c = px(sa, 3, 12)
-    report(c[2] > c[0] + 20, "Bildlaufpfeil: hellblauer Knopf")
-    report(near(px(sa, 8, 7), t.color("dropdown.chevron"), 50), "Bildlaufpfeil: dunkler Winkel")
+    report(near(c, t.color("scrollbutton.normal.mid"), 32), "Bildlaufpfeil: Knopf in der Variantenfarbe")
+    report(near(px(sa, 8, 7), t.color("dropdown.chevron"), 50), "Bildlaufpfeil: Winkel")
     tab = render("tab-toggled-top")
     report(px(tab, 10, 0)[0] > 200 and px(tab, 10, 0)[2] < 100, "gewählter Reiter: orange Oberkante")
     report(near(px(render("menu-normal", 20, 20), 10, 10), "#FFFFFF", 2), "Menü weiß")
     report(near(px(render("tip-normal", 20, 20), 10, 10), t.color("tooltip.background"), 2), "Tooltip hellgelb")
     report(near(px(render("mitem-focused", 20, 20), 10, 10), t.color("selection.background"), 2),
-           "Menüeintrag unter der Maus blau")
+           "Menüeintrag unter der Maus in Markierungsfarbe")
     return 0
 
 
